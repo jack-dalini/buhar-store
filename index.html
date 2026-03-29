@@ -1871,10 +1871,10 @@ footer {
       نضع في كل طلب روح الأرض الكوردية ودفء الأصالة.
     </p>
     <div class="hero-ctas">
-      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      <button id="btn-shop" class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
         🛍️ تسوق الآن
       </button>
-      <button class="btn-secondary" onclick="document.getElementById('tracking').scrollIntoView({behavior:'smooth'})">
+      <button id="btn-track-hero" class="btn-secondary" onclick="document.getElementById('tracking').scrollIntoView({behavior:'smooth'})">
         📦 تتبع طلبك
       </button>
     </div>
@@ -1980,18 +1980,18 @@ footer {
       <div class="section-line"><span class="section-line-icon">✦</span></div>
     </div>
     <div class="products-filter reveal">
-      <button class="filter-btn active" onclick="filterProducts('all',this)">الكل</button>
-      <button class="filter-btn" onclick="filterProducts('spices',this)">التوابل</button>
-      <button class="filter-btn" onclick="filterProducts('sumac',this)">السماق</button>
-      <button class="filter-btn" onclick="filterProducts('herbs',this)">الأعشاب</button>
-      <button class="filter-btn" onclick="filterProducts('clothes',this)">الألبسة</button>
-      <button class="filter-btn" onclick="filterProducts('accessories',this)">الإكسسوارات</button>
+      <button id="filter-all" class="filter-btn active" onclick="filterProducts('all',this)">الكل</button>
+      <button id="filter-spices" class="filter-btn" onclick="filterProducts('spices',this)">التوابل</button>
+      <button id="filter-sumac" class="filter-btn" onclick="filterProducts('sumac',this)">السماق</button>
+      <button id="filter-herbs" class="filter-btn" onclick="filterProducts('herbs',this)">الأعشاب</button>
+      <button id="filter-clothes" class="filter-btn" onclick="filterProducts('clothes',this)">الألبسة</button>
+      <button id="filter-acc" class="filter-btn" onclick="filterProducts('accessories',this)">الإكسسوارات</button>
     </div>
     <div class="products-grid" id="products-grid">
       <!-- Products rendered by JS -->
     </div>
     <div style="text-align:center;margin-top:48px;" class="reveal">
-      <button class="btn-secondary" onclick="loadMoreProducts()" style="padding:14px 48px;">
+      <button id="btn-more-products" class="btn-secondary" onclick="loadMoreProducts()" style="padding:14px 48px;">
         عرض المزيد من المنتجات ↓
       </button>
     </div>
@@ -2019,7 +2019,7 @@ footer {
         <p class="showcase-desc">
           السماق الكوردي الأصيل من أراضي كوردستان العريقة، يُعرف بنكهته الحامضة المميزة ولونه الأحمر الغني. يُستخدم في الطبخ وكمضاد أكسدة طبيعي. يُحصد يدوياً ويُجفف بالشمس دون أي إضافات.
         </p>
-        <div style="font-family:var(--font-ar);font-size:0.8rem;color:var(--text2);margin-bottom:16px;">
+        <div id="select-weight-label" style="font-family:var(--font-ar);font-size:0.8rem;color:var(--text2);margin-bottom:16px;">
           اختر الكمية المناسبة:
         </div>
         <div class="weight-options" id="sumac-weights">
@@ -2044,7 +2044,7 @@ footer {
           <div class="price-current" style="font-family:var(--font-display);font-size:2rem;color:var(--gold2);" id="sumac-price">€8.50</div>
           <div style="font-size:0.78rem;color:var(--text2);">/ ٣٠٠ غرام — <span style="color:var(--gold);">توفير ١٢٪ مقارنة بالـ١٠٠ غ</span></div>
         </div>
-        <button class="btn-primary" onclick="addToCartQuick('sumac-showcase')" style="width:200px;">
+        <button id="btn-add-sumac" class="btn-primary" onclick="addToCartQuick('sumac-showcase')" style="width:200px;">
           🛒 أضف إلى السلة
         </button>
       </div>
@@ -2122,7 +2122,7 @@ footer {
         <h3 style="font-family:var(--font-body);font-size:1.2rem;color:var(--cream);margin-bottom:8px;">خصّص طلبك</h3>
         <p style="font-size:0.78rem;color:var(--text2);margin-bottom:16px;">اختر اللون والمقاس المناسب لكل قطعة</p>
         
-        <div style="font-size:0.78rem;color:var(--text2);margin-bottom:8px;">اللون:</div>
+        <div id="color-label" style="font-size:0.78rem;color:var(--text2);margin-bottom:8px;">اللون:</div>
         <div class="color-swatches" id="color-swatches">
           <div class="swatch active" data-color="white" title="أبيض" onclick="selectColor(this,'white')"></div>
           <div class="swatch" data-color="black" title="أسود" onclick="selectColor(this,'black')"></div>
@@ -2135,7 +2135,7 @@ footer {
         </div>
         <div id="color-name" style="font-size:0.75rem;color:var(--gold);margin-bottom:20px;">اللون: أبيض</div>
 
-        <div style="font-size:0.78rem;color:var(--text2);margin-bottom:8px;">المقاس:</div>
+        <div id="size-label" style="font-size:0.78rem;color:var(--text2);margin-bottom:8px;">المقاس:</div>
         <div class="sizes-grid">
           <button class="size-btn" onclick="selectSize(this,'XS')">XS</button>
           <button class="size-btn active" onclick="selectSize(this,'S')">S</button>
@@ -2389,7 +2389,7 @@ footer {
     </div>
     <div class="tracking-search reveal">
       <input type="text" class="tracking-input" id="track-input" placeholder="BH-2025-XXXX أو رقم التتبع" />
-      <button class="btn-track" onclick="trackOrder()">تتبع 🔍</button>
+      <button id="btn-track-search" class="btn-track" onclick="trackOrder()">تتبع 🔍</button>
     </div>
     <div class="tracking-result" id="tracking-result">
       <div class="tracking-header">
@@ -2475,7 +2475,7 @@ footer {
         </div>
         <div class="footer-contact-item">
           <span class="footer-contact-icon">📧</span>
-          <span>info@buhar-store.com</span>
+          <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="99f0f7fff6d9fbecf1f8ebb4eaedf6ebfcb7faf6f4">[email&#160;protected]</a></span>
         </div>
         <div class="footer-contact-item">
           <span class="footer-contact-icon">🕐</span>
@@ -2506,7 +2506,7 @@ footer {
 <div id="cart-overlay" onclick="closeCart()"></div>
 <div id="cart-sidebar">
   <div class="cart-header">
-    <h3 class="cart-header-title">🛒 سلة التسوق</h3>
+    <h3 id="cart-header-title" class="cart-header-title">🛒 سلة التسوق</h3>
     <button class="cart-close" onclick="closeCart()">✕</button>
   </div>
   <div class="cart-items" id="cart-items-list">
@@ -2517,13 +2517,13 @@ footer {
   </div>
   <div class="cart-footer">
     <div class="cart-subtotal">
-      <span class="cart-subtotal-label">المجموع الفرعي:</span>
+      <span id="cart-subtotal-label" class="cart-subtotal-label">المجموع الفرعي:</span>
       <span class="cart-subtotal-price" id="cart-total">€0.00</span>
     </div>
     <div class="cart-shipping-note" id="cart-shipping-note">
       📦 أدخل عنوانك لحساب الشحن
     </div>
-    <button class="btn-checkout" onclick="openCheckout()">متابعة الطلب ←</button>
+    <button class="btn-checkout" onclick="openCheckout()"><span id="btn-checkout-label">متابعة الطلب ←</span></button>
   </div>
 </div>
 
@@ -2532,7 +2532,7 @@ footer {
 ════════════════════════════════════════ -->
 <div id="checkout-modal" onclick="if(event.target===this)closeCheckout()">
   <div class="checkout-box">
-    <h2 class="checkout-title">إتمام الطلب</h2>
+    <h2 id="chk-title" class="checkout-title">إتمام الطلب</h2>
     <p class="checkout-subtitle">Xitimandina Fermanê • Order Completion • Bestellung abschließen</p>
     
     <div style="font-family:var(--font-body);font-size:1rem;color:var(--gold);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);">
@@ -2540,21 +2540,21 @@ footer {
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">الاسم الأول *</label>
+        <label id="chk-fname" class="form-label">الاسم الأول *</label>
         <input type="text" class="form-input" id="f-fname" placeholder="أحمد">
       </div>
       <div class="form-group">
-        <label class="form-label">اسم العائلة *</label>
+        <label id="chk-lname" class="form-label">اسم العائلة *</label>
         <input type="text" class="form-input" id="f-lname" placeholder="محمد">
       </div>
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">رقم الهاتف / WhatsApp *</label>
+        <label id="chk-phone" class="form-label">رقم الهاتف / WhatsApp *</label>
         <input type="tel" class="form-input" id="f-phone" placeholder="+49...">
       </div>
       <div class="form-group">
-        <label class="form-label">البريد الإلكتروني</label>
+        <label id="chk-email" class="form-label">البريد الإلكتروني</label>
         <input type="email" class="form-input" id="f-email" placeholder="email@...">
       </div>
     </div>
@@ -2563,7 +2563,7 @@ footer {
       ٢. عنوان الشحن
     </div>
     <div class="form-group">
-      <label class="form-label">اختر الدولة *</label>
+      <label id="chk-country" class="form-label">اختر الدولة *</label>
       <select class="form-select" id="f-country" onchange="updateShipping()">
         <option value="">-- اختر الدولة --</option>
         <option value="DE" data-cost="5.90" data-free="60">🇩🇪 ألمانيا (Germany)</option>
@@ -2586,20 +2586,20 @@ footer {
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">المدينة *</label>
+        <label id="chk-city" class="form-label">المدينة *</label>
         <input type="text" class="form-input" id="f-city" placeholder="Berlin">
       </div>
       <div class="form-group">
-        <label class="form-label">الرمز البريدي</label>
+        <label id="chk-zip" class="form-label">الرمز البريدي</label>
         <input type="text" class="form-input" id="f-zip" placeholder="10115">
       </div>
     </div>
     <div class="form-group">
-      <label class="form-label">العنوان الكامل *</label>
+      <label id="chk-address" class="form-label">العنوان الكامل *</label>
       <input type="text" class="form-input" id="f-address" placeholder="Musterstraße 1, Berlin">
     </div>
     <div class="form-group">
-      <label class="form-label">ملاحظات (اختياري)</label>
+      <label id="chk-notes" class="form-label">ملاحظات (اختياري)</label>
       <textarea class="form-textarea" id="f-notes" placeholder="أي ملاحظات خاصة بطلبك..."></textarea>
     </div>
 
@@ -2614,22 +2614,22 @@ footer {
     <div class="payment-methods-select">
       <button class="pay-method selected" id="pay-bank" onclick="selectPayment(this,'bank')">
         <span class="pay-method-icon">🏦</span>
-        <span>تحويل بنكي</span>
+        <span id="chk-pay-bank">تحويل بنكي</span>
         <small style="font-size:0.65rem;color:inherit;opacity:0.7;">Banküberweisung</small>
       </button>
       <button class="pay-method" id="pay-cash" onclick="selectPayment(this,'cash')">
         <span class="pay-method-icon">💵</span>
-        <span>كاش عند الاستلام</span>
+        <span id="chk-pay-cash">كاش عند الاستلام</span>
         <small style="font-size:0.65rem;color:inherit;opacity:0.7;">+€2.50</small>
       </button>
       <button class="pay-method" id="pay-paypal" onclick="selectPayment(this,'paypal')">
         <span class="pay-method-icon">📱</span>
-        <span>PayPal</span>
+        <span id="chk-pay-paypal">PayPal</span>
         <small style="font-size:0.65rem;color:inherit;opacity:0.7;">آمن ومضمون</small>
       </button>
       <button class="pay-method" id="pay-wu" onclick="selectPayment(this,'wu')">
         <span class="pay-method-icon">🌐</span>
-        <span>Western Union</span>
+        <span id="chk-pay-wu">Western Union</span>
         <small style="font-size:0.65rem;color:inherit;opacity:0.7;">دولي</small>
       </button>
     </div>
@@ -2658,10 +2658,10 @@ footer {
     </div>
 
     <div style="display:flex;gap:12px;">
-      <button class="btn-primary" style="flex:1;" onclick="submitOrder()">
+      <button id="chk-confirm" class="btn-primary" style="flex:1;" onclick="submitOrder()">
         ✅ تأكيد الطلب
       </button>
-      <button class="btn-secondary" onclick="closeCheckout()" style="padding:14px 20px;">
+      <button id="chk-cancel" class="btn-secondary" onclick="closeCheckout()" style="padding:14px 20px;">
         إلغاء
       </button>
     </div>
@@ -2671,7 +2671,7 @@ footer {
 <!-- ═══════════════════════════════════════
      JAVASCRIPT
 ════════════════════════════════════════ -->
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 // ── STATE ──
 let cart = [];
 let selectedPayment = 'bank';
@@ -2686,7 +2686,19 @@ const t = {
     heroSubAr: "بوهار — عطر الأرض الكوردية",
     heroSubKu: "Bûhar — Bêhna Erdê Kurdî",
     heroDesc: "توابل وبهارات كوردية أصيلة، ألبسة تقليدية فاخرة، شحن إلى أوروبا والعالم العربي.",
-    navCart: "السلة",
+    navCart: "السلة", navHome:"الرئيسية", navProducts:"المنتجات", navSpices:"التوابل", navClothing:"الألبسة", navTrack:"تتبع الطلب", navContact:"تواصل معنا",
+    btnShop: "🛍️ تسوق الآن", btnTrack: "📦 تتبع طلبك",
+    filterAll:"الكل", filterSpices:"التوابل", filterSumac:"السماق", filterHerbs:"الأعشاب", filterClothes:"الألبسة", filterAcc:"الإكسسوارات",
+    addCart:"🛒 أضف للسلة", addedCart:"✓ أُضيف للسلة", moreProducts:"عرض المزيد من المنتجات ↓",
+    cartTitle:"🛒 سلة التسوق", cartEmpty:"السلة فارغة", cartEmptySub:"أضف منتجاتك المفضلة",
+    cartSubtotal:"المجموع الفرعي:", cartShipNote:"📦 أدخل عنوانك لحساب الشحن", btnCheckout:"متابعة الطلب ←",
+    chkTitle:"إتمام الطلب", chkFname:"الاسم الأول", chkLname:"اسم العائلة", chkPhone:"رقم الهاتف / WhatsApp", chkEmail:"البريد الإلكتروني",
+    chkCountry:"اختر الدولة", chkCity:"المدينة", chkZip:"الرمز البريدي", chkAddress:"العنوان الكامل", chkNotes:"ملاحظات (اختياري)",
+    chkPayBank:"تحويل بنكي", chkPayCash:"كاش عند الاستلام", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
+    chkConfirm:"✅ تأكيد الطلب", chkCancel:"إلغاء",
+    trackPlaceholder:"BH-2025-XXXX أو رقم التتبع", btnTrackSearch:"تتبع 🔍",
+    selectWeight:"اختر الكمية المناسبة:", btnAddToCart:"🛒 أضف إلى السلة",
+    colorLabel:"اللون:", sizeLabel:"المقاس:", sizeGuide:"📏 دليل المقاسات ←",
   },
   'ku-d': {
     tagline: "Firotgeha Kurdî ya Rast a Biharât û Kincê",
@@ -2694,7 +2706,19 @@ const t = {
     heroSubAr: "Bûhar — Bêhna Erdê Kurdî",
     heroSubKu: "Bûhar — Diyarbekir Kurdmancî",
     heroDesc: "Biharât û çêjdarên kurdî yên rast, kincên kevneşopî yên qîmetî, şandina Ewrûpa û Rojhilata Navîn.",
-    navCart: "Sebet",
+    navCart:"Sebet", navHome:"Serî", navProducts:"Berhemên", navSpices:"Biharât", navClothing:"Kinc", navTrack:"Fermana Şopîne", navContact:"Têkilî",
+    btnShop:"🛍️ Nû Bikire", btnTrack:"📦 Fermana Xwe Şopîne",
+    filterAll:"Hemû", filterSpices:"Biharât", filterSumac:"Sumaq", filterHerbs:"Giya", filterClothes:"Kinc", filterAcc:"Xemilandin",
+    addCart:"🛒 Zêde Bike", addedCart:"✓ Zêde Bû", moreProducts:"Zêdetir Berheman ↓",
+    cartTitle:"🛒 Sebet", cartEmpty:"Sebet vala ye", cartEmptySub:"Berhemên xwe zêde bike",
+    cartSubtotal:"Komî:", cartShipNote:"📦 Navnîşana xwe binivîse", btnCheckout:"Fermana Xwe Temam Bike ←",
+    chkTitle:"Fermana Temam Bike", chkFname:"Nav", chkLname:"Famîle", chkPhone:"Telefon / WhatsApp", chkEmail:"E-posta",
+    chkCountry:"Welat hilbijêre", chkCity:"Bajar", chkZip:"Koda Postê", chkAddress:"Navnîşan", chkNotes:"Şîrove (vebijarkî)",
+    chkPayBank:"Bankê", chkPayCash:"Cash", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
+    chkConfirm:"✅ Fermana Temam Bike", chkCancel:"Betal Bike",
+    trackPlaceholder:"BH-2025-XXXX an jî hejmara şopandinê", btnTrackSearch:"Şopîne 🔍",
+    selectWeight:"Giranî hilbijêre:", btnAddToCart:"🛒 Zêde Bike",
+    colorLabel:"Reng:", sizeLabel:"Pîvan:", sizeGuide:"📏 Rêbera Pîvanan ←",
   },
   'ku-s': {
     tagline: "فرۆشگای کوردی ئەصیل بۆ بهارات و جلوبەرگ",
@@ -2702,7 +2726,19 @@ const t = {
     heroSubAr: "بووهار — بۆنی زەوی کوردستان",
     heroSubKu: "Bûhar — سۆرانی کوردی",
     heroDesc: "بهاراتی کوردی ئەصیل، جلوبەرگی کلاسیکی نایاب، ناردن بۆ ئەوروپا و جیهانی عەرەبی.",
-    navCart: "سەبەت",
+    navCart:"سەبەت", navHome:"سەرەکی", navProducts:"بەرهەمەکان", navSpices:"بهارات", navClothing:"جلوبەرگ", navTrack:"شوێنکەوتنی داواکاری", navContact:"پەیوەندی",
+    btnShop:"🛍️ ئێستا بکڕە", btnTrack:"📦 داواکارییەکەت شوێن بکەوە",
+    filterAll:"هەموو", filterSpices:"بهارات", filterSumac:"سوماق", filterHerbs:"گیا", filterClothes:"جلوبەرگ", filterAcc:"ئەکسەسوار",
+    addCart:"🛒 زیاد بکە", addedCart:"✓ زیاد کرا", moreProducts:"بەرهەمی زیاتر ↓",
+    cartTitle:"🛒 سەبەت", cartEmpty:"سەبەت بەتاڵە", cartEmptySub:"بەرهەمەکانت زیاد بکە",
+    cartSubtotal:"کۆی گشتی:", cartShipNote:"📦 ناونیشانەکەت بنووسە", btnCheckout:"داواکاری تەواو بکە ←",
+    chkTitle:"تەواوکردنی داواکاری", chkFname:"ناو", chkLname:"ناوی خێزان", chkPhone:"تەلەفۆن / WhatsApp", chkEmail:"ئیمەیل",
+    chkCountry:"وڵات هەڵبژێرە", chkCity:"شار", chkZip:"کۆدی پۆستە", chkAddress:"ناونیشانی تەواو", chkNotes:"تێبینی (ئارەزووی)",
+    chkPayBank:"گواستنەوەی بانکی", chkPayCash:"کاش", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
+    chkConfirm:"✅ داواکاری دڵنیا بکەرەوە", chkCancel:"هەڵوەشاندنەوە",
+    trackPlaceholder:"BH-2025-XXXX یان ژمارەی شوێنکەوتن", btnTrackSearch:"شوێن بکەوە 🔍",
+    selectWeight:"کێش هەڵبژێرە:", btnAddToCart:"🛒 زیاد بکە",
+    colorLabel:"ڕەنگ:", sizeLabel:"قەبارە:", sizeGuide:"📏 ڕێنمایی قەبارە ←",
   },
   en: {
     tagline: "Authentic Kurdish Store — Spices & Traditional Clothing",
@@ -2710,7 +2746,19 @@ const t = {
     heroSubAr: "BUHAR — Scent of the Kurdish Land",
     heroSubKu: "Bûhar — The Authentic Kurdish Experience",
     heroDesc: "Authentic Kurdish spices and herbs, traditional luxury clothing, shipping worldwide.",
-    navCart: "Cart",
+    navCart:"Cart", navHome:"Home", navProducts:"Products", navSpices:"Spices", navClothing:"Clothing", navTrack:"Track Order", navContact:"Contact",
+    btnShop:"🛍️ Shop Now", btnTrack:"📦 Track Your Order",
+    filterAll:"All", filterSpices:"Spices", filterSumac:"Sumac", filterHerbs:"Herbs", filterClothes:"Clothing", filterAcc:"Accessories",
+    addCart:"🛒 Add to Cart", addedCart:"✓ Added to Cart", moreProducts:"Load More Products ↓",
+    cartTitle:"🛒 Shopping Cart", cartEmpty:"Cart is empty", cartEmptySub:"Add your favourite products",
+    cartSubtotal:"Subtotal:", cartShipNote:"📦 Enter your address for shipping cost", btnCheckout:"Proceed to Checkout ←",
+    chkTitle:"Complete Order", chkFname:"First Name", chkLname:"Last Name", chkPhone:"Phone / WhatsApp", chkEmail:"Email",
+    chkCountry:"Select Country", chkCity:"City", chkZip:"Postal Code", chkAddress:"Full Address", chkNotes:"Notes (optional)",
+    chkPayBank:"Bank Transfer", chkPayCash:"Cash on Delivery", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
+    chkConfirm:"✅ Confirm Order", chkCancel:"Cancel",
+    trackPlaceholder:"BH-2025-XXXX or tracking number", btnTrackSearch:"Track 🔍",
+    selectWeight:"Choose quantity:", btnAddToCart:"🛒 Add to Cart",
+    colorLabel:"Color:", sizeLabel:"Size:", sizeGuide:"📏 Size Guide ←",
   },
   de: {
     tagline: "Authentischer Kurdischer Shop — Gewürze & Trachten",
@@ -2718,7 +2766,19 @@ const t = {
     heroSubAr: "BUHAR — Der Duft des Kurdenlandes",
     heroSubKu: "Bûhar — Kurdische Tradition erleben",
     heroDesc: "Authentische kurdische Gewürze und Kräuter, traditionelle Trachten, Versand nach Deutschland und Europa.",
-    navCart: "Warenkorb",
+    navCart:"Warenkorb", navHome:"Startseite", navProducts:"Produkte", navSpices:"Gewürze", navClothing:"Kleidung", navTrack:"Bestellung verfolgen", navContact:"Kontakt",
+    btnShop:"🛍️ Jetzt Einkaufen", btnTrack:"📦 Bestellung verfolgen",
+    filterAll:"Alle", filterSpices:"Gewürze", filterSumac:"Sumach", filterHerbs:"Kräuter", filterClothes:"Kleidung", filterAcc:"Accessoires",
+    addCart:"🛒 In den Warenkorb", addedCart:"✓ Hinzugefügt", moreProducts:"Mehr Produkte laden ↓",
+    cartTitle:"🛒 Warenkorb", cartEmpty:"Warenkorb ist leer", cartEmptySub:"Füge deine Lieblingsprodukte hinzu",
+    cartSubtotal:"Zwischensumme:", cartShipNote:"📦 Adresse eingeben für Versandkosten", btnCheckout:"Zur Kasse ←",
+    chkTitle:"Bestellung abschließen", chkFname:"Vorname", chkLname:"Nachname", chkPhone:"Telefon / WhatsApp", chkEmail:"E-Mail",
+    chkCountry:"Land auswählen", chkCity:"Stadt", chkZip:"Postleitzahl", chkAddress:"Vollständige Adresse", chkNotes:"Anmerkungen (optional)",
+    chkPayBank:"Banküberweisung", chkPayCash:"Nachnahme", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
+    chkConfirm:"✅ Bestellung bestätigen", chkCancel:"Abbrechen",
+    trackPlaceholder:"BH-2025-XXXX oder Sendungsnummer", btnTrackSearch:"Verfolgen 🔍",
+    selectWeight:"Menge wählen:", btnAddToCart:"🛒 In den Warenkorb",
+    colorLabel:"Farbe:", sizeLabel:"Größe:", sizeGuide:"📏 Größentabelle ←",
   },
   tr: {
     tagline: "Otantik Kürt Mağazası — Baharatlar ve Geleneksel Kıyafetler",
@@ -2726,7 +2786,19 @@ const t = {
     heroSubAr: "BUHAR — Kürdistan Toprağının Kokusu",
     heroSubKu: "Bûhar — Otantik Kürt Deneyimi",
     heroDesc: "Otantik Kürt baharatları ve otları, geleneksel lüks kıyafetler, Avrupa ve Orta Doğu'ya teslimat.",
-    navCart: "Sepet",
+    navCart:"Sepet", navHome:"Ana Sayfa", navProducts:"Ürünler", navSpices:"Baharatlar", navClothing:"Kıyafetler", navTrack:"Sipariş Takip", navContact:"İletişim",
+    btnShop:"🛍️ Şimdi Alışveriş", btnTrack:"📦 Siparişini Takip Et",
+    filterAll:"Tümü", filterSpices:"Baharatlar", filterSumac:"Sumak", filterHerbs:"Otlar", filterClothes:"Kıyafetler", filterAcc:"Aksesuarlar",
+    addCart:"🛒 Sepete Ekle", addedCart:"✓ Eklendi", moreProducts:"Daha Fazla Ürün ↓",
+    cartTitle:"🛒 Sepet", cartEmpty:"Sepet boş", cartEmptySub:"Favori ürünlerini ekle",
+    cartSubtotal:"Ara Toplam:", cartShipNote:"📦 Kargo için adresinizi girin", btnCheckout:"Siparişi Tamamla ←",
+    chkTitle:"Siparişi Tamamla", chkFname:"Ad", chkLname:"Soyad", chkPhone:"Telefon / WhatsApp", chkEmail:"E-posta",
+    chkCountry:"Ülke Seç", chkCity:"Şehir", chkZip:"Posta Kodu", chkAddress:"Tam Adres", chkNotes:"Notlar (isteğe bağlı)",
+    chkPayBank:"Banka Havalesi", chkPayCash:"Kapıda Ödeme", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
+    chkConfirm:"✅ Siparişi Onayla", chkCancel:"İptal",
+    trackPlaceholder:"BH-2025-XXXX veya takip numarası", btnTrackSearch:"Takip Et 🔍",
+    selectWeight:"Miktar seç:", btnAddToCart:"🛒 Sepete Ekle",
+    colorLabel:"Renk:", sizeLabel:"Beden:", sizeGuide:"📏 Beden Kılavuzu ←",
   },
   fr: {
     tagline: "Boutique Kurde Authentique — Épices & Vêtements Traditionnels",
@@ -2734,7 +2806,19 @@ const t = {
     heroSubAr: "BUHAR — Le Parfum de la Terre Kurde",
     heroSubKu: "Bûhar — L'Expérience Kurde Authentique",
     heroDesc: "Épices et herbes kurdes authentiques, vêtements traditionnels de luxe, livraison en Europe.",
-    navCart: "Panier",
+    navCart:"Panier", navHome:"Accueil", navProducts:"Produits", navSpices:"Épices", navClothing:"Vêtements", navTrack:"Suivre commande", navContact:"Contact",
+    btnShop:"🛍️ Acheter Maintenant", btnTrack:"📦 Suivre ma commande",
+    filterAll:"Tout", filterSpices:"Épices", filterSumac:"Sumac", filterHerbs:"Herbes", filterClothes:"Vêtements", filterAcc:"Accessoires",
+    addCart:"🛒 Ajouter au panier", addedCart:"✓ Ajouté", moreProducts:"Voir plus de produits ↓",
+    cartTitle:"🛒 Panier", cartEmpty:"Le panier est vide", cartEmptySub:"Ajoutez vos produits favoris",
+    cartSubtotal:"Sous-total:", cartShipNote:"📦 Entrez votre adresse pour les frais de port", btnCheckout:"Passer la commande ←",
+    chkTitle:"Finaliser la commande", chkFname:"Prénom", chkLname:"Nom", chkPhone:"Téléphone / WhatsApp", chkEmail:"Email",
+    chkCountry:"Choisir le pays", chkCity:"Ville", chkZip:"Code postal", chkAddress:"Adresse complète", chkNotes:"Notes (optionnel)",
+    chkPayBank:"Virement bancaire", chkPayCash:"Paiement à la livraison", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
+    chkConfirm:"✅ Confirmer la commande", chkCancel:"Annuler",
+    trackPlaceholder:"BH-2025-XXXX ou numéro de suivi", btnTrackSearch:"Suivre 🔍",
+    selectWeight:"Choisir la quantité:", btnAddToCart:"🛒 Ajouter au panier",
+    colorLabel:"Couleur:", sizeLabel:"Taille:", sizeGuide:"📏 Guide des tailles ←",
   },
   nl: {
     tagline: "Authentieke Koerdische Winkel — Kruiden & Traditionele Kleding",
@@ -2742,7 +2826,19 @@ const t = {
     heroSubAr: "BUHAR — De Geur van het Koerdische Land",
     heroSubKu: "Bûhar — Authentieke Koerdische Ervaring",
     heroDesc: "Authentieke Koerdische kruiden en specerijen, traditionele luxekleding, verzending naar Europa.",
-    navCart: "Winkelwagen",
+    navCart:"Winkelwagen", navHome:"Home", navProducts:"Producten", navSpices:"Kruiden", navClothing:"Kleding", navTrack:"Bestelling volgen", navContact:"Contact",
+    btnShop:"🛍️ Nu Winkelen", btnTrack:"📦 Bestelling volgen",
+    filterAll:"Alles", filterSpices:"Kruiden", filterSumac:"Sumak", filterHerbs:"Planten", filterClothes:"Kleding", filterAcc:"Accessoires",
+    addCart:"🛒 In winkelwagen", addedCart:"✓ Toegevoegd", moreProducts:"Meer producten laden ↓",
+    cartTitle:"🛒 Winkelwagen", cartEmpty:"Winkelwagen is leeg", cartEmptySub:"Voeg je favoriete producten toe",
+    cartSubtotal:"Subtotaal:", cartShipNote:"📦 Voer uw adres in voor verzendkosten", btnCheckout:"Afrekenen ←",
+    chkTitle:"Bestelling afronden", chkFname:"Voornaam", chkLname:"Achternaam", chkPhone:"Telefoon / WhatsApp", chkEmail:"E-mail",
+    chkCountry:"Land kiezen", chkCity:"Stad", chkZip:"Postcode", chkAddress:"Volledig adres", chkNotes:"Opmerkingen (optioneel)",
+    chkPayBank:"Bankoverschrijving", chkPayCash:"Contant bij levering", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
+    chkConfirm:"✅ Bestelling bevestigen", chkCancel:"Annuleren",
+    trackPlaceholder:"BH-2025-XXXX of trackingnummer", btnTrackSearch:"Volgen 🔍",
+    selectWeight:"Hoeveelheid kiezen:", btnAddToCart:"🛒 In winkelwagen",
+    colorLabel:"Kleur:", sizeLabel:"Maat:", sizeGuide:"📏 Maatgids ←",
   },
 };
 
@@ -2787,7 +2883,7 @@ function renderProducts(filter='all') {
           <span class="price-note">/ ${p.variants[0]}</span>
         </div>
         <button class="btn-add-cart" onclick="addToCart(${p.id})">
-          🛒 أضف للسلة
+          ${(t[currentLang]||t.ar).addCart}
         </button>
       </div>
     </div>
@@ -3011,17 +3107,79 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`)?.classList.add('active');
   const tr_cur = t[lang] || t.ar;
+
+  // Basic
   document.getElementById('lang-tagline').textContent = tr_cur.tagline;
   document.getElementById('hero-badge').textContent = tr_cur.heroBadge;
   document.getElementById('hero-subtitle-ar').textContent = tr_cur.heroSubAr;
   document.getElementById('hero-subtitle-ku').textContent = tr_cur.heroSubKu;
   document.getElementById('hero-desc').textContent = tr_cur.heroDesc;
+
+  // Nav
   document.getElementById('nav-cart-label').textContent = tr_cur.navCart;
-  
+  const navIds = ['nav-home','nav-products','nav-spices','nav-clothing','nav-track','nav-contact'];
+  const navKeys = ['navHome','navProducts','navSpices','navClothing','navTrack','navContact'];
+  navIds.forEach((id,i) => { const el=document.getElementById(id); if(el) el.textContent=tr_cur[navKeys[i]]; });
+
+  // Hero buttons
+  const btnShopEl = document.getElementById('btn-shop');
+  const btnTrackEl = document.getElementById('btn-track-hero');
+  if(btnShopEl) btnShopEl.textContent = tr_cur.btnShop;
+  if(btnTrackEl) btnTrackEl.textContent = tr_cur.btnTrack;
+
+  // Filter buttons
+  const filterIds = ['filter-all','filter-spices','filter-sumac','filter-herbs','filter-clothes','filter-acc'];
+  const filterKeys = ['filterAll','filterSpices','filterSumac','filterHerbs','filterClothes','filterAcc'];
+  filterIds.forEach((id,i) => { const el=document.getElementById(id); if(el) el.textContent=tr_cur[filterKeys[i]]; });
+
+  // Load more
+  const moreEl = document.getElementById('btn-more-products');
+  if(moreEl) moreEl.textContent = tr_cur.moreProducts;
+
+  // Cart sidebar
+  document.getElementById('cart-header-title').textContent = tr_cur.cartTitle;
+  document.getElementById('cart-subtotal-label').textContent = tr_cur.cartSubtotal;
+  document.getElementById('cart-shipping-note').textContent = tr_cur.cartShipNote;
+  document.getElementById('btn-checkout-label').textContent = tr_cur.btnCheckout;
+
+  // Checkout modal
+  document.getElementById('chk-title').textContent = tr_cur.chkTitle;
+  const chkIds = ['chk-fname','chk-lname','chk-phone','chk-email','chk-country','chk-city','chk-zip','chk-address','chk-notes'];
+  const chkKeys = ['chkFname','chkLname','chkPhone','chkEmail','chkCountry','chkCity','chkZip','chkAddress','chkNotes'];
+  chkIds.forEach((id,i) => { const el=document.getElementById(id); if(el) el.textContent=tr_cur[chkKeys[i]]; });
+  document.getElementById('chk-pay-bank').textContent = tr_cur.chkPayBank;
+  document.getElementById('chk-pay-cash').textContent = tr_cur.chkPayCash;
+  document.getElementById('chk-pay-paypal').textContent = tr_cur.chkPayPaypal;
+  document.getElementById('chk-pay-wu').textContent = tr_cur.chkPayWu;
+  document.getElementById('chk-confirm').textContent = tr_cur.chkConfirm;
+  document.getElementById('chk-cancel').textContent = tr_cur.chkCancel;
+
+  // Tracking
+  document.getElementById('track-input').placeholder = tr_cur.trackPlaceholder;
+  document.getElementById('btn-track-search').textContent = tr_cur.btnTrackSearch;
+
+  // Spice showcase
+  const swEl = document.getElementById('select-weight-label');
+  if(swEl) swEl.textContent = tr_cur.selectWeight;
+  const addEl = document.getElementById('btn-add-sumac');
+  if(addEl) addEl.textContent = tr_cur.btnAddToCart;
+
+  // Clothing
+  const colorEl = document.getElementById('color-label');
+  const sizeEl = document.getElementById('size-label');
+  if(colorEl) colorEl.textContent = tr_cur.colorLabel;
+  if(sizeEl) sizeEl.textContent = tr_cur.sizeLabel;
+
+  // Re-render products with new lang
+  renderProducts(currentFilter);
+
   // Direction
   const isRTL = ['ar','ku-d','ku-s'].includes(lang);
   document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
   document.documentElement.lang = lang;
+
+  // Update cart UI for new lang
+  updateCartUI();
 }
 
 // ── NAVBAR SCROLL ──
@@ -3091,13 +3249,4 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Smooth scroll for all anchor links
   document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      const target = document.querySelector(a.getAttribute('href'));
-      if(target) target.scrollIntoView({behavior:'smooth'});
-    });
-  });
-});
-</script>
-</body>
-</html>
+    a.ad
