@@ -3,3250 +3,684 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BUHAR | بوهار | بوخار - المتجر الكوردي الأصيل</title>
-<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Noto+Kufi+Arabic:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<title>BUHAR | بوهار</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;600;800&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0a0705;
-  --surface: #110e0a;
-  --surface2: #1a1410;
-  --gold: #c9983a;
-  --gold2: #e8b84b;
-  --gold3: #f5d07a;
-  --red: #8b2020;
-  --red2: #b03030;
-  --cream: #f0e6d0;
-  --cream2: #d4c4a0;
-  --text: #e8dcc8;
-  --text2: #a89880;
-  --border: rgba(201,152,58,0.25);
-  --shadow: rgba(201,152,58,0.15);
-  --font-ar: 'Noto Kufi Arabic', serif;
-  --font-display: 'Cinzel Decorative', serif;
-  --font-body: 'Scheherazade New', serif;
-}
-
-* { margin:0; padding:0; box-sizing:border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-ar);
-  overflow-x: hidden;
-  direction: rtl;
-}
-
-/* ─── NOISE TEXTURE ─── */
-body::before {
-  content:'';
-  position:fixed; inset:0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events:none; z-index:0; opacity:0.5;
-}
-
-/* ─── SCROLLBAR ─── */
-::-webkit-scrollbar { width:6px; }
-::-webkit-scrollbar-track { background:var(--bg); }
-::-webkit-scrollbar-thumb { background:var(--gold); border-radius:3px; }
-
-/* ─── LOADER ─── */
-#loader {
-  position:fixed; inset:0;
-  background:var(--bg);
-  display:flex; align-items:center; justify-content:center;
-  z-index:9999;
-  transition: opacity 0.8s ease, visibility 0.8s ease;
-}
-#loader.hidden { opacity:0; visibility:hidden; }
-.loader-inner {
-  text-align:center;
-}
-.loader-logo {
-  font-family:var(--font-display);
-  font-size:3rem;
-  color:var(--gold);
-  letter-spacing:0.3em;
-  animation: loaderPulse 1.5s ease-in-out infinite;
-}
-.loader-bar {
-  width:200px; height:2px;
-  background:rgba(201,152,58,0.2);
-  margin:20px auto 0;
-  border-radius:2px;
-  overflow:hidden;
-}
-.loader-bar-fill {
-  height:100%; width:0;
-  background:linear-gradient(90deg, var(--gold), var(--gold3));
-  border-radius:2px;
-  animation: loaderFill 1.8s ease-in-out forwards;
-}
-@keyframes loaderPulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
-@keyframes loaderFill { 0%{width:0} 100%{width:100%} }
-
-/* ─── LANGUAGE SWITCHER ─── */
-#lang-bar {
-  position:fixed; top:0; left:0; right:0;
-  background:rgba(10,7,5,0.95);
-  border-bottom:1px solid var(--border);
-  z-index:100;
-  padding:8px 24px;
-  display:flex; align-items:center; justify-content:space-between;
-  backdrop-filter:blur(10px);
-}
-.lang-buttons { display:flex; gap:6px; }
-.lang-btn {
-  padding:4px 12px;
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text2);
-  font-family:var(--font-ar);
-  font-size:0.75rem;
-  cursor:pointer;
-  border-radius:2px;
-  transition:all 0.2s;
-}
-.lang-btn:hover, .lang-btn.active {
-  background:var(--gold);
-  color:var(--bg);
-  border-color:var(--gold);
-  font-weight:600;
-}
-.lang-tagline {
-  font-family:var(--font-ar);
-  font-size:0.72rem;
-  color:var(--text2);
-  letter-spacing:0.05em;
-}
-
-/* ─── NAVBAR ─── */
-nav {
-  position:fixed; top:37px; left:0; right:0;
-  z-index:99;
-  padding:16px 40px;
-  display:flex; align-items:center; justify-content:space-between;
-  transition:all 0.4s;
-}
-nav.scrolled {
-  background:rgba(10,7,5,0.96);
-  border-bottom:1px solid var(--border);
-  backdrop-filter:blur(20px);
-  padding:12px 40px;
-}
-.nav-logo {
-  display:flex; align-items:center; gap:14px;
-  text-decoration:none;
-}
-.logo-icon {
-  width:44px; height:44px;
-  border:2px solid var(--gold);
-  border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--font-display);
-  font-size:1rem;
-  color:var(--gold);
-  position:relative;
-  overflow:hidden;
-}
-.logo-icon::before {
-  content:'';
-  position:absolute; inset:-2px;
-  background:conic-gradient(from 0deg, var(--gold), transparent, var(--gold), transparent, var(--gold));
-  border-radius:50%;
-  animation: rotateBorder 4s linear infinite;
-  z-index:-1;
-}
-@keyframes rotateBorder { to{transform:rotate(360deg)} }
-.logo-text-wrap { display:flex; flex-direction:column; line-height:1; }
-.logo-main {
-  font-family:var(--font-display);
-  font-size:1.4rem;
-  color:var(--gold);
-  letter-spacing:0.15em;
-}
-.logo-sub {
-  font-family:var(--font-ar);
-  font-size:0.65rem;
-  color:var(--text2);
-  letter-spacing:0.1em;
-}
-.nav-links {
-  display:flex; gap:28px; list-style:none;
-}
-.nav-links a {
-  color:var(--text2);
-  text-decoration:none;
-  font-size:0.85rem;
-  transition:color 0.2s;
-  position:relative;
-  font-family:var(--font-ar);
-}
-.nav-links a::after {
-  content:'';
-  position:absolute; bottom:-4px; right:0;
-  width:0; height:1px;
-  background:var(--gold);
-  transition:width 0.3s;
-}
-.nav-links a:hover { color:var(--gold); }
-.nav-links a:hover::after { width:100%; }
-.nav-actions { display:flex; gap:12px; align-items:center; }
-.btn-cart {
-  position:relative;
-  background:transparent;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  padding:8px 18px;
-  cursor:pointer;
-  font-family:var(--font-ar);
-  font-size:0.82rem;
-  display:flex; align-items:center; gap:8px;
-  transition:all 0.3s;
-  border-radius:2px;
-}
-.btn-cart:hover { background:var(--gold); color:var(--bg); }
-.cart-count {
-  background:var(--red2);
-  color:#fff;
-  border-radius:50%;
-  width:18px; height:18px;
-  font-size:0.65rem;
-  display:flex; align-items:center; justify-content:center;
-  font-weight:700;
-}
-.hamburger {
-  display:none;
-  flex-direction:column; gap:5px;
-  cursor:pointer; padding:4px;
-}
-.hamburger span { width:24px; height:2px; background:var(--gold); border-radius:2px; transition:all 0.3s; }
-
-/* ─── HERO ─── */
-#hero {
-  min-height:100vh;
-  display:flex; align-items:center; justify-content:center;
-  position:relative;
-  overflow:hidden;
-  padding-top:100px;
-}
-.hero-bg {
-  position:absolute; inset:0;
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,152,58,0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 80% at 80% 50%, rgba(139,32,32,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(201,152,58,0.06) 0%, transparent 50%);
-}
-.hero-pattern {
-  position:absolute; inset:0;
-  background-image:
-    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,152,58,0.02) 40px, rgba(201,152,58,0.02) 41px),
-    repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,152,58,0.02) 40px, rgba(201,152,58,0.02) 41px);
-}
-.hero-ornament {
-  position:absolute;
-  width:600px; height:600px;
-  border:1px solid rgba(201,152,58,0.08);
-  border-radius:50%;
-  top:50%; left:50%;
-  transform:translate(-50%,-50%);
-  animation:ornamentSpin 30s linear infinite;
-}
-.hero-ornament:nth-child(2) {
-  width:800px; height:800px;
-  border-color:rgba(201,152,58,0.05);
-  animation-duration:50s;
-  animation-direction:reverse;
-}
-@keyframes ornamentSpin { to{transform:translate(-50%,-50%) rotate(360deg)} }
-.hero-content {
-  position:relative; z-index:2;
-  text-align:center;
-  max-width:900px;
-  padding:0 24px;
-}
-.hero-badge {
-  display:inline-block;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  padding:6px 20px;
-  font-size:0.72rem;
-  letter-spacing:0.25em;
-  margin-bottom:32px;
-  font-family:var(--font-ar);
-  animation:fadeUp 0.8s ease both;
-}
-.hero-title {
-  font-family:var(--font-display);
-  font-size:clamp(4rem, 12vw, 9rem);
-  color:var(--gold);
-  letter-spacing:0.2em;
-  line-height:1;
-  margin-bottom:8px;
-  animation:fadeUp 0.8s 0.2s ease both;
-  text-shadow: 0 0 60px rgba(201,152,58,0.4);
-}
-.hero-subtitle-ar {
-  font-family:var(--font-body);
-  font-size:clamp(1.4rem, 4vw, 2.2rem);
-  color:var(--cream2);
-  margin-bottom:6px;
-  animation:fadeUp 0.8s 0.4s ease both;
-}
-.hero-subtitle-ku {
-  font-family:var(--font-ar);
-  font-size:1rem;
-  color:var(--text2);
-  margin-bottom:40px;
-  animation:fadeUp 0.8s 0.5s ease both;
-  font-style:italic;
-}
-.hero-desc {
-  font-size:0.95rem;
-  color:var(--text2);
-  max-width:600px;
-  margin:0 auto 48px;
-  line-height:2;
-  animation:fadeUp 0.8s 0.6s ease both;
-}
-.hero-ctas {
-  display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
-  animation:fadeUp 0.8s 0.7s ease both;
-}
-.btn-primary {
-  background:linear-gradient(135deg, var(--gold), var(--gold2));
-  color:var(--bg);
-  border:none;
-  padding:14px 36px;
-  font-family:var(--font-ar);
-  font-size:0.9rem;
-  font-weight:600;
-  cursor:pointer;
-  transition:all 0.3s;
-  border-radius:2px;
-  letter-spacing:0.05em;
-  position:relative;
-  overflow:hidden;
-}
-.btn-primary::before {
-  content:'';
-  position:absolute; inset:0;
-  background:linear-gradient(135deg, var(--gold3), var(--gold));
-  opacity:0; transition:opacity 0.3s;
-}
-.btn-primary:hover::before { opacity:1; }
-.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(201,152,58,0.4); }
-.btn-secondary {
-  background:transparent;
-  color:var(--cream);
-  border:1px solid var(--cream2);
-  padding:14px 36px;
-  font-family:var(--font-ar);
-  font-size:0.9rem;
-  cursor:pointer;
-  transition:all 0.3s;
-  border-radius:2px;
-}
-.btn-secondary:hover { border-color:var(--gold); color:var(--gold); }
-.hero-stats {
-  position:absolute; bottom:48px; left:0; right:0;
-  display:flex; justify-content:center; gap:60px;
-  animation:fadeUp 0.8s 0.9s ease both;
-  flex-wrap:wrap;
-}
-.stat-item { text-align:center; }
-.stat-num {
-  font-family:var(--font-display);
-  font-size:1.8rem;
-  color:var(--gold);
-  display:block;
-}
-.stat-label {
-  font-size:0.72rem;
-  color:var(--text2);
-  letter-spacing:0.1em;
-}
-@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
-
-/* ─── SECTION SHARED ─── */
-section { position:relative; z-index:1; }
-.section-header {
-  text-align:center;
-  margin-bottom:60px;
-}
-.section-eyebrow {
-  display:inline-block;
-  font-size:0.72rem;
-  letter-spacing:0.3em;
-  color:var(--gold);
-  text-transform:uppercase;
-  margin-bottom:12px;
-  font-family:var(--font-ar);
-}
-.section-title {
-  font-family:var(--font-body);
-  font-size:clamp(1.8rem, 4vw, 2.8rem);
-  color:var(--cream);
-  line-height:1.3;
-}
-.section-line {
-  display:flex; align-items:center; gap:16px;
-  justify-content:center;
-  margin-top:16px;
-}
-.section-line::before, .section-line::after {
-  content:'';
-  height:1px; width:80px;
-  background:linear-gradient(90deg, transparent, var(--gold));
-}
-.section-line::after { background:linear-gradient(270deg, transparent, var(--gold)); }
-.section-line-icon { color:var(--gold); font-size:1rem; }
-.container { max-width:1280px; margin:0 auto; padding:0 32px; }
-
-/* ─── CATEGORIES ─── */
-#categories {
-  padding:100px 0;
-  background:var(--surface);
-}
-.cats-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.cat-card {
-  position:relative;
-  aspect-ratio:3/4;
-  overflow:hidden;
-  cursor:pointer;
-  border-radius:4px;
-}
-.cat-card:first-child { grid-row: span 2; aspect-ratio:auto; }
-.cat-bg {
-  position:absolute; inset:0;
-  transition:transform 0.6s ease;
-}
-.cat-card:hover .cat-bg { transform:scale(1.06); }
-.cat-bg-spices {
-  background:
-    radial-gradient(ellipse at 30% 70%, rgba(180,80,20,0.9), transparent 60%),
-    radial-gradient(ellipse at 70% 30%, rgba(201,152,58,0.7), transparent 60%),
-    linear-gradient(135deg, #1a0e05, #2d1a08);
-}
-.cat-bg-clothes {
-  background:
-    radial-gradient(ellipse at 50% 80%, rgba(80,20,20,0.9), transparent 60%),
-    radial-gradient(ellipse at 20% 20%, rgba(139,32,32,0.6), transparent 50%),
-    linear-gradient(135deg, #0d0505, #1a0a0a);
-}
-.cat-bg-sumac {
-  background:
-    radial-gradient(ellipse at 60% 40%, rgba(160,40,40,0.85), transparent 55%),
-    radial-gradient(ellipse at 30% 70%, rgba(201,100,40,0.5), transparent 50%),
-    linear-gradient(135deg, #100505, #1e0808);
-}
-.cat-bg-herbs {
-  background:
-    radial-gradient(ellipse at 40% 60%, rgba(40,100,40,0.8), transparent 55%),
-    radial-gradient(ellipse at 70% 30%, rgba(60,140,60,0.4), transparent 50%),
-    linear-gradient(135deg, #030a03, #071207);
-}
-.cat-bg-accessories {
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(60,40,100,0.8), transparent 60%),
-    linear-gradient(135deg, #050310, #0a0720);
-}
-.cat-overlay {
-  position:absolute; inset:0;
-  background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
-}
-.cat-content {
-  position:absolute; bottom:0; right:0; left:0;
-  padding:28px;
-}
-.cat-icon { font-size:2.5rem; margin-bottom:12px; display:block; }
-.cat-title-ar {
-  font-family:var(--font-body);
-  font-size:1.5rem;
-  color:var(--cream);
-  display:block;
-  margin-bottom:4px;
-}
-.cat-title-ku {
-  font-family:var(--font-ar);
-  font-size:0.82rem;
-  color:var(--gold);
-  display:block;
-  margin-bottom:8px;
-  font-style:italic;
-}
-.cat-count {
-  font-size:0.75rem;
-  color:var(--text2);
-}
-.cat-arrow {
-  position:absolute;
-  top:20px; left:20px;
-  width:36px; height:36px;
-  border:1px solid rgba(201,152,58,0.5);
-  border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  color:var(--gold);
-  font-size:0.9rem;
-  opacity:0;
-  transform:translateY(10px);
-  transition:all 0.3s;
-}
-.cat-card:hover .cat-arrow { opacity:1; transform:translateY(0); }
-
-/* ─── FEATURED PRODUCTS ─── */
-#products {
-  padding:100px 0;
-}
-.products-filter {
-  display:flex; gap:10px;
-  justify-content:center; flex-wrap:wrap;
-  margin-bottom:48px;
-}
-.filter-btn {
-  padding:8px 22px;
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text2);
-  font-family:var(--font-ar);
-  font-size:0.82rem;
-  cursor:pointer;
-  border-radius:100px;
-  transition:all 0.2s;
-}
-.filter-btn:hover, .filter-btn.active {
-  background:var(--gold);
-  border-color:var(--gold);
-  color:var(--bg);
-}
-.products-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
-  gap:24px;
-}
-.product-card {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:6px;
-  overflow:hidden;
-  transition:all 0.3s;
-  position:relative;
-}
-.product-card:hover {
-  transform:translateY(-4px);
-  border-color:rgba(201,152,58,0.5);
-  box-shadow:0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,152,58,0.1);
-}
-.product-img {
-  aspect-ratio:4/3;
-  position:relative;
-  overflow:hidden;
-}
-.product-img-bg {
-  position:absolute; inset:0;
-  transition:transform 0.5s;
-}
-.product-card:hover .product-img-bg { transform:scale(1.05); }
-.product-badge {
-  position:absolute; top:12px; right:12px;
-  background:var(--red2);
-  color:#fff;
-  font-size:0.7rem;
-  padding:3px 10px;
-  border-radius:2px;
-  font-family:var(--font-ar);
-  z-index:2;
-}
-.product-badge.new { background:var(--gold); color:var(--bg); }
-.product-badge.sale { background:var(--red2); }
-.product-wishlist {
-  position:absolute; top:12px; left:12px;
-  width:32px; height:32px;
-  background:rgba(0,0,0,0.5);
-  border:none; border-radius:50%;
-  color:var(--text2);
-  font-size:0.9rem;
-  cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-  transition:all 0.2s;
-  z-index:2;
-  opacity:0;
-}
-.product-card:hover .product-wishlist { opacity:1; }
-.product-wishlist:hover { color:var(--red2); background:rgba(0,0,0,0.8); }
-.product-body { padding:20px; }
-.product-cat {
-  font-size:0.68rem;
-  color:var(--gold);
-  letter-spacing:0.15em;
-  text-transform:uppercase;
-  margin-bottom:6px;
-  font-family:var(--font-ar);
-}
-.product-name {
-  font-family:var(--font-body);
-  font-size:1.15rem;
-  color:var(--cream);
-  margin-bottom:4px;
-  line-height:1.4;
-}
-.product-name-ku {
-  font-size:0.78rem;
-  color:var(--text2);
-  margin-bottom:12px;
-  font-style:italic;
-}
-/* Variants (sizes/weights) */
-.product-variants {
-  display:flex; gap:6px; flex-wrap:wrap;
-  margin-bottom:14px;
-}
-.variant-btn {
-  padding:4px 10px;
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text2);
-  font-size:0.72rem;
-  font-family:var(--font-ar);
-  cursor:pointer;
-  border-radius:2px;
-  transition:all 0.2s;
-}
-.variant-btn:hover, .variant-btn.selected {
-  border-color:var(--gold);
-  color:var(--gold);
-  background:rgba(201,152,58,0.08);
-}
-.product-price-row {
-  display:flex; align-items:center; justify-content:space-between;
-  margin-bottom:14px;
-}
-.product-price {
-  display:flex; align-items:baseline; gap:8px;
-}
-.price-current {
-  font-family:var(--font-display);
-  font-size:1.3rem;
-  color:var(--gold2);
-}
-.price-currency {
-  font-size:0.75rem;
-  color:var(--text2);
-  font-family:var(--font-ar);
-}
-.price-old {
-  font-size:0.82rem;
-  color:var(--text2);
-  text-decoration:line-through;
-}
-.price-note {
-  font-size:0.68rem;
-  color:var(--text2);
-  font-family:var(--font-ar);
-}
-.btn-add-cart {
-  width:100%;
-  background:linear-gradient(135deg, var(--gold), var(--gold2));
-  border:none;
-  color:var(--bg);
-  padding:10px;
-  font-family:var(--font-ar);
-  font-size:0.85rem;
-  font-weight:600;
-  cursor:pointer;
-  border-radius:3px;
-  transition:all 0.2s;
-  display:flex; align-items:center; justify-content:center; gap:8px;
-}
-.btn-add-cart:hover {
-  background:linear-gradient(135deg, var(--gold3), var(--gold2));
-  transform:translateY(-1px);
-  box-shadow:0 4px 20px rgba(201,152,58,0.35);
-}
-
-/* ─── SPICE SHOWCASE ─── */
-#spice-showcase {
-  padding:80px 0;
-  background:var(--surface);
-  overflow:hidden;
-}
-.showcase-inner {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0;
-  align-items:stretch;
-  min-height:500px;
-}
-.showcase-visual {
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 30% 50%, rgba(180,80,20,0.7) 0%, transparent 60%),
-    radial-gradient(ellipse at 70% 80%, rgba(201,152,58,0.5) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 20%, rgba(120,40,40,0.6) 0%, transparent 50%),
-    linear-gradient(135deg, #1a0a03, #120705);
-  display:flex; align-items:center; justify-content:center;
-}
-.showcase-orbs {
-  position:absolute; inset:0;
-  display:flex; align-items:center; justify-content:center;
-}
-.orb {
-  position:absolute;
-  border-radius:50%;
-  filter:blur(20px);
-  animation:orbFloat 6s ease-in-out infinite;
-}
-.orb1 { width:120px;height:120px; background:rgba(201,152,58,0.3); top:20%; left:20%; animation-delay:0s; }
-.orb2 { width:180px;height:180px; background:rgba(180,60,20,0.25); bottom:15%; right:15%; animation-delay:-2s; }
-.orb3 { width:80px;height:80px; background:rgba(201,152,58,0.2); top:60%; left:60%; animation-delay:-4s; }
-@keyframes orbFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
-.showcase-product-icon {
-  font-size:8rem;
-  position:relative; z-index:2;
-  filter:drop-shadow(0 0 30px rgba(201,152,58,0.5));
-  animation:iconFloat 4s ease-in-out infinite;
-}
-@keyframes iconFloat { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-15px) rotate(5deg)} }
-.showcase-content {
-  padding:60px 48px;
-  display:flex; flex-direction:column; justify-content:center;
-}
-.showcase-tag {
-  display:inline-block;
-  background:rgba(201,152,58,0.1);
-  border:1px solid rgba(201,152,58,0.3);
-  color:var(--gold);
-  font-size:0.7rem;
-  letter-spacing:0.2em;
-  padding:5px 16px;
-  margin-bottom:24px;
-  font-family:var(--font-ar);
-  align-self:flex-start;
-}
-.showcase-title {
-  font-family:var(--font-body);
-  font-size:2.2rem;
-  color:var(--cream);
-  line-height:1.4;
-  margin-bottom:8px;
-}
-.showcase-subtitle {
-  color:var(--gold);
-  font-family:var(--font-ar);
-  font-size:0.9rem;
-  margin-bottom:20px;
-  font-style:italic;
-}
-.showcase-desc {
-  color:var(--text2);
-  line-height:2;
-  font-size:0.9rem;
-  margin-bottom:32px;
-}
-.weight-options {
-  display:flex; gap:10px; flex-wrap:wrap;
-  margin-bottom:28px;
-}
-.weight-opt {
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text2);
-  padding:8px 18px;
-  font-family:var(--font-ar);
-  font-size:0.82rem;
-  cursor:pointer;
-  border-radius:3px;
-  transition:all 0.2s;
-  display:flex; flex-direction:column; align-items:center; gap:2px;
-}
-.weight-opt:hover, .weight-opt.selected {
-  border-color:var(--gold);
-  color:var(--gold);
-  background:rgba(201,152,58,0.08);
-}
-.weight-gram { font-weight:700; font-size:0.95rem; }
-.weight-price { font-size:0.72rem; color:var(--text2); }
-.weight-opt.selected .weight-price { color:var(--gold); }
-.weight-opt.offer {
-  border-color:var(--red2);
-  position:relative;
-}
-.weight-opt.offer::after {
-  content:'عرض';
-  position:absolute; top:-8px; right:-4px;
-  background:var(--red2);
-  color:#fff;
-  font-size:0.55rem;
-  padding:1px 5px;
-  border-radius:2px;
-  font-family:var(--font-ar);
-}
-
-/* ─── SHIPPING / PRICING INFO ─── */
-#shipping-info {
-  padding:80px 0;
-}
-.shipping-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:24px;
-  margin-bottom:40px;
-}
-.shipping-card {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:32px;
-  position:relative;
-  overflow:hidden;
-}
-.shipping-card::before {
-  content:'';
-  position:absolute; top:0; right:0;
-  width:80px; height:80px;
-  background:radial-gradient(circle at top right, rgba(201,152,58,0.08), transparent 70%);
-}
-.shipping-card-icon { font-size:2rem; margin-bottom:16px; display:block; }
-.shipping-card-title {
-  font-family:var(--font-body);
-  font-size:1.3rem;
-  color:var(--cream);
-  margin-bottom:8px;
-}
-.shipping-card-sub {
-  font-size:0.78rem;
-  color:var(--gold);
-  margin-bottom:16px;
-  font-style:italic;
-}
-.shipping-card-desc {
-  font-size:0.85rem;
-  color:var(--text2);
-  line-height:1.9;
-}
-.zone-table {
-  width:100%; border-collapse:collapse;
-  margin-top:16px;
-}
-.zone-table th {
-  background:rgba(201,152,58,0.08);
-  color:var(--gold);
-  padding:10px 16px;
-  font-size:0.78rem;
-  text-align:right;
-  font-family:var(--font-ar);
-  border-bottom:1px solid var(--border);
-}
-.zone-table td {
-  padding:10px 16px;
-  font-size:0.82rem;
-  color:var(--text2);
-  border-bottom:1px solid rgba(201,152,58,0.08);
-}
-.zone-table tr:last-child td { border-bottom:none; }
-.zone-table tr:hover td { background:rgba(201,152,58,0.03); color:var(--text); }
-.zone-free { color:var(--gold); font-weight:600; }
-
-/* ─── CLOTHING SECTION ─── */
-#clothing {
-  padding:100px 0;
-  background:var(--surface);
-}
-.clothing-showcase {
-  display:grid;
-  grid-template-columns:1fr 2fr;
-  gap:32px;
-  align-items:start;
-}
-.clothing-info-card {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:32px;
-  position:sticky; top:120px;
-}
-.color-swatches {
-  display:flex; gap:8px; flex-wrap:wrap;
-  margin:16px 0;
-}
-.swatch {
-  width:32px; height:32px;
-  border-radius:50%;
-  border:2px solid transparent;
-  cursor:pointer;
-  transition:all 0.2s;
-  position:relative;
-}
-.swatch:hover, .swatch.active {
-  border-color:var(--gold);
-  transform:scale(1.15);
-}
-.swatch[data-color="white"] { background:#f5f0e8; }
-.swatch[data-color="black"] { background:#1a1a1a; }
-.swatch[data-color="red"] { background:#8b2020; }
-.swatch[data-color="navy"] { background:#1a1a3a; }
-.swatch[data-color="olive"] { background:#4a5a20; }
-.swatch[data-color="brown"] { background:#5a3a1a; }
-.swatch[data-color="gold"] { background:#c9983a; }
-.swatch[data-color="emerald"] { background:#1a5a3a; }
-.sizes-grid {
-  display:grid; grid-template-columns:repeat(4,1fr);
-  gap:6px; margin:16px 0;
-}
-.size-btn {
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text2);
-  padding:7px 4px;
-  font-size:0.78rem;
-  font-family:var(--font-ar);
-  cursor:pointer;
-  border-radius:3px;
-  transition:all 0.2s;
-  text-align:center;
-}
-.size-btn:hover, .size-btn.active {
-  border-color:var(--gold);
-  color:var(--gold);
-  background:rgba(201,152,58,0.08);
-}
-.size-btn.unavailable {
-  opacity:0.35;
-  cursor:not-allowed;
-  text-decoration:line-through;
-}
-.clothing-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-.clothing-card {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:6px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:all 0.3s;
-}
-.clothing-card:hover {
-  border-color:rgba(201,152,58,0.4);
-  transform:translateY(-3px);
-}
-.clothing-img {
-  aspect-ratio:3/4;
-  background:linear-gradient(135deg, var(--bg), var(--surface2));
-  display:flex; align-items:center; justify-content:center;
-  font-size:5rem;
-  position:relative;
-  overflow:hidden;
-}
-.clothing-img-overlay {
-  position:absolute; inset:0;
-  background:linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.6));
-}
-.clothing-body { padding:16px; }
-.clothing-colors {
-  display:flex; gap:4px; margin-top:8px;
-}
-.mini-swatch {
-  width:14px; height:14px;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,0.1);
-}
-
-/* ─── PROCESS / HOW IT WORKS ─── */
-#how-it-works {
-  padding:100px 0;
-}
-.steps-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:24px;
-  position:relative;
-}
-.steps-grid::before {
-  content:'';
-  position:absolute;
-  top:40px; right:12%; left:12%;
-  height:1px;
-  background:linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
-  opacity:0.3;
-}
-.step-card {
-  text-align:center;
-  padding:32px 20px;
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:6px;
-  position:relative;
-  transition:all 0.3s;
-}
-.step-card:hover {
-  border-color:rgba(201,152,58,0.4);
-  transform:translateY(-4px);
-}
-.step-num {
-  width:56px; height:56px;
-  border:2px solid var(--gold);
-  border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--font-display);
-  font-size:1.2rem;
-  color:var(--gold);
-  margin:0 auto 20px;
-  position:relative; z-index:2;
-  background:var(--surface2);
-}
-.step-icon { font-size:1.5rem; margin-bottom:16px; }
-.step-title {
-  font-family:var(--font-body);
-  font-size:1.1rem;
-  color:var(--cream);
-  margin-bottom:8px;
-}
-.step-desc {
-  font-size:0.8rem;
-  color:var(--text2);
-  line-height:1.8;
-}
-
-/* ─── PAYMENT METHODS ─── */
-#payment {
-  padding:80px 0;
-  background:var(--surface);
-}
-.payment-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.payment-card {
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:28px;
-  text-align:center;
-  transition:all 0.3s;
-}
-.payment-card:hover {
-  border-color:rgba(201,152,58,0.4);
-  transform:translateY(-2px);
-}
-.payment-icon { font-size:2.8rem; margin-bottom:14px; }
-.payment-title {
-  font-family:var(--font-body);
-  font-size:1.1rem;
-  color:var(--cream);
-  margin-bottom:6px;
-}
-.payment-desc {
-  font-size:0.78rem;
-  color:var(--text2);
-  line-height:1.8;
-}
-
-/* ─── TESTIMONIALS ─── */
-#testimonials {
-  padding:100px 0;
-}
-.testimonials-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:24px;
-}
-.testi-card {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:32px;
-  position:relative;
-  transition:all 0.3s;
-}
-.testi-card:hover { border-color:rgba(201,152,58,0.3); }
-.testi-quote {
-  font-family:var(--font-display);
-  font-size:3rem;
-  color:rgba(201,152,58,0.15);
-  position:absolute;
-  top:16px; right:20px;
-  line-height:1;
-}
-.testi-stars {
-  color:var(--gold);
-  font-size:0.85rem;
-  letter-spacing:2px;
-  margin-bottom:14px;
-}
-.testi-text {
-  color:var(--text2);
-  font-size:0.88rem;
-  line-height:2;
-  margin-bottom:20px;
-  font-family:var(--font-body);
-}
-.testi-author {
-  display:flex; align-items:center; gap:12px;
-  border-top:1px solid var(--border);
-  padding-top:16px;
-}
-.testi-avatar {
-  width:40px; height:40px;
-  border-radius:50%;
-  background:linear-gradient(135deg, var(--gold), var(--red2));
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--font-ar);
-  font-size:0.9rem;
-  color:#fff;
-  font-weight:700;
-  flex-shrink:0;
-}
-.testi-name {
-  font-family:var(--font-ar);
-  font-size:0.85rem;
-  color:var(--cream);
-}
-.testi-location {
-  font-size:0.72rem;
-  color:var(--text2);
-}
-
-/* ─── CART SIDEBAR ─── */
-#cart-overlay {
-  position:fixed; inset:0;
-  background:rgba(0,0,0,0.6);
-  z-index:200;
-  backdrop-filter:blur(4px);
-  opacity:0; visibility:hidden;
-  transition:all 0.3s;
-}
-#cart-overlay.open { opacity:1; visibility:visible; }
-#cart-sidebar {
-  position:fixed; top:0; left:0;
-  width:420px; height:100vh;
-  background:var(--surface);
-  z-index:201;
-  border-right:1px solid var(--border);
-  transform:translateX(-100%);
-  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
-  display:flex; flex-direction:column;
-}
-#cart-sidebar.open { transform:translateX(0); }
-.cart-header {
-  padding:24px;
-  border-bottom:1px solid var(--border);
-  display:flex; align-items:center; justify-content:space-between;
-}
-.cart-header-title {
-  font-family:var(--font-body);
-  font-size:1.2rem;
-  color:var(--cream);
-}
-.cart-close {
-  background:transparent;
-  border:1px solid var(--border);
-  color:var(--text2);
-  width:36px; height:36px;
-  border-radius:50%;
-  cursor:pointer;
-  font-size:1.1rem;
-  transition:all 0.2s;
-  display:flex; align-items:center; justify-content:center;
-}
-.cart-close:hover { border-color:var(--gold); color:var(--gold); }
-.cart-items {
-  flex:1; overflow-y:auto;
-  padding:20px;
-  display:flex; flex-direction:column; gap:16px;
-}
-.cart-item {
-  display:flex; gap:12px;
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:14px;
-  position:relative;
-}
-.cart-item-img {
-  width:60px; height:60px;
-  border-radius:4px;
-  background:var(--bg);
-  display:flex; align-items:center; justify-content:center;
-  font-size:1.8rem;
-  flex-shrink:0;
-}
-.cart-item-info { flex:1; }
-.cart-item-name {
-  font-family:var(--font-ar);
-  font-size:0.85rem;
-  color:var(--cream);
-  margin-bottom:4px;
-}
-.cart-item-variant {
-  font-size:0.72rem;
-  color:var(--gold);
-  margin-bottom:8px;
-}
-.cart-item-controls {
-  display:flex; align-items:center; gap:8px;
-}
-.qty-btn {
-  width:24px; height:24px;
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text2);
-  cursor:pointer;
-  border-radius:3px;
-  font-size:0.9rem;
-  transition:all 0.2s;
-  display:flex; align-items:center; justify-content:center;
-}
-.qty-btn:hover { border-color:var(--gold); color:var(--gold); }
-.qty-num {
-  font-size:0.85rem;
-  color:var(--text);
-  min-width:20px;
-  text-align:center;
-}
-.cart-item-price {
-  font-family:var(--font-display);
-  font-size:0.9rem;
-  color:var(--gold2);
-  white-space:nowrap;
-}
-.cart-item-remove {
-  position:absolute; top:10px; left:10px;
-  background:transparent;
-  border:none;
-  color:var(--text2);
-  cursor:pointer;
-  font-size:0.75rem;
-  transition:color 0.2s;
-}
-.cart-item-remove:hover { color:var(--red2); }
-.cart-empty {
-  text-align:center;
-  padding:48px 24px;
-  color:var(--text2);
-}
-.cart-empty-icon { font-size:3rem; margin-bottom:16px; }
-.cart-footer {
-  padding:20px;
-  border-top:1px solid var(--border);
-}
-.cart-subtotal {
-  display:flex; justify-content:space-between;
-  margin-bottom:12px;
-}
-.cart-subtotal-label {
-  font-size:0.85rem;
-  color:var(--text2);
-}
-.cart-subtotal-price {
-  font-family:var(--font-display);
-  font-size:1.1rem;
-  color:var(--gold2);
-}
-.cart-shipping-note {
-  font-size:0.75rem;
-  color:var(--text2);
-  text-align:center;
-  margin-bottom:16px;
-  padding:10px;
-  background:rgba(201,152,58,0.05);
-  border-radius:4px;
-  border:1px solid rgba(201,152,58,0.1);
-}
-.btn-checkout {
-  width:100%;
-  background:linear-gradient(135deg, var(--gold), var(--gold2));
-  border:none;
-  color:var(--bg);
-  padding:14px;
-  font-family:var(--font-ar);
-  font-size:0.9rem;
-  font-weight:700;
-  cursor:pointer;
-  border-radius:4px;
-  transition:all 0.2s;
-}
-.btn-checkout:hover { opacity:0.9; transform:translateY(-1px); }
-
-/* ─── CHECKOUT MODAL ─── */
-#checkout-modal {
-  position:fixed; inset:0;
-  background:rgba(0,0,0,0.8);
-  z-index:300;
-  display:flex; align-items:center; justify-content:center;
-  opacity:0; visibility:hidden;
-  transition:all 0.3s;
-  padding:20px;
-}
-#checkout-modal.open { opacity:1; visibility:visible; }
-.checkout-box {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:40px;
-  width:100%; max-width:600px;
-  max-height:90vh;
-  overflow-y:auto;
-  transform:scale(0.95);
-  transition:transform 0.3s;
-}
-#checkout-modal.open .checkout-box { transform:scale(1); }
-.checkout-title {
-  font-family:var(--font-body);
-  font-size:1.6rem;
-  color:var(--cream);
-  margin-bottom:8px;
-}
-.checkout-subtitle {
-  font-size:0.82rem;
-  color:var(--gold);
-  margin-bottom:28px;
-  font-style:italic;
-}
-.form-row {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  margin-bottom:14px;
-}
-.form-group {
-  display:flex; flex-direction:column;
-  gap:6px;
-  margin-bottom:14px;
-}
-.form-label {
-  font-size:0.78rem;
-  color:var(--text2);
-  font-family:var(--font-ar);
-}
-.form-input, .form-select, .form-textarea {
-  background:var(--bg);
-  border:1px solid var(--border);
-  color:var(--text);
-  padding:10px 14px;
-  font-family:var(--font-ar);
-  font-size:0.85rem;
-  border-radius:4px;
-  outline:none;
-  transition:border-color 0.2s;
-  direction:rtl;
-}
-.form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color:var(--gold);
-}
-.form-textarea { resize:vertical; min-height:80px; }
-.city-selector {
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:8px; margin-bottom:14px;
-}
-.city-btn {
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text2);
-  padding:8px 4px;
-  font-family:var(--font-ar);
-  font-size:0.72rem;
-  cursor:pointer;
-  border-radius:3px;
-  transition:all 0.2s;
-  text-align:center;
-}
-.city-btn:hover, .city-btn.selected {
-  border-color:var(--gold);
-  color:var(--gold);
-  background:rgba(201,152,58,0.08);
-}
-.city-btn .city-extra { font-size:0.62rem; color:var(--text2); display:block; }
-.city-btn.selected .city-extra { color:var(--gold); }
-.shipping-estimate {
-  background:rgba(201,152,58,0.06);
-  border:1px solid rgba(201,152,58,0.15);
-  border-radius:4px;
-  padding:14px 16px;
-  margin-bottom:16px;
-  display:flex; justify-content:space-between; align-items:center;
-}
-.shipping-estimate-label {
-  font-size:0.8rem;
-  color:var(--text2);
-}
-.shipping-estimate-price {
-  font-family:var(--font-display);
-  font-size:1rem;
-  color:var(--gold2);
-}
-.order-total {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:16px;
-  margin-bottom:20px;
-}
-.order-total-row {
-  display:flex; justify-content:space-between;
-  padding:6px 0;
-  font-size:0.82rem;
-}
-.order-total-row.final {
-  border-top:1px solid var(--border);
-  margin-top:8px;
-  padding-top:12px;
-  font-size:1rem;
-  color:var(--cream);
-}
-.order-total-row.final .order-total-val {
-  font-family:var(--font-display);
-  color:var(--gold2);
-  font-size:1.2rem;
-}
-.payment-methods-select {
-  display:grid; grid-template-columns:repeat(2,1fr);
-  gap:10px; margin-bottom:20px;
-}
-.pay-method {
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text2);
-  padding:12px;
-  font-family:var(--font-ar);
-  font-size:0.8rem;
-  cursor:pointer;
-  border-radius:4px;
-  transition:all 0.2s;
-  text-align:center;
-  display:flex; flex-direction:column; align-items:center; gap:6px;
-}
-.pay-method:hover, .pay-method.selected {
-  border-color:var(--gold);
-  color:var(--gold);
-  background:rgba(201,152,58,0.06);
-}
-.pay-method-icon { font-size:1.5rem; }
-.bank-info {
-  background:rgba(201,152,58,0.05);
-  border:1px solid rgba(201,152,58,0.2);
-  border-radius:4px;
-  padding:16px;
-  margin-bottom:16px;
-  font-size:0.8rem;
-  color:var(--text2);
-  line-height:2;
-}
-.bank-info strong { color:var(--gold); }
-
-/* ─── ORDER TRACKING ─── */
-#tracking {
-  padding:100px 0;
-  background:var(--surface);
-}
-.tracking-search {
-  max-width:500px; margin:0 auto 48px;
-  display:flex; gap:10px;
-}
-.tracking-input {
-  flex:1;
-  background:var(--surface2);
-  border:1px solid var(--border);
-  color:var(--text);
-  padding:12px 20px;
-  font-family:var(--font-ar);
-  font-size:0.9rem;
-  border-radius:4px;
-  outline:none;
-  direction:rtl;
-}
-.tracking-input:focus { border-color:var(--gold); }
-.btn-track {
-  background:linear-gradient(135deg, var(--gold), var(--gold2));
-  border:none;
-  color:var(--bg);
-  padding:12px 24px;
-  font-family:var(--font-ar);
-  font-size:0.85rem;
-  font-weight:600;
-  cursor:pointer;
-  border-radius:4px;
-  transition:all 0.2s;
-}
-.btn-track:hover { opacity:0.9; }
-.tracking-result {
-  max-width:700px; margin:0 auto;
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:32px;
-  display:none;
-}
-.tracking-result.show { display:block; animation:fadeUp 0.4s ease; }
-.tracking-header {
-  display:flex; justify-content:space-between; align-items:start;
-  margin-bottom:28px; padding-bottom:20px;
-  border-bottom:1px solid var(--border);
-}
-.tracking-order-num {
-  font-family:var(--font-display);
-  font-size:0.85rem;
-  color:var(--gold);
-  margin-bottom:4px;
-}
-.tracking-status {
-  display:inline-block;
-  padding:4px 14px;
-  background:rgba(201,152,58,0.1);
-  border:1px solid rgba(201,152,58,0.3);
-  color:var(--gold);
-  font-size:0.75rem;
-  border-radius:100px;
-  font-family:var(--font-ar);
-}
-.tracking-steps {
-  display:flex; gap:0;
-  position:relative;
-}
-.tracking-steps::before {
-  content:'';
-  position:absolute; top:16px; right:16px; left:16px;
-  height:2px;
-  background:var(--border);
-}
-.tracking-step {
-  flex:1; text-align:center; position:relative; z-index:2;
-}
-.t-step-dot {
-  width:32px; height:32px;
-  border-radius:50%;
-  border:2px solid var(--border);
-  background:var(--surface2);
-  margin:0 auto 10px;
-  display:flex; align-items:center; justify-content:center;
-  font-size:0.75rem;
-  color:var(--text2);
-  transition:all 0.3s;
-}
-.tracking-step.done .t-step-dot {
-  border-color:var(--gold);
-  background:var(--gold);
-  color:var(--bg);
-}
-.tracking-step.current .t-step-dot {
-  border-color:var(--gold);
-  background:transparent;
-  color:var(--gold);
-  animation:pulseDot 1.5s ease-in-out infinite;
-}
-@keyframes pulseDot { 0%,100%{box-shadow:0 0 0 0 rgba(201,152,58,0.4)} 50%{box-shadow:0 0 0 8px rgba(201,152,58,0)} }
-.t-step-label {
-  font-size:0.72rem;
-  color:var(--text2);
-  font-family:var(--font-ar);
-}
-.tracking-step.done .t-step-label,
-.tracking-step.current .t-step-label { color:var(--gold); }
-
-/* ─── FOOTER ─── */
-footer {
-  background:var(--surface);
-  border-top:1px solid var(--border);
-  padding:80px 0 0;
-}
-.footer-grid {
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:40px;
-  margin-bottom:60px;
-}
-.footer-brand { }
-.footer-logo {
-  font-family:var(--font-display);
-  font-size:1.8rem;
-  color:var(--gold);
-  letter-spacing:0.2em;
-  margin-bottom:12px;
-}
-.footer-tagline {
-  font-family:var(--font-body);
-  font-size:1rem;
-  color:var(--cream2);
-  margin-bottom:8px;
-}
-.footer-desc {
-  font-size:0.82rem;
-  color:var(--text2);
-  line-height:2;
-  margin-bottom:24px;
-}
-.social-links { display:flex; gap:10px; }
-.social-btn {
-  width:38px; height:38px;
-  border:1px solid var(--border);
-  border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  color:var(--text2);
-  text-decoration:none;
-  font-size:0.85rem;
-  transition:all 0.2s;
-}
-.social-btn:hover { border-color:var(--gold); color:var(--gold); }
-.footer-col-title {
-  font-family:var(--font-body);
-  font-size:0.95rem;
-  color:var(--cream);
-  margin-bottom:20px;
-  position:relative;
-  padding-bottom:10px;
-}
-.footer-col-title::after {
-  content:'';
-  position:absolute; bottom:0; right:0;
-  width:30px; height:1px;
-  background:var(--gold);
-}
-.footer-links { list-style:none; }
-.footer-links li { margin-bottom:10px; }
-.footer-links a {
-  color:var(--text2);
-  text-decoration:none;
-  font-size:0.82rem;
-  transition:color 0.2s;
-}
-.footer-links a:hover { color:var(--gold); }
-.footer-contact-item {
-  display:flex; gap:10px;
-  margin-bottom:12px;
-  font-size:0.82rem;
-  color:var(--text2);
-  align-items:flex-start;
-}
-.footer-contact-icon { color:var(--gold); font-size:0.9rem; margin-top:2px; flex-shrink:0; }
-.footer-bottom {
-  border-top:1px solid var(--border);
-  padding:24px 0;
-  display:flex; align-items:center; justify-content:space-between;
-  flex-wrap:wrap; gap:12px;
-}
-.footer-copy {
-  font-size:0.75rem;
-  color:var(--text2);
-}
-.footer-langs {
-  display:flex; gap:10px;
-}
-.footer-lang {
-  font-size:0.72rem;
-  color:var(--text2);
-  cursor:pointer;
-  transition:color 0.2s;
-}
-.footer-lang:hover { color:var(--gold); }
-
-/* ─── MOBILE MENU ─── */
-#mobile-menu {
-  position:fixed; top:0; right:0;
-  width:300px; height:100vh;
-  background:var(--surface);
-  z-index:200;
-  border-left:1px solid var(--border);
-  transform:translateX(100%);
-  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
-  padding:80px 24px 40px;
-  display:none;
-}
-#mobile-menu.open { transform:translateX(0); }
-.mobile-nav-links { list-style:none; }
-.mobile-nav-links li { border-bottom:1px solid var(--border); }
-.mobile-nav-links a {
-  display:block;
-  padding:16px 0;
-  color:var(--text);
-  text-decoration:none;
-  font-family:var(--font-ar);
-  font-size:1rem;
-  transition:color 0.2s;
-}
-.mobile-nav-links a:hover { color:var(--gold); }
-
-/* ─── TOAST ─── */
-#toast {
-  position:fixed;
-  bottom:32px; right:32px;
-  background:var(--surface2);
-  border:1px solid var(--gold);
-  color:var(--text);
-  padding:14px 24px;
-  border-radius:6px;
-  font-family:var(--font-ar);
-  font-size:0.85rem;
-  z-index:500;
-  display:flex; align-items:center; gap:10px;
-  transform:translateY(100px);
-  opacity:0;
-  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
-  max-width:320px;
-}
-#toast.show { transform:translateY(0); opacity:1; }
-.toast-icon { font-size:1.2rem; color:var(--gold); flex-shrink:0; }
-
-/* ─── ANIMATIONS ─── */
-.reveal {
-  opacity:0;
-  transform:translateY(40px);
-  transition:opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* ─── RESPONSIVE ─── */
-@media (max-width:1024px) {
-  .cats-grid { grid-template-columns:repeat(2,1fr); }
-  .cat-card:first-child { grid-row:auto; }
-  .showcase-inner { grid-template-columns:1fr; }
-  .showcase-visual { min-height:300px; }
-  .clothing-showcase { grid-template-columns:1fr; }
-  .clothing-info-card { position:static; }
-  .footer-grid { grid-template-columns:1fr 1fr; }
-}
-@media (max-width:768px) {
-  nav { padding:12px 20px; }
-  nav.scrolled { padding:10px 20px; }
-  .nav-links, .btn-cart { display:none; }
-  .hamburger { display:flex; }
-  #mobile-menu { display:block; }
-  .hero-stats { gap:30px; bottom:20px; }
-  .cats-grid { grid-template-columns:1fr 1fr; gap:12px; }
-  .products-grid { grid-template-columns:1fr 1fr; gap:12px; }
-  .steps-grid { grid-template-columns:1fr 1fr; }
-  .steps-grid::before { display:none; }
-  .payment-grid { grid-template-columns:1fr; }
-  .testimonials-grid { grid-template-columns:1fr; }
-  .shipping-grid { grid-template-columns:1fr; }
-  .clothing-grid { grid-template-columns:1fr 1fr; }
-  .footer-grid { grid-template-columns:1fr; }
-  .form-row { grid-template-columns:1fr; }
-  .city-selector { grid-template-columns:repeat(2,1fr); }
-  #cart-sidebar { width:100%; }
-  .payment-methods-select { grid-template-columns:1fr 1fr; }
-  .lang-tagline { display:none; }
-  .container { padding:0 16px; }
-}
-@media (max-width:480px) {
-  .cats-grid { grid-template-columns:1fr; }
-  .products-grid { grid-template-columns:1fr; }
-  .clothing-grid { grid-template-columns:1fr; }
-  .hero-title { font-size:3.5rem; }
-  .hero-ctas { flex-direction:column; align-items:center; }
-  .tracking-steps { gap:4px; }
-  .t-step-label { font-size:0.6rem; }
-}
-
-/* ─── CUSTOM CURSOR ─── */
-@media (hover:hover) {
-  * { cursor:none !important; }
-  #cursor {
-    width:12px; height:12px;
-    background:var(--gold);
-    border-radius:50%;
-    position:fixed;
-    pointer-events:none;
-    z-index:9999;
-    transition:transform 0.15s ease, background 0.2s;
-    mix-blend-mode:difference;
-  }
-  #cursor-trail {
-    width:32px; height:32px;
-    border:1px solid rgba(201,152,58,0.5);
-    border-radius:50%;
-    position:fixed;
-    pointer-events:none;
-    z-index:9998;
-    transition:all 0.3s ease;
-    transform:translate(-10px,-10px);
-  }
-}
+:root{--bg:#0a0705;--s1:#110e0a;--s2:#1a1410;--g:#c9983a;--g2:#e8b84b;--r:#b03030;--cr:#f0e6d0;--t:#e8dcc8;--t2:#a89880;--br:rgba(201,152,58,0.25);--fa:'Noto Kufi Arabic',serif;--fd:'Cinzel Decorative',serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:var(--fa);overflow-x:hidden;direction:rtl}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--g);border-radius:3px}
+#lb{position:fixed;top:0;left:0;right:0;background:rgba(10,7,5,.97);border-bottom:1px solid var(--br);z-index:100;padding:7px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.lb{padding:3px 9px;border:1px solid var(--br);background:transparent;color:var(--t2);font-family:var(--fa);font-size:.7rem;cursor:pointer;border-radius:2px;transition:all .2s}
+.lb:hover,.lb.on{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:600}
+#lt{font-size:.68rem;color:var(--t2)}
+nav{position:fixed;top:36px;left:0;right:0;z-index:99;padding:13px 32px;display:flex;align-items:center;justify-content:space-between;transition:all .3s}
+nav.sc{background:rgba(10,7,5,.97);border-bottom:1px solid var(--br);padding:9px 32px}
+.nl{font-family:var(--fd);font-size:1.25rem;color:var(--g);letter-spacing:.15em;text-decoration:none}
+.nl span{display:block;font-family:var(--fa);font-size:.58rem;color:var(--t2)}
+.nm{display:flex;gap:20px;list-style:none}
+.nm a{color:var(--t2);text-decoration:none;font-size:.8rem;transition:color .2s}
+.nm a:hover{color:var(--g)}
+.nc{display:flex;gap:8px;align-items:center}
+.bc{background:transparent;border:1px solid var(--g);color:var(--g);padding:7px 14px;font-family:var(--fa);font-size:.78rem;cursor:pointer;border-radius:2px;transition:all .2s;display:flex;align-items:center;gap:5px}
+.bc:hover{background:var(--g);color:var(--bg)}
+.cc{background:var(--r);color:#fff;border-radius:50%;width:16px;height:16px;font-size:.58rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+.hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hb span{width:22px;height:2px;background:var(--g);border-radius:2px}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:88px}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,152,58,.1),transparent 70%),radial-gradient(ellipse 50% 80% at 80% 50%,rgba(139,32,32,.07),transparent 60%)}
+.hc{position:relative;z-index:2;text-align:center;max-width:840px;padding:0 18px}
+.hbadge{display:inline-block;border:1px solid var(--g);color:var(--g);padding:5px 16px;font-size:.68rem;letter-spacing:.2em;margin-bottom:26px}
+.ht{font-family:var(--fd);font-size:clamp(3.2rem,10vw,7.5rem);color:var(--g);letter-spacing:.2em;line-height:1;margin-bottom:8px;text-shadow:0 0 50px rgba(201,152,58,.3)}
+.hs1{font-family:var(--fa);font-size:clamp(1.1rem,3vw,1.8rem);color:var(--cr);margin-bottom:4px}
+.hs2{font-size:.85rem;color:var(--t2);margin-bottom:32px;font-style:italic}
+.hd{font-size:.88rem;color:var(--t2);max-width:540px;margin:0 auto 36px;line-height:2}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bp{background:linear-gradient(135deg,var(--g),var(--g2));color:var(--bg);border:none;padding:12px 30px;font-family:var(--fa);font-size:.86rem;font-weight:600;cursor:pointer;border-radius:2px;transition:all .3s}
+.bp:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(201,152,58,.35)}
+.bs{background:transparent;color:var(--cr);border:1px solid var(--t2);padding:12px 30px;font-family:var(--fa);font-size:.86rem;cursor:pointer;border-radius:2px;transition:all .3s}
+.bs:hover{border-color:var(--g);color:var(--g)}
+.hst{position:absolute;bottom:36px;left:0;right:0;display:flex;justify-content:center;gap:44px;flex-wrap:wrap}
+.si .sn{font-family:var(--fd);font-size:1.5rem;color:var(--g);display:block}
+.si .sl{font-size:.68rem;color:var(--t2)}
+section{position:relative;z-index:1}
+.sec{padding:72px 0}.secd{background:var(--s1)}
+.con{max-width:1220px;margin:0 auto;padding:0 26px}
+.sh{text-align:center;margin-bottom:44px}
+.se{display:block;font-size:.68rem;letter-spacing:.26em;color:var(--g);margin-bottom:9px}
+.st{font-family:var(--fa);font-size:clamp(1.5rem,3.2vw,2.2rem);color:var(--cr)}
+.sl2{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:10px}
+.sl2::before,.sl2::after{content:'';height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--g))}
+.sl2::after{background:linear-gradient(270deg,transparent,var(--g))}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cc2{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;border-radius:4px;border:1px solid var(--br);transition:all .3s}
+.cc2:first-child{grid-row:span 2;aspect-ratio:auto}
+.cc2:hover{border-color:rgba(201,152,58,.5);transform:translateY(-3px)}
+.cbg{position:absolute;inset:0;transition:transform .5s}
+.cc2:hover .cbg{transform:scale(1.05)}
+.co{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.15) 60%,transparent)}
+.ccon{position:absolute;bottom:0;right:0;left:0;padding:20px}
+.ci{font-size:2rem;margin-bottom:8px;display:block}
+.cn{font-family:var(--fa);font-size:1.2rem;color:var(--cr);display:block;margin-bottom:2px}
+.cku{font-size:.74rem;color:var(--g);display:block;margin-bottom:5px;font-style:italic}
+.cct{font-size:.68rem;color:var(--t2)}
+.bg-sp{background:radial-gradient(ellipse at 30% 70%,rgba(180,80,20,.85),transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(201,152,58,.6),transparent 60%),linear-gradient(135deg,#1a0e05,#2d1a08)}
+.bg-cl{background:radial-gradient(ellipse at 50% 80%,rgba(80,20,20,.9),transparent 60%),linear-gradient(135deg,#0d0505,#1a0a0a)}
+.bg-sm{background:radial-gradient(ellipse at 60% 40%,rgba(160,40,40,.85),transparent 55%),linear-gradient(135deg,#100505,#1e0808)}
+.bg-hr{background:radial-gradient(ellipse at 40% 60%,rgba(40,100,40,.8),transparent 55%),linear-gradient(135deg,#030a03,#071207)}
+.bg-ac{background:radial-gradient(ellipse at 50% 50%,rgba(60,40,100,.8),transparent 60%),linear-gradient(135deg,#050310,#0a0720)}
+.pf{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.pfb{padding:6px 18px;border:1px solid var(--br);background:transparent;color:var(--t2);font-family:var(--fa);font-size:.78rem;cursor:pointer;border-radius:100px;transition:all .2s}
+.pfb:hover,.pfb.on{background:var(--g);border-color:var(--g);color:var(--bg)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pc{background:var(--s2);border:1px solid var(--br);border-radius:5px;overflow:hidden;transition:all .3s}
+.pc:hover{transform:translateY(-3px);border-color:rgba(201,152,58,.45);box-shadow:0 14px 44px rgba(0,0,0,.5)}
+.pi{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;background:var(--s1)}
+.pbadge{position:absolute;top:9px;right:9px;font-size:.66rem;padding:2px 8px;border-radius:2px;font-family:var(--fa)}
+.pnew{background:var(--g);color:var(--bg)}.psale{background:var(--r);color:#fff}
+.pb{padding:16px}
+.pcat{font-size:.64rem;color:var(--g);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.pn{font-family:var(--fa);font-size:1.05rem;color:var(--cr);margin-bottom:2px}
+.pnk{font-size:.72rem;color:var(--t2);margin-bottom:9px;font-style:italic}
+.pvs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.pv{padding:3px 8px;border:1px solid var(--br);background:transparent;color:var(--t2);font-size:.68rem;font-family:var(--fa);cursor:pointer;border-radius:2px;transition:all .2s}
+.pv:hover,.pv.on{border-color:var(--g);color:var(--g);background:rgba(201,152,58,.08)}
+.ppr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pp{font-family:var(--fd);font-size:1.2rem;color:var(--g2)}
+.bac{width:100%;background:linear-gradient(135deg,var(--g),var(--g2));border:none;color:var(--bg);padding:8px;font-family:var(--fa);font-size:.8rem;font-weight:600;cursor:pointer;border-radius:3px;transition:all .2s}
+.bac:hover{opacity:.9;transform:translateY(-1px)}
+.sw{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:400px}
+.sv{background:radial-gradient(ellipse at 30% 50%,rgba(180,80,20,.65),transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(201,152,58,.45),transparent 50%),linear-gradient(135deg,#1a0a03,#120705);display:flex;align-items:center;justify-content:center;font-size:6.5rem;border-radius:4px 0 0 4px}
+.scon{padding:44px 36px;display:flex;flex-direction:column;justify-content:center}
+.stag{display:inline-block;background:rgba(201,152,58,.1);border:1px solid rgba(201,152,58,.3);color:var(--g);font-size:.66rem;letter-spacing:.16em;padding:4px 12px;margin-bottom:18px;align-self:flex-start}
+.stt{font-family:var(--fa);font-size:1.9rem;color:var(--cr);line-height:1.4;margin-bottom:5px}
+.stsub{color:var(--g);font-size:.82rem;margin-bottom:14px;font-style:italic}
+.sdesc{color:var(--t2);line-height:2;font-size:.84rem;margin-bottom:22px}
+.wo{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.wb{border:1px solid var(--br);background:transparent;color:var(--t2);padding:6px 12px;font-family:var(--fa);font-size:.78rem;cursor:pointer;border-radius:3px;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.wb:hover,.wb.on{border-color:var(--g);color:var(--g);background:rgba(201,152,58,.08)}
+.wb.of{border-color:var(--r)}
+.wb.of::after{content:'عرض';position:absolute;top:-7px;right:-3px;background:var(--r);color:#fff;font-size:.5rem;padding:1px 4px;border-radius:2px;font-family:var(--fa)}
+.wg{font-weight:700;font-size:.88rem}.wp{font-size:.68rem;color:var(--t2)}.wb.on .wp{color:var(--g)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:28px}
+.sc2{background:var(--s2);border:1px solid var(--br);border-radius:5px;padding:24px}
+.scti{font-family:var(--fa);font-size:1.15rem;color:var(--cr);margin-bottom:5px}
+.scsu{font-size:.72rem;color:var(--g);margin-bottom:12px;font-style:italic}
+.scd{font-size:.8rem;color:var(--t2);line-height:1.9}
+.zt{width:100%;border-collapse:collapse;margin-top:12px}
+.zt th{background:rgba(201,152,58,.08);color:var(--g);padding:7px 12px;font-size:.72rem;text-align:right;border-bottom:1px solid var(--br)}
+.zt td{padding:7px 12px;font-size:.76rem;color:var(--t2);border-bottom:1px solid rgba(201,152,58,.07)}
+.zt tr:last-child td{border-bottom:none}.zt tr:hover td{color:var(--t)}.zf{color:var(--g);font-weight:600}
+.clo{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:start}
+.clic{background:var(--s2);border:1px solid var(--br);border-radius:5px;padding:24px;position:sticky;top:108px}
+.csw{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.sw2{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .2s}
+.sw2:hover,.sw2.on{border-color:var(--g);transform:scale(1.15)}
+.szg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}
+.szb{border:1px solid var(--br);background:transparent;color:var(--t2);padding:5px 3px;font-size:.73rem;font-family:var(--fa);cursor:pointer;border-radius:3px;transition:all .2s;text-align:center}
+.szb:hover,.szb.on{border-color:var(--g);color:var(--g);background:rgba(201,152,58,.08)}
+.szb.na{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.clg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.clc{background:var(--s2);border:1px solid var(--br);border-radius:5px;overflow:hidden;cursor:pointer;transition:all .3s}
+.clc:hover{border-color:rgba(201,152,58,.4);transform:translateY(-2px)}
+.clci{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,var(--bg),var(--s2));position:relative}
+.clcb{padding:12px}
+.mcs{display:flex;gap:3px;margin-top:5px}
+.mc{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+.stps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stp{text-align:center;padding:24px 16px;background:var(--s2);border:1px solid var(--br);border-radius:5px;transition:all .3s}
+.stp:hover{border-color:rgba(201,152,58,.4);transform:translateY(-3px)}
+.spn{width:46px;height:46px;border:2px solid var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1rem;color:var(--g);margin:0 auto 14px;background:var(--s2)}
+.sic{font-size:1.3rem;margin-bottom:10px}
+.stti{font-family:var(--fa);font-size:.95rem;color:var(--cr);margin-bottom:6px}
+.std{font-size:.76rem;color:var(--t2);line-height:1.8}
+.pmg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pmc{background:var(--bg);border:1px solid var(--br);border-radius:5px;padding:22px;text-align:center;transition:all .3s}
+.pmc:hover{border-color:rgba(201,152,58,.4);transform:translateY(-2px)}
+.pmci{font-size:2.3rem;margin-bottom:10px}
+.pmct{font-family:var(--fa);font-size:.95rem;color:var(--cr);margin-bottom:4px}
+.pmcd{font-size:.74rem;color:var(--t2);line-height:1.8}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tc{background:var(--s2);border:1px solid var(--br);border-radius:5px;padding:24px;position:relative}
+.tq{font-family:var(--fd);font-size:2.6rem;color:rgba(201,152,58,.12);position:absolute;top:12px;right:16px;line-height:1}
+.ts{color:var(--g);font-size:.8rem;letter-spacing:2px;margin-bottom:10px}
+.tt{color:var(--t2);font-size:.83rem;line-height:2;margin-bottom:16px}
+.ta{display:flex;align-items:center;gap:9px;border-top:1px solid var(--br);padding-top:12px}
+.tav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--r));display:flex;align-items:center;justify-content:center;font-size:.82rem;color:#fff;font-weight:700;flex-shrink:0}
+.tan{font-size:.8rem;color:var(--cr)}.tal{font-size:.68rem;color:var(--t2)}
+.trks{max-width:460px;margin:0 auto 36px;display:flex;gap:7px}
+.trki{flex:1;background:var(--s2);border:1px solid var(--br);color:var(--t);padding:10px 16px;font-family:var(--fa);font-size:.85rem;border-radius:4px;outline:none;direction:rtl}
+.trki:focus{border-color:var(--g)}
+.trkb{background:linear-gradient(135deg,var(--g),var(--g2));border:none;color:var(--bg);padding:10px 20px;font-family:var(--fa);font-size:.8rem;font-weight:600;cursor:pointer;border-radius:4px;white-space:nowrap}
+.trkr{max-width:620px;margin:0 auto;background:var(--s2);border:1px solid var(--br);border-radius:7px;padding:24px;display:none}
+.trkr.sh2{display:block;animation:fu .4s ease}
+.trkh{display:flex;justify-content:space-between;align-items:start;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--br)}
+.trkon{font-family:var(--fd);font-size:.8rem;color:var(--g);margin-bottom:2px}
+.trkst{display:inline-block;padding:3px 11px;background:rgba(201,152,58,.1);border:1px solid rgba(201,152,58,.3);color:var(--g);font-size:.7rem;border-radius:100px}
+.trkstps{display:flex}
+.trksp{flex:1;text-align:center;position:relative;z-index:2}
+.tsd{width:28px;height:28px;border-radius:50%;border:2px solid var(--br);background:var(--s2);margin:0 auto 7px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--t2)}
+.trksp.dn .tsd{border-color:var(--g);background:var(--g);color:var(--bg)}
+.trksp.cur .tsd{border-color:var(--g);color:var(--g);animation:pd 1.5s ease-in-out infinite}
+.tsl{font-size:.68rem;color:var(--t2)}
+.trksp.dn .tsl,.trksp.cur .tsl{color:var(--g)}
+#co{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:all .3s}
+#co.op{opacity:1;visibility:visible}
+#cs{position:fixed;top:0;left:0;width:390px;height:100vh;background:var(--s1);z-index:201;border-right:1px solid var(--br);transform:translateX(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+#cs.op{transform:translateX(0)}
+.ch{padding:18px;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between}
+.cht{font-family:var(--fa);font-size:1.05rem;color:var(--cr)}
+.cclose{background:transparent;border:1px solid var(--br);color:var(--t2);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:.95rem;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.cclose:hover{border-color:var(--g);color:var(--g)}
+.cil{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ci2{display:flex;gap:9px;background:var(--s2);border:1px solid var(--br);border-radius:5px;padding:11px;position:relative}
+.ciimg{width:50px;height:50px;border-radius:4px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.cin{flex:1}
+.ciname{font-size:.8rem;color:var(--cr);margin-bottom:2px}
+.civ{font-size:.68rem;color:var(--g);margin-bottom:6px}
+.cictr{display:flex;align-items:center;gap:6px}
+.qb{width:20px;height:20px;border:1px solid var(--br);background:transparent;color:var(--t2);cursor:pointer;border-radius:3px;font-size:.82rem;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.qb:hover{border-color:var(--g);color:var(--g)}
+.qn{font-size:.8rem;color:var(--t);min-width:16px;text-align:center}
+.cip{font-family:var(--fd);font-size:.85rem;color:var(--g2);white-space:nowrap}
+.cirm{position:absolute;top:7px;left:7px;background:transparent;border:none;color:var(--t2);cursor:pointer;font-size:.7rem;transition:color .2s}
+.cirm:hover{color:var(--r)}
+.cem{text-align:center;padding:36px 18px;color:var(--t2)}
+.cemIcon{font-size:2.6rem;margin-bottom:10px}
+.cf{padding:16px;border-top:1px solid var(--br)}
+.cst{display:flex;justify-content:space-between;margin-bottom:9px}
+.cstl{font-size:.8rem;color:var(--t2)}
+.cstp{font-family:var(--fd);font-size:1rem;color:var(--g2)}
+.csn{font-size:.71rem;color:var(--t2);text-align:center;margin-bottom:12px;padding:7px;background:rgba(201,152,58,.05);border-radius:4px;border:1px solid rgba(201,152,58,.1)}
+.bchk{width:100%;background:linear-gradient(135deg,var(--g),var(--g2));border:none;color:var(--bg);padding:12px;font-family:var(--fa);font-size:.86rem;font-weight:700;cursor:pointer;border-radius:4px}
+.bchk:hover{opacity:.9}
+#chkm{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;padding:14px}
+#chkm.op{opacity:1;visibility:visible}
+.chkb{background:var(--s1);border:1px solid var(--br);border-radius:7px;padding:32px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;transform:scale(.95);transition:transform .3s}
+#chkm.op .chkb{transform:scale(1)}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+.fg label{font-size:.74rem;color:var(--t2)}
+.fg input,.fg select,.fg textarea{background:var(--bg);border:1px solid var(--br);color:var(--t);padding:8px 12px;font-family:var(--fa);font-size:.82rem;border-radius:4px;outline:none;transition:border-color .2s;direction:rtl}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--g)}
+.fg textarea{resize:vertical;min-height:65px}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pms{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:16px}
+.pm{border:1px solid var(--br);background:transparent;color:var(--t2);padding:9px;font-family:var(--fa);font-size:.76rem;cursor:pointer;border-radius:4px;transition:all .2s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pm:hover,.pm.on{border-color:var(--g);color:var(--g);background:rgba(201,152,58,.06)}
+.pmi{font-size:1.3rem}
+.bi{background:rgba(201,152,58,.05);border:1px solid rgba(201,152,58,.2);border-radius:4px;padding:12px;margin-bottom:12px;font-size:.76rem;color:var(--t2);line-height:2}
+.bi strong{color:var(--g)}
+.ot{background:var(--s2);border:1px solid var(--br);border-radius:5px;padding:12px;margin-bottom:16px}
+.otr{display:flex;justify-content:space-between;padding:4px 0;font-size:.78rem}
+.otr.fin{border-top:1px solid var(--br);margin-top:6px;padding-top:10px;font-size:.92rem;color:var(--cr)}
+.otr.fin .otv{font-family:var(--fd);color:var(--g2);font-size:1.05rem}
+.se2{background:rgba(201,152,58,.06);border:1px solid rgba(201,152,58,.15);border-radius:4px;padding:10px 12px;margin-bottom:12px;display:none;justify-content:space-between;align-items:center}
+.sel{font-size:.76rem;color:var(--t2)}.sep{font-family:var(--fd);font-size:.92rem;color:var(--g2)}
+footer{background:var(--s1);border-top:1px solid var(--br);padding:60px 0 0}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:44px}
+.flogo{font-family:var(--fd);font-size:1.6rem;color:var(--g);letter-spacing:.16em;margin-bottom:9px}
+.ftag{font-family:var(--fa);font-size:.9rem;color:var(--cr);margin-bottom:6px}
+.fd2{font-size:.78rem;color:var(--t2);line-height:2;margin-bottom:18px}
+.soc{display:flex;gap:7px}
+.sob{width:34px;height:34px;border:1px solid var(--br);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--t2);text-decoration:none;font-size:.78rem;transition:all .2s}
+.sob:hover{border-color:var(--g);color:var(--g)}
+.fct{font-family:var(--fa);font-size:.9rem;color:var(--cr);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--br)}
+.fl{list-style:none}
+.fl li{margin-bottom:8px}
+.fl a{color:var(--t2);text-decoration:none;font-size:.78rem;transition:color .2s}
+.fl a:hover{color:var(--g)}
+.fci{display:flex;gap:8px;margin-bottom:10px;font-size:.78rem;color:var(--t2);align-items:flex-start}
+.fcic{color:var(--g);flex-shrink:0;margin-top:1px}
+.fb{border-top:1px solid var(--br);padding:20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.fcp{font-size:.71rem;color:var(--t2)}
+.fls{display:flex;gap:7px}
+.fla{font-size:.68rem;color:var(--t2);cursor:pointer;transition:color .2s}
+.fla:hover{color:var(--g)}
+#toast{position:fixed;bottom:24px;right:24px;background:var(--s2);border:1px solid var(--g);color:var(--t);padding:10px 18px;border-radius:5px;font-family:var(--fa);font-size:.8rem;z-index:500;display:flex;align-items:center;gap:7px;transform:translateY(70px);opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1);max-width:280px}
+#toast.sh2{transform:translateY(0);opacity:1}
+.toi{font-size:1rem;color:var(--g);flex-shrink:0}
+#mm{position:fixed;top:0;right:0;width:270px;height:100vh;background:var(--s1);z-index:200;border-left:1px solid var(--br);transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);padding:65px 18px 28px;display:none}
+#mm.op{transform:translateX(0)}
+.mml{list-style:none}
+.mml li{border-bottom:1px solid var(--br)}
+.mml a{display:block;padding:13px 0;color:var(--t);text-decoration:none;font-family:var(--fa);font-size:.92rem;transition:color .2s}
+.mml a:hover{color:var(--g)}
+#mmo{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:199;display:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.rv.vi{opacity:1;transform:translateY(0)}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(201,152,58,.4)}50%{box-shadow:0 0 0 6px rgba(201,152,58,0)}}
+@media(max-width:1024px){.cg{grid-template-columns:repeat(2,1fr)}.cc2:first-child{grid-row:auto}.sw{grid-template-columns:1fr}.sv{min-height:240px}.clo{grid-template-columns:1fr}.clic{position:static}.fg2{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){nav{padding:9px 14px}nav.sc{padding:8px 14px}.nm,.bc{display:none}.hb{display:flex}#mm{display:block}.pg{grid-template-columns:1fr 1fr;gap:10px}.stps{grid-template-columns:1fr 1fr}.pmg{grid-template-columns:1fr}.tg{grid-template-columns:1fr}.sg{grid-template-columns:1fr}.clg{grid-template-columns:1fr 1fr}.fg2{grid-template-columns:1fr}.hst{gap:20px;bottom:14px}.fr2{grid-template-columns:1fr}#cs{width:100%}.con{padding:0 12px}}
+@media(max-width:480px){.cg{grid-template-columns:1fr}.pg{grid-template-columns:1fr}.clg{grid-template-columns:1fr}.ht{font-size:3rem}.hbtns{flex-direction:column;align-items:center}.stps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<!-- Custom Cursor -->
-<div id="cursor"></div>
-<div id="cursor-trail"></div>
-
-<!-- Loader -->
-<div id="loader">
-  <div class="loader-inner">
-    <div class="loader-logo">BUHAR</div>
-    <div style="font-family:var(--font-ar);font-size:0.8rem;color:var(--text2);margin-top:8px;letter-spacing:0.2em;">بوهار • بوخار</div>
-    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+<div id="toast"><span class="toi">✓</span><span id="tmsg">تمت الإضافة</span></div>
+<div id="lb">
+  <div style="display:flex;gap:4px;flex-wrap:wrap">
+    <button class="lb on" onclick="L('ar')">العربية</button>
+    <button class="lb" onclick="L('kd')">کوردی (دیاربکر)</button>
+    <button class="lb" onclick="L('ks')">کوردی (سۆرانی)</button>
+    <button class="lb" onclick="L('en')">English</button>
+    <button class="lb" onclick="L('de')">Deutsch</button>
+    <button class="lb" onclick="L('tr')">Türkçe</button>
+    <button class="lb" onclick="L('fr')">Français</button>
+    <button class="lb" onclick="L('nl')">Nederlands</button>
   </div>
+  <span id="lt">المتجر الكوردي الأصيل</span>
 </div>
-
-<!-- Toast -->
-<div id="toast">
-  <span class="toast-icon">✓</span>
-  <span id="toast-msg">تمت الإضافة إلى السلة</span>
-</div>
-
-<!-- Language Bar -->
-<div id="lang-bar">
-  <div class="lang-buttons">
-    <button class="lang-btn active" onclick="setLang('ar')">العربية</button>
-    <button class="lang-btn" onclick="setLang('ku-d')">کوردی (دیاربکر)</button>
-    <button class="lang-btn" onclick="setLang('ku-s')">کوردی (سۆرانی)</button>
-    <button class="lang-btn" onclick="setLang('en')">English</button>
-    <button class="lang-btn" onclick="setLang('de')">Deutsch</button>
-    <button class="lang-btn" onclick="setLang('tr')">Türkçe</button>
-    <button class="lang-btn" onclick="setLang('fr')">Français</button>
-    <button class="lang-btn" onclick="setLang('nl')">Nederlands</button>
-  </div>
-  <span class="lang-tagline" id="lang-tagline">المتجر الكوردي الأصيل للتوابل والألبسة</span>
-</div>
-
-<!-- Navigation -->
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">
-    <div class="logo-icon">B</div>
-    <div class="logo-text-wrap">
-      <span class="logo-main">BUHAR</span>
-      <span class="logo-sub">بوهار • بوخار</span>
-    </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#categories" id="nav-home">الرئيسية</a></li>
-    <li><a href="#products" id="nav-products">المنتجات</a></li>
-    <li><a href="#spice-showcase" id="nav-spices">التوابل</a></li>
-    <li><a href="#clothing" id="nav-clothing">الألبسة</a></li>
-    <li><a href="#tracking" id="nav-track">تتبع الطلب</a></li>
-    <li><a href="#contact" id="nav-contact">تواصل معنا</a></li>
+<nav id="nav">
+  <a href="#hero" class="nl">BUHAR<span>بوهار • بوخار</span></a>
+  <ul class="nm">
+    <li><a href="#cats" id="n1">الرئيسية</a></li>
+    <li><a href="#prods" id="n2">المنتجات</a></li>
+    <li><a href="#spice" id="n3">التوابل</a></li>
+    <li><a href="#cloth" id="n4">الألبسة</a></li>
+    <li><a href="#track" id="n5">تتبع الطلب</a></li>
+    <li><a href="#foot" id="n6">تواصل معنا</a></li>
   </ul>
-  <div class="nav-actions">
-    <button class="btn-cart" onclick="openCart()">
-      <span>🛒</span>
-      <span id="nav-cart-label">السلة</span>
-      <span class="cart-count" id="cart-count">0</span>
-    </button>
-    <div class="hamburger" onclick="toggleMobileMenu()">
-      <span></span><span></span><span></span>
-    </div>
+  <div class="nc">
+    <button class="bc" onclick="openCart()"><span>🛒</span><span id="ncl">السلة</span><span class="cc" id="cnt">0</span></button>
+    <div class="hb" onclick="openMM()"><span></span><span></span><span></span></div>
   </div>
 </nav>
-
-<!-- Mobile Menu -->
-<div id="mobile-menu">
-  <ul class="mobile-nav-links">
-    <li><a href="#categories" onclick="closeMobileMenu()">الرئيسية</a></li>
-    <li><a href="#products" onclick="closeMobileMenu()">المنتجات</a></li>
-    <li><a href="#spice-showcase" onclick="closeMobileMenu()">التوابل</a></li>
-    <li><a href="#clothing" onclick="closeMobileMenu()">الألبسة</a></li>
-    <li><a href="#tracking" onclick="closeMobileMenu()">تتبع الطلب</a></li>
-    <li><a href="#contact" onclick="closeMobileMenu()">تواصل معنا</a></li>
+<div id="mm">
+  <ul class="mml">
+    <li><a href="#cats" onclick="closeMM()">الرئيسية</a></li>
+    <li><a href="#prods" onclick="closeMM()">المنتجات</a></li>
+    <li><a href="#spice" onclick="closeMM()">التوابل</a></li>
+    <li><a href="#cloth" onclick="closeMM()">الألبسة</a></li>
+    <li><a href="#track" onclick="closeMM()">تتبع الطلب</a></li>
+    <li><a href="#foot" onclick="closeMM()">تواصل معنا</a></li>
   </ul>
 </div>
-<div id="mobile-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:199;display:none;" onclick="closeMobileMenu()"></div>
-
-<!-- ═══════════════════════════════════════
-     HERO SECTION
-════════════════════════════════════════ -->
+<div id="mmo" onclick="closeMM()"></div>
 <section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-pattern"></div>
-  <div class="hero-ornament"></div>
-  <div class="hero-ornament"></div>
-  <div class="hero-content">
-    <div class="hero-badge" id="hero-badge">✦ المتجر الكوردي الأصيل ✦</div>
-    <h1 class="hero-title">BUHAR</h1>
-    <p class="hero-subtitle-ar" id="hero-subtitle-ar">بوهار — عطر الأرض الكوردية</p>
-    <p class="hero-subtitle-ku" id="hero-subtitle-ku">Bûhar — Bêhna Erdê Kurdî</p>
-    <p class="hero-desc" id="hero-desc">
-      توابل وبهارات كوردية أصيلة، ألبسة تقليدية فاخرة، شحن إلى أوروبا والعالم العربي.<br>
-      نضع في كل طلب روح الأرض الكوردية ودفء الأصالة.
-    </p>
-    <div class="hero-ctas">
-      <button id="btn-shop" class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
-        🛍️ تسوق الآن
-      </button>
-      <button id="btn-track-hero" class="btn-secondary" onclick="document.getElementById('tracking').scrollIntoView({behavior:'smooth'})">
-        📦 تتبع طلبك
-      </button>
+  <div class="hbg"></div>
+  <div class="hc">
+    <div id="hb2" class="hbadge">✦ المتجر الكوردي الأصيل ✦</div>
+    <h1 class="ht">BUHAR</h1>
+    <p id="hs1" class="hs1">بوهار — عطر الأرض الكوردية</p>
+    <p id="hs2" class="hs2">Bûhar — Bêhna Erdê Kurdî</p>
+    <p id="hd" class="hd">توابل وبهارات كوردية أصيلة، ألبسة تقليدية فاخرة، شحن إلى أوروبا والعالم العربي.</p>
+    <div class="hbtns">
+      <button id="b1" class="bp" onclick="document.getElementById('prods').scrollIntoView({behavior:'smooth'})">🛍️ تسوق الآن</button>
+      <button id="b2" class="bs" onclick="document.getElementById('track').scrollIntoView({behavior:'smooth'})">📦 تتبع طلبك</button>
     </div>
   </div>
-  <div class="hero-stats">
-    <div class="stat-item">
-      <span class="stat-num">500+</span>
-      <span class="stat-label">منتج أصيل</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">8</span>
-      <span class="stat-label">لغات مدعومة</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">30+</span>
-      <span class="stat-label">دولة نشحن إليها</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">4.9★</span>
-      <span class="stat-label">تقييم الزبائن</span>
+  <div class="hst">
+    <div class="si"><span class="sn">500+</span><span class="sl">منتج أصيل</span></div>
+    <div class="si"><span class="sn">8</span><span class="sl">لغات</span></div>
+    <div class="si"><span class="sn">30+</span><span class="sl">دولة</span></div>
+    <div class="si"><span class="sn">4.9★</span><span class="sl">تقييم</span></div>
+  </div>
+</section>
+<section id="cats" class="sec secd">
+  <div class="con">
+    <div class="sh rv"><span class="se">اكتشف عالمنا</span><h2 class="st">فئات المتجر</h2><div class="sl2">✦</div></div>
+    <div class="cg">
+      <div class="cc2 rv" onclick="flt('spices')"><div class="cbg bg-sp"></div><div class="co"></div><div class="ccon"><span class="ci">🌶️</span><span class="cn">التوابل والبهارات</span><span class="cku">Biharât û Çêjdar</span><span class="cct">٨٠+ منتج</span></div></div>
+      <div class="cc2 rv" onclick="flt('clothes')"><div class="cbg bg-cl"></div><div class="co"></div><div class="ccon"><span class="ci">👘</span><span class="cn">الألبسة الكوردية</span><span class="cku">Kincê Kurdî</span><span class="cct">١٥٠+ قطعة</span></div></div>
+      <div class="cc2 rv" onclick="flt('sumac')"><div class="cbg bg-sm"></div><div class="co"></div><div class="ccon"><span class="ci">🔴</span><span class="cn">السماق والأعشاب</span><span class="cku">Sumaq û Giyayên</span><span class="cct">٤٠+ منتج</span></div></div>
+      <div class="cc2 rv" onclick="flt('herbs')"><div class="cbg bg-hr"></div><div class="co"></div><div class="ccon"><span class="ci">🌿</span><span class="cn">الأعشاب الطبية</span><span class="cku">Giyayên Dermanî</span><span class="cct">٦٠+ منتج</span></div></div>
+      <div class="cc2 rv" onclick="flt('accessories')"><div class="cbg bg-ac"></div><div class="co"></div><div class="ccon"><span class="ci">💎</span><span class="cn">الإكسسوارات</span><span class="cku">Xemilandin</span><span class="cct">٩٠+ منتج</span></div></div>
     </div>
   </div>
 </section>
-
-<!-- ═══════════════════════════════════════
-     CATEGORIES
-════════════════════════════════════════ -->
-<section id="categories">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-eyebrow">اكتشف عالمنا</span>
-      <h2 class="section-title">فئات المتجر</h2>
-      <div class="section-line"><span class="section-line-icon">✦</span></div>
+<section id="prods" class="sec">
+  <div class="con">
+    <div class="sh rv"><span class="se">أحدث الوصولات</span><h2 class="st">منتجات مختارة</h2><div class="sl2">✦</div></div>
+    <div class="pf rv">
+      <button id="fa" class="pfb on" onclick="flt('all',this)">الكل</button>
+      <button id="fs" class="pfb" onclick="flt('spices',this)">التوابل</button>
+      <button id="fsm" class="pfb" onclick="flt('sumac',this)">السماق</button>
+      <button id="fh" class="pfb" onclick="flt('herbs',this)">الأعشاب</button>
+      <button id="fc" class="pfb" onclick="flt('clothes',this)">الألبسة</button>
+      <button id="fac" class="pfb" onclick="flt('accessories',this)">الإكسسوارات</button>
     </div>
-    <div class="cats-grid">
-      <div class="cat-card reveal" onclick="filterProducts('spices')">
-        <div class="cat-bg cat-bg-spices"></div>
-        <div class="cat-overlay"></div>
-        <div class="cat-arrow">↗</div>
-        <div class="cat-content">
-          <span class="cat-icon">🌶️</span>
-          <span class="cat-title-ar">التوابل والبهارات</span>
-          <span class="cat-title-ku">Biharât û Çêjdar</span>
-          <span class="cat-count">٨٠+ منتج • Gewürze & Spices</span>
+    <div class="pg" id="pg"></div>
+    <div style="text-align:center;margin-top:36px" class="rv"><button id="bmore" class="bs" onclick="showToast('📦 جاري التحميل...')" style="padding:12px 40px">عرض المزيد ↓</button></div>
+  </div>
+</section>
+<section id="spice" class="sec secd">
+  <div class="con">
+    <div class="sw rv">
+      <div class="sv">🌿</div>
+      <div class="scon">
+        <div class="stag">⭐ الأكثر مبيعاً</div>
+        <h2 class="stt">سماق كوردي طبيعي 100%</h2>
+        <p class="stsub">Sumaqê Kurdî • Kurdischer Sumach</p>
+        <p class="sdesc">السماق الكوردي الأصيل من أراضي كوردستان، نكهة حامضة مميزة، يُحصد يدوياً ويُجفف بالشمس.</p>
+        <div id="swl" style="font-size:.76rem;color:var(--t2);margin-bottom:12px">اختر الكمية المناسبة:</div>
+        <div class="wo" id="wos">
+          <button class="wb" onclick="selW(this,3.50)"><span class="wg">١٠٠ غ</span><span class="wp">€3.50</span></button>
+          <button class="wb on of" onclick="selW(this,8.50)"><span class="wg">٣٠٠ غ</span><span class="wp">€8.50</span></button>
+          <button class="wb" onclick="selW(this,12.00)"><span class="wg">٥٠٠ غ</span><span class="wp">€12.00</span></button>
+          <button class="wb" onclick="selW(this,20.00)"><span class="wg">١ كغ</span><span class="wp">€20.00</span></button>
         </div>
-      </div>
-      <div class="cat-card reveal" onclick="filterProducts('clothes')">
-        <div class="cat-bg cat-bg-clothes"></div>
-        <div class="cat-overlay"></div>
-        <div class="cat-arrow">↗</div>
-        <div class="cat-content">
-          <span class="cat-icon">👘</span>
-          <span class="cat-title-ar">الألبسة الكوردية</span>
-          <span class="cat-title-ku">Kincê Kurdî</span>
-          <span class="cat-count">١٥٠+ قطعة • Kurdische Kleidung</span>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+          <span id="sp" style="font-family:var(--fd);font-size:1.8rem;color:var(--g2)">€8.50</span>
+          <span style="font-size:.72rem;color:var(--t2)">— <span style="color:var(--g)">توفير ١٢٪</span></span>
         </div>
-      </div>
-      <div class="cat-card reveal" onclick="filterProducts('sumac')">
-        <div class="cat-bg cat-bg-sumac"></div>
-        <div class="cat-overlay"></div>
-        <div class="cat-arrow">↗</div>
-        <div class="cat-content">
-          <span class="cat-icon">🔴</span>
-          <span class="cat-title-ar">السماق والأعشاب</span>
-          <span class="cat-title-ku">Sumaq û Giyayên</span>
-          <span class="cat-count">٤٠+ منتج • Sumach & Kräuter</span>
-        </div>
-      </div>
-      <div class="cat-card reveal" onclick="filterProducts('herbs')">
-        <div class="cat-bg cat-bg-herbs"></div>
-        <div class="cat-overlay"></div>
-        <div class="cat-arrow">↗</div>
-        <div class="cat-content">
-          <span class="cat-icon">🌿</span>
-          <span class="cat-title-ar">الأعشاب الطبية</span>
-          <span class="cat-title-ku">Giyayên Dermanî</span>
-          <span class="cat-count">٦٠+ منتج • Heilkräuter</span>
-        </div>
-      </div>
-      <div class="cat-card reveal" onclick="filterProducts('accessories')">
-        <div class="cat-bg cat-bg-accessories"></div>
-        <div class="cat-overlay"></div>
-        <div class="cat-arrow">↗</div>
-        <div class="cat-content">
-          <span class="cat-icon">💎</span>
-          <span class="cat-title-ar">الإكسسوارات والهدايا</span>
-          <span class="cat-title-ku">Xemilandin û Diyarî</span>
-          <span class="cat-count">٩٠+ منتج • Accessoires</span>
-        </div>
+        <button id="bsumac" class="bp" onclick="addSumac()" style="width:180px">🛒 أضف إلى السلة</button>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ═══════════════════════════════════════
-     FEATURED PRODUCTS
-════════════════════════════════════════ -->
-<section id="products">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-eyebrow">أحدث الوصولات</span>
-      <h2 class="section-title">منتجات مختارة</h2>
-      <div class="section-line"><span class="section-line-icon">✦</span></div>
-    </div>
-    <div class="products-filter reveal">
-      <button id="filter-all" class="filter-btn active" onclick="filterProducts('all',this)">الكل</button>
-      <button id="filter-spices" class="filter-btn" onclick="filterProducts('spices',this)">التوابل</button>
-      <button id="filter-sumac" class="filter-btn" onclick="filterProducts('sumac',this)">السماق</button>
-      <button id="filter-herbs" class="filter-btn" onclick="filterProducts('herbs',this)">الأعشاب</button>
-      <button id="filter-clothes" class="filter-btn" onclick="filterProducts('clothes',this)">الألبسة</button>
-      <button id="filter-acc" class="filter-btn" onclick="filterProducts('accessories',this)">الإكسسوارات</button>
-    </div>
-    <div class="products-grid" id="products-grid">
-      <!-- Products rendered by JS -->
-    </div>
-    <div style="text-align:center;margin-top:48px;" class="reveal">
-      <button id="btn-more-products" class="btn-secondary" onclick="loadMoreProducts()" style="padding:14px 48px;">
-        عرض المزيد من المنتجات ↓
-      </button>
+<section id="ship" class="sec">
+  <div class="con">
+    <div class="sh rv"><span class="se">الشحن والأسعار</span><h2 class="st">أسعار تختلف حسب موقعك</h2><div class="sl2">✦</div></div>
+    <div class="sg rv">
+      <div class="sc2"><div style="font-size:1.7rem;margin-bottom:10px">🇪🇺</div><h3 class="scti">أوروبا</h3><p class="scsu">Europa • Europe</p><p class="scd">شحن ٣-٧ أيام عمل. تتبع كامل.</p><table class="zt"><tr><th>المنطقة</th><th>شحن</th><th>مجاني من</th></tr><tr><td>🇩🇪 ألمانيا</td><td>€5.90</td><td class="zf">€60+</td></tr><tr><td>🇳🇱 هولندا/بلجيكا</td><td>€6.50</td><td class="zf">€70+</td></tr><tr><td>🇸🇪🇩🇰 اسكندنافيا</td><td>€8.90</td><td class="zf">€80+</td></tr><tr><td>🇫🇷 فرنسا</td><td>€7.90</td><td class="zf">€75+</td></tr><tr><td>🇬🇧 بريطانيا</td><td>€9.90</td><td class="zf">€90+</td></tr></table></div>
+      <div class="sc2"><div style="font-size:1.7rem;margin-bottom:10px">🌍</div><h3 class="scti">الشرق الأوسط وتركيا</h3><p class="scsu">Rojhilata Navîn • Türkiye</p><p class="scd">شحن ٥-١٢ يوم عمل. متابعة دقيقة.</p><table class="zt"><tr><th>المنطقة</th><th>شحن</th><th>مجاني من</th></tr><tr><td>🇹🇷 تركيا</td><td>€8.50</td><td class="zf">€80+</td></tr><tr><td>🇮🇶 العراق/كوردستان</td><td>€12.00</td><td class="zf">€100+</td></tr><tr><td>🇸🇾 سوريا/لبنان</td><td>€14.00</td><td class="zf">€120+</td></tr><tr><td>🇯🇴 الأردن</td><td>€13.00</td><td class="zf">€110+</td></tr><tr><td>🇸🇦 الخليج</td><td>€15.00</td><td class="zf">€130+</td></tr></table></div>
     </div>
   </div>
 </section>
-
-<!-- ═══════════════════════════════════════
-     SUMAC SPICE SHOWCASE
-════════════════════════════════════════ -->
-<section id="spice-showcase">
-  <div class="container">
-    <div class="showcase-inner reveal">
-      <div class="showcase-visual">
-        <div class="showcase-orbs">
-          <div class="orb orb1"></div>
-          <div class="orb orb2"></div>
-          <div class="orb orb3"></div>
+<section id="cloth" class="sec secd">
+  <div class="con">
+    <div class="sh rv"><span class="se">Kincê Kurdî</span><h2 class="st">الألبسة الكوردية الأصيلة</h2><div class="sl2">✦</div></div>
+    <div class="clo">
+      <div class="clic rv">
+        <h3 style="font-family:var(--fa);font-size:1.05rem;color:var(--cr);margin-bottom:5px">خصّص طلبك</h3>
+        <p style="font-size:.74rem;color:var(--t2);margin-bottom:12px">اختر اللون والمقاس</p>
+        <div id="clbl" style="font-size:.74rem;color:var(--t2);margin-bottom:6px">اللون:</div>
+        <div class="csw">
+          <div class="sw2 on" style="background:#f5f0e8" onclick="selC(this,'أبيض')" title="أبيض"></div>
+          <div class="sw2" style="background:#1a1a1a" onclick="selC(this,'أسود')" title="أسود"></div>
+          <div class="sw2" style="background:#8b2020" onclick="selC(this,'أحمر')" title="أحمر"></div>
+          <div class="sw2" style="background:#1a1a3a" onclick="selC(this,'كحلي')" title="كحلي"></div>
+          <div class="sw2" style="background:#4a5a20" onclick="selC(this,'زيتي')" title="زيتي"></div>
+          <div class="sw2" style="background:#5a3a1a" onclick="selC(this,'بني')" title="بني"></div>
+          <div class="sw2" style="background:#c9983a" onclick="selC(this,'ذهبي')" title="ذهبي"></div>
+          <div class="sw2" style="background:#1a5a3a" onclick="selC(this,'زمردي')" title="زمردي"></div>
         </div>
-        <div class="showcase-product-icon">🌿</div>
+        <div id="cln" style="font-size:.71rem;color:var(--g);margin-bottom:16px">اللون: أبيض</div>
+        <div id="szbl" style="font-size:.74rem;color:var(--t2);margin-bottom:6px">المقاس:</div>
+        <div class="szg">
+          <button class="szb" onclick="selS(this)">XS</button><button class="szb on" onclick="selS(this)">S</button>
+          <button class="szb" onclick="selS(this)">M</button><button class="szb" onclick="selS(this)">L</button>
+          <button class="szb" onclick="selS(this)">XL</button><button class="szb" onclick="selS(this)">2XL</button>
+          <button class="szb" onclick="selS(this)">3XL</button><button class="szb na">4XL</button>
+        </div>
+        <div style="font-size:.68rem;color:var(--t2);margin:8px 0 14px">⚠️ اللون والمقاس يؤثران في السعر</div>
       </div>
-      <div class="showcase-content">
-        <div class="showcase-tag">⭐ الأكثر مبيعاً</div>
-        <h2 class="showcase-title">سماق كوردي طبيعي 100%</h2>
-        <p class="showcase-subtitle">Sumaqê Kurdî • Kurdischer Sumach • Kurdish Sumac</p>
-        <p class="showcase-desc">
-          السماق الكوردي الأصيل من أراضي كوردستان العريقة، يُعرف بنكهته الحامضة المميزة ولونه الأحمر الغني. يُستخدم في الطبخ وكمضاد أكسدة طبيعي. يُحصد يدوياً ويُجفف بالشمس دون أي إضافات.
-        </p>
-        <div id="select-weight-label" style="font-family:var(--font-ar);font-size:0.8rem;color:var(--text2);margin-bottom:16px;">
-          اختر الكمية المناسبة:
-        </div>
-        <div class="weight-options" id="sumac-weights">
-          <button class="weight-opt" onclick="selectWeight(this,'sumac',100,3.50)">
-            <span class="weight-gram">١٠٠ غ</span>
-            <span class="weight-price">€3.50</span>
-          </button>
-          <button class="weight-opt selected offer" onclick="selectWeight(this,'sumac',300,8.50)">
-            <span class="weight-gram">٣٠٠ غ</span>
-            <span class="weight-price">€8.50</span>
-          </button>
-          <button class="weight-opt" onclick="selectWeight(this,'sumac',500,12.00)">
-            <span class="weight-gram">٥٠٠ غ</span>
-            <span class="weight-price">€12.00</span>
-          </button>
-          <button class="weight-opt" onclick="selectWeight(this,'sumac',1000,20.00)">
-            <span class="weight-gram">١ كغ</span>
-            <span class="weight-price">€20.00</span>
-          </button>
-        </div>
-        <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
-          <div class="price-current" style="font-family:var(--font-display);font-size:2rem;color:var(--gold2);" id="sumac-price">€8.50</div>
-          <div style="font-size:0.78rem;color:var(--text2);">/ ٣٠٠ غرام — <span style="color:var(--gold);">توفير ١٢٪ مقارنة بالـ١٠٠ غ</span></div>
-        </div>
-        <button id="btn-add-sumac" class="btn-primary" onclick="addToCartQuick('sumac-showcase')" style="width:200px;">
-          🛒 أضف إلى السلة
-        </button>
+      <div class="clg rv">
+        <div class="clc"><div class="clci"><span>👘</span><div class="pbadge pnew" style="position:absolute;top:9px;right:9px;font-size:.64rem;padding:2px 7px;border-radius:2px">الأكثر مبيعاً</div></div><div class="clcb"><div class="pcat">لباس تقليدي</div><div class="pn">شال وشابك كوردي</div><div class="pnk">Şal û Şapik</div><div class="mcs"><div class="mc" style="background:#f5f0e8"></div><div class="mc" style="background:#8b2020"></div><div class="mc" style="background:#1a1a3a"></div></div><div style="margin-top:9px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--fd);font-size:1.1rem;color:var(--g2)">€89.00</span></div><button class="bac" id="bacl1" style="margin-top:9px" onclick="addCloth('شال وشابك كوردي',89)">🛒 أضف للسلة</button></div></div>
+        <div class="clc"><div class="clci" style="background:linear-gradient(135deg,#0d0505,#1a0a0a)"><span>🥻</span></div><div class="clcb"><div class="pcat">لباس نسائي</div><div class="pn">كراس كوردي نسائي</div><div class="pnk">Kiras Kurdî</div><div class="mcs"><div class="mc" style="background:#8b2020"></div><div class="mc" style="background:#1a5a3a"></div><div class="mc" style="background:#c9983a"></div></div><div style="margin-top:9px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--fd);font-size:1.1rem;color:var(--g2)">€65.00</span></div><button class="bac" id="bacl2" style="margin-top:9px" onclick="addCloth('كراس كوردي نسائي',65)">🛒 أضف للسلة</button></div></div>
+        <div class="clc"><div class="clci" style="background:linear-gradient(135deg,#030a03,#071207)"><span>🧥</span></div><div class="clcb"><div class="pcat">لباس رجالي</div><div class="pn">جامير رجالي كوردي</div><div class="pnk">Jamêr Kurdî</div><div class="mcs"><div class="mc" style="background:#1a1a1a"></div><div class="mc" style="background:#4a5a20"></div></div><div style="margin-top:9px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--fd);font-size:1.1rem;color:var(--g2)">€75.00</span></div><button class="bac" id="bacl3" style="margin-top:9px" onclick="addCloth('جامير رجالي كوردي',75)">🛒 أضف للسلة</button></div></div>
+        <div class="clc"><div class="clci" style="background:linear-gradient(135deg,#050310,#0a0720)"><span>🎀</span><div class="pbadge pnew" style="position:absolute;top:9px;right:9px;font-size:.64rem;padding:2px 7px;border-radius:2px">جديد</div></div><div class="clcb"><div class="pcat">إكسسوار</div><div class="pn">حزام كوردي مطرز</div><div class="pnk">Kemer Kurdî</div><div class="mcs"><div class="mc" style="background:#c9983a"></div><div class="mc" style="background:#8b2020"></div></div><div style="margin-top:9px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--fd);font-size:1.1rem;color:var(--g2)">€35.00</span></div><button class="bac" id="bacl4" style="margin-top:9px" onclick="addCloth('حزام كوردي مطرز',35)">🛒 أضف للسلة</button></div></div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ═══════════════════════════════════════
-     SHIPPING PRICING
-════════════════════════════════════════ -->
-<section id="shipping-info">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-eyebrow">الشحن والأسعار</span>
-      <h2 class="section-title">أسعار تختلف حسب موقعك</h2>
-      <div class="section-line"><span class="section-line-icon">✦</span></div>
-      <p style="font-size:0.85rem;color:var(--text2);margin-top:16px;line-height:2;">
-        نشحن إلى أوروبا، الدول العربية، وتركيا. السعر النهائي يُحسب تلقائياً بناءً على عنوان الشحن.
-      </p>
+<section class="sec">
+  <div class="con">
+    <div class="sh rv"><span class="se">كيف يعمل</span><h2 class="st">طلبك في ٤ خطوات</h2><div class="sl2">✦</div></div>
+    <div class="stps">
+      <div class="stp rv"><div class="spn">١</div><div class="sic">🔍</div><h3 class="stti">اختر منتجاتك</h3><p class="std">تصفح المنتجات واختر المقاس واللون والكمية</p></div>
+      <div class="stp rv"><div class="spn">٢</div><div class="sic">🛒</div><h3 class="stti">أضف للسلة</h3><p class="std">أضف منتجاتك وادخل عنوانك لحساب الشحن</p></div>
+      <div class="stp rv"><div class="spn">٣</div><div class="sic">💳</div><h3 class="stti">ادفع بأمان</h3><p class="std">تحويل بنكي أو كاش عند الاستلام</p></div>
+      <div class="stp rv"><div class="spn">٤</div><div class="sic">📦</div><h3 class="stti">استلم طلبك</h3><p class="std">تتبع طلبك حتى يصل إلى بابك</p></div>
     </div>
-    <div class="shipping-grid reveal">
-      <div class="shipping-card">
-        <span class="shipping-card-icon">🇪🇺</span>
-        <h3 class="shipping-card-title">أوروبا</h3>
-        <p class="shipping-card-sub">Europa • Europe</p>
-        <p class="shipping-card-desc">شحن سريع ٣-٧ أيام عمل. تتبع كامل للطلب.</p>
-        <table class="zone-table">
-          <tr><th>المنطقة</th><th>تكلفة الشحن</th><th>مجاني من</th></tr>
-          <tr><td>🇩🇪 ألمانيا</td><td>€5.90</td><td class="zone-free">€60+</td></tr>
-          <tr><td>🇳🇱 هولندا/بلجيكا</td><td>€6.50</td><td class="zone-free">€70+</td></tr>
-          <tr><td>🇸🇪🇩🇰 اسكندنافيا</td><td>€8.90</td><td class="zone-free">€80+</td></tr>
-          <tr><td>🇫🇷 فرنسا/إسبانيا</td><td>€7.90</td><td class="zone-free">€75+</td></tr>
-          <tr><td>🇬🇧 المملكة المتحدة</td><td>€9.90</td><td class="zone-free">€90+</td></tr>
-          <tr><td>🇨🇭 سويسرا/النمسا</td><td>€7.50</td><td class="zone-free">€70+</td></tr>
-        </table>
-      </div>
-      <div class="shipping-card">
-        <span class="shipping-card-icon">🌍</span>
-        <h3 class="shipping-card-title">الشرق الأوسط وتركيا</h3>
-        <p class="shipping-card-sub">Rojhilata Navîn • Türkiye</p>
-        <p class="shipping-card-desc">شحن ٥-١٢ يوم عمل. متابعة دقيقة للطلب.</p>
-        <table class="zone-table">
-          <tr><th>المنطقة</th><th>تكلفة الشحن</th><th>مجاني من</th></tr>
-          <tr><td>🇹🇷 تركيا</td><td>€8.50</td><td class="zone-free">€80+</td></tr>
-          <tr><td>🇮🇶 العراق / كوردستان</td><td>€12.00</td><td class="zone-free">€100+</td></tr>
-          <tr><td>🇸🇾 سوريا / لبنان</td><td>€14.00</td><td class="zone-free">€120+</td></tr>
-          <tr><td>🇯🇴 الأردن / فلسطين</td><td>€13.00</td><td class="zone-free">€110+</td></tr>
-          <tr><td>🇸🇦 الخليج العربي</td><td>€15.00</td><td class="zone-free">€130+</td></tr>
-          <tr><td>🌐 دول أخرى</td><td>من €16.00</td><td class="zone-free">€150+</td></tr>
-        </table>
-      </div>
+  </div>
+</section>
+<section class="sec secd">
+  <div class="con">
+    <div class="sh rv"><span class="se">طرق الدفع</span><h2 class="st">ادفع بالطريقة التي تناسبك</h2><div class="sl2">✦</div></div>
+    <div class="pmg rv">
+      <div class="pmc"><div class="pmci">🏦</div><h3 class="pmct">تحويل بنكي</h3><p class="pmcd">Banküberweisung • Bank Transfer</p></div>
+      <div class="pmc"><div class="pmci">💵</div><h3 class="pmct">كاش عند الاستلام</h3><p class="pmcd">Nachnahme • Cash on Delivery</p></div>
+      <div class="pmc"><div class="pmci">📱</div><h3 class="pmct">PayPal / Western Union</h3><p class="pmcd">دفع إلكتروني آمن ومضمون</p></div>
     </div>
-    <div class="reveal" style="background:rgba(201,152,58,0.05);border:1px solid rgba(201,152,58,0.15);border-radius:6px;padding:20px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
-      <span style="font-size:1.5rem;">ℹ️</span>
-      <div>
-        <div style="font-family:var(--font-body);font-size:1rem;color:var(--cream);margin-bottom:4px;">السعر يُحسب تلقائياً عند الطلب</div>
-        <div style="font-size:0.82rem;color:var(--text2);line-height:1.8;">عند إتمام الطلب، أدخل عنوانك وسيظهر لك سعر الشحن الدقيق قبل الدفع. الأسعار تشمل التتبع الكامل والتأمين.</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="con">
+    <div class="sh rv"><span class="se">آراء زبائننا</span><h2 class="st">ماذا يقولون عنّا؟</h2><div class="sl2">✦</div></div>
+    <div class="tg">
+      <div class="tc rv"><div class="tq">"</div><div class="ts">★★★★★</div><p class="tt">سماق رائع وأصيل، الشحن وصل لألمانيا في ٥ أيام والتغليف كان ممتازاً!</p><div class="ta"><div class="tav">خ</div><div><div class="tan">خالد محمد</div><div class="tal">🇩🇪 برلين</div></div></div></div>
+      <div class="tc rv"><div class="tq">"</div><div class="ts">★★★★★</div><p class="tt">Wunderschöne kurdische Kleidung! Die Qualität ist ausgezeichnet!</p><div class="ta"><div class="tav">S</div><div><div class="tan">Sarah K.</div><div class="tal">🇳🇱 أمستردام</div></div></div></div>
+      <div class="tc rv"><div class="tq">"</div><div class="ts">★★★★★</div><p class="tt">Bûhar çêjtirîn e! Sumaqê wan xweş bû û bi lez hat!</p><div class="ta"><div class="tav">ئ</div><div><div class="tan">ئاوات ئەحمەد</div><div class="tal">🇸🇪 ستوكهولم</div></div></div></div>
+    </div>
+  </div>
+</section>
+<section id="track" class="sec secd">
+  <div class="con">
+    <div class="sh rv"><span class="se">تتبع طلبك</span><h2 class="st">أين طلبي الآن؟</h2><div class="sl2">✦</div></div>
+    <div class="trks rv"><input id="trkIn" class="trki" placeholder="BH-2025-XXXX أو رقم التتبع"/><button id="trkBtn" class="trkb" onclick="doTrack()">تتبع 🔍</button></div>
+    <div class="trkr" id="trkR">
+      <div class="trkh"><div><div id="trkN" class="trkon">BH-2025-0847</div><div style="font-size:.78rem;color:var(--t2);margin-top:2px">٢٢ مارس ٢٠٢٥ • برلين</div></div><div class="trkst">قيد التوصيل</div></div>
+      <div class="trkstps">
+        <div class="trksp dn"><div class="tsd">✓</div><div class="tsl">تم الطلب</div></div>
+        <div class="trksp dn"><div class="tsd">✓</div><div class="tsl">تم الدفع</div></div>
+        <div class="trksp dn"><div class="tsd">✓</div><div class="tsl">جاري التجهيز</div></div>
+        <div class="trksp cur"><div class="tsd">🚚</div><div class="tsl">في الطريق</div></div>
+        <div class="trksp"><div class="tsd">5</div><div class="tsl">تم التسليم</div></div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ═══════════════════════════════════════
-     CLOTHING SECTION
-════════════════════════════════════════ -->
-<section id="clothing">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-eyebrow">Kincê Kurdî</span>
-      <h2 class="section-title">الألبسة الكوردية الأصيلة</h2>
-      <div class="section-line"><span class="section-line-icon">✦</span></div>
+<footer id="foot">
+  <div class="con">
+    <div class="fg2">
+      <div><div class="flogo">BUHAR</div><div class="ftag">بوهار — عطر الأرض الكوردية</div><p class="fd2">متجر كوردي أصيل متخصص في التوابل والبهارات والألبسة الكوردية التقليدية.</p><div class="soc"><a href="#" class="sob">📱</a><a href="#" class="sob">📸</a><a href="#" class="sob">👤</a><a href="#" class="sob">✈️</a></div></div>
+      <div><h4 class="fct">روابط سريعة</h4><ul class="fl"><li><a href="#cats">التصنيفات</a></li><li><a href="#prods">المنتجات</a></li><li><a href="#spice">التوابل</a></li><li><a href="#cloth">الألبسة</a></li><li><a href="#track">تتبع الطلب</a></li></ul></div>
+      <div><h4 class="fct">معلومات</h4><ul class="fl"><li><a href="#">سياسة الشحن</a></li><li><a href="#">الإرجاع</a></li><li><a href="#">الشروط</a></li><li><a href="#">الخصوصية</a></li></ul></div>
+      <div><h4 class="fct">تواصل معنا</h4><div class="fci"><span class="fcic">📱</span><span>WhatsApp & Telegram<br>+49 XXX XXX XXXX</span></div><div class="fci"><span class="fcic">📧</span><span>info@buhar-store.com</span></div><div class="fci"><span class="fcic">🕐</span><span>السبت-الخميس ٩:٠٠-٢٢:٠٠</span></div></div>
     </div>
-    <div class="clothing-showcase">
-      <div class="clothing-info-card reveal">
-        <h3 style="font-family:var(--font-body);font-size:1.2rem;color:var(--cream);margin-bottom:8px;">خصّص طلبك</h3>
-        <p style="font-size:0.78rem;color:var(--text2);margin-bottom:16px;">اختر اللون والمقاس المناسب لكل قطعة</p>
-        
-        <div id="color-label" style="font-size:0.78rem;color:var(--text2);margin-bottom:8px;">اللون:</div>
-        <div class="color-swatches" id="color-swatches">
-          <div class="swatch active" data-color="white" title="أبيض" onclick="selectColor(this,'white')"></div>
-          <div class="swatch" data-color="black" title="أسود" onclick="selectColor(this,'black')"></div>
-          <div class="swatch" data-color="red" title="أحمر كوردي" onclick="selectColor(this,'red')"></div>
-          <div class="swatch" data-color="navy" title="كحلي" onclick="selectColor(this,'navy')"></div>
-          <div class="swatch" data-color="olive" title="زيتي" onclick="selectColor(this,'olive')"></div>
-          <div class="swatch" data-color="brown" title="بني" onclick="selectColor(this,'brown')"></div>
-          <div class="swatch" data-color="gold" title="ذهبي" onclick="selectColor(this,'gold')"></div>
-          <div class="swatch" data-color="emerald" title="زمردي" onclick="selectColor(this,'emerald')"></div>
-        </div>
-        <div id="color-name" style="font-size:0.75rem;color:var(--gold);margin-bottom:20px;">اللون: أبيض</div>
-
-        <div id="size-label" style="font-size:0.78rem;color:var(--text2);margin-bottom:8px;">المقاس:</div>
-        <div class="sizes-grid">
-          <button class="size-btn" onclick="selectSize(this,'XS')">XS</button>
-          <button class="size-btn active" onclick="selectSize(this,'S')">S</button>
-          <button class="size-btn" onclick="selectSize(this,'M')">M</button>
-          <button class="size-btn" onclick="selectSize(this,'L')">L</button>
-          <button class="size-btn" onclick="selectSize(this,'XL')">XL</button>
-          <button class="size-btn" onclick="selectSize(this,'2XL')">2XL</button>
-          <button class="size-btn" onclick="selectSize(this,'3XL')">3XL</button>
-          <button class="size-btn unavailable" title="غير متوفر">4XL</button>
-        </div>
-        <div style="font-size:0.72rem;color:var(--text2);margin:8px 0 20px;">
-          ⚠️ اللون والمقاس يُحدد سعر المنتج النهائي
-        </div>
-        <a href="#" onclick="document.getElementById('size-guide').style.display='block'" style="font-size:0.75rem;color:var(--gold);text-decoration:none;">📏 دليل المقاسات ←</a>
-        
-        <!-- Size Guide -->
-        <div id="size-guide" style="display:none;margin-top:16px;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:16px;">
-          <table style="width:100%;font-size:0.72rem;color:var(--text2);border-collapse:collapse;">
-            <tr><th style="color:var(--gold);padding:4px 8px;text-align:right;">مقاس</th><th style="color:var(--gold);padding:4px 8px;">صدر (سم)</th><th style="color:var(--gold);padding:4px 8px;">خصر (سم)</th></tr>
-            <tr><td style="padding:4px 8px;">XS</td><td style="padding:4px 8px;text-align:center;">80-84</td><td style="padding:4px 8px;text-align:center;">62-66</td></tr>
-            <tr><td style="padding:4px 8px;">S</td><td style="padding:4px 8px;text-align:center;">84-88</td><td style="padding:4px 8px;text-align:center;">66-70</td></tr>
-            <tr><td style="padding:4px 8px;">M</td><td style="padding:4px 8px;text-align:center;">88-94</td><td style="padding:4px 8px;text-align:center;">70-76</td></tr>
-            <tr><td style="padding:4px 8px;">L</td><td style="padding:4px 8px;text-align:center;">94-100</td><td style="padding:4px 8px;text-align:center;">76-82</td></tr>
-            <tr><td style="padding:4px 8px;">XL</td><td style="padding:4px 8px;text-align:center;">100-108</td><td style="padding:4px 8px;text-align:center;">82-90</td></tr>
-          </table>
-        </div>
-      </div>
-      <div class="clothing-grid reveal">
-        <div class="clothing-card" onclick="addClothingToCart('Şal û Şapik الشال والشابك',89)">
-          <div class="clothing-img">
-            <span>👘</span>
-            <div class="clothing-img-overlay"></div>
-          </div>
-          <div class="clothing-body">
-            <div class="product-cat">لباس تقليدي</div>
-            <div class="product-name">شال وشابك كوردي</div>
-            <div class="product-name-ku">Şal û Şapik • Traditional Dress</div>
-            <div class="clothing-colors">
-              <div class="mini-swatch" style="background:#f5f0e8;"></div>
-              <div class="mini-swatch" style="background:#8b2020;"></div>
-              <div class="mini-swatch" style="background:#1a1a3a;"></div>
-              <div class="mini-swatch" style="background:#c9983a;"></div>
-            </div>
-            <div class="product-price-row" style="margin-top:10px;">
-              <div class="price-current" style="font-family:var(--font-display);font-size:1.2rem;color:var(--gold2);">€89.00</div>
-              <div class="price-note">+ شحن</div>
-            </div>
-            <button class="btn-add-cart" onclick="event.stopPropagation();addClothingToCart('شال وشابك كوردي',89)">🛒 أضف للسلة</button>
-          </div>
-        </div>
-        <div class="clothing-card" onclick="addClothingToCart('Kiras الكراس الكوردي',65)">
-          <div class="clothing-img" style="background:linear-gradient(135deg,#0d0505,#1a0a0a);">
-            <span>🥻</span>
-            <div class="clothing-img-overlay"></div>
-          </div>
-          <div class="clothing-body">
-            <div class="product-cat">لباس نسائي</div>
-            <div class="product-name">كراس كوردي نسائي</div>
-            <div class="product-name-ku">Kiras • Kurdische Kleid</div>
-            <div class="clothing-colors">
-              <div class="mini-swatch" style="background:#8b2020;"></div>
-              <div class="mini-swatch" style="background:#1a5a3a;"></div>
-              <div class="mini-swatch" style="background:#c9983a;"></div>
-              <div class="mini-swatch" style="background:#1a1a3a;"></div>
-            </div>
-            <div class="product-price-row" style="margin-top:10px;">
-              <div class="price-current" style="font-family:var(--font-display);font-size:1.2rem;color:var(--gold2);">€65.00</div>
-              <div class="price-note">+ شحن</div>
-            </div>
-            <button class="btn-add-cart" onclick="event.stopPropagation();addClothingToCart('كراس كوردي نسائي',65)">🛒 أضف للسلة</button>
-          </div>
-        </div>
-        <div class="clothing-card" onclick="addClothingToCart('Jamêr الجامير الرجالي',75)">
-          <div class="clothing-img" style="background:linear-gradient(135deg,#030a03,#071207);">
-            <span>🧥</span>
-            <div class="clothing-img-overlay"></div>
-          </div>
-          <div class="clothing-body">
-            <div class="product-cat">لباس رجالي</div>
-            <div class="product-name">جامير رجالي كوردي</div>
-            <div class="product-name-ku">Jamêr • Männertracht</div>
-            <div class="clothing-colors">
-              <div class="mini-swatch" style="background:#1a1a1a;"></div>
-              <div class="mini-swatch" style="background:#4a5a20;"></div>
-              <div class="mini-swatch" style="background:#5a3a1a;"></div>
-            </div>
-            <div class="product-price-row" style="margin-top:10px;">
-              <div class="price-current" style="font-family:var(--font-display);font-size:1.2rem;color:var(--gold2);">€75.00</div>
-              <div class="price-note">+ شحن</div>
-            </div>
-            <button class="btn-add-cart" onclick="event.stopPropagation();addClothingToCart('جامير رجالي كوردي',75)">🛒 أضف للسلة</button>
-          </div>
-        </div>
-        <div class="clothing-card">
-          <div class="clothing-img" style="background:linear-gradient(135deg,#050310,#0a0720);">
-            <span>🎀</span>
-            <div class="clothing-img-overlay"></div>
-            <div class="product-badge new">جديد</div>
-          </div>
-          <div class="clothing-body">
-            <div class="product-cat">إكسسوار</div>
-            <div class="product-name">حزام كوردي مطرز</div>
-            <div class="product-name-ku">Kemer • Bestickter Gürtel</div>
-            <div class="clothing-colors">
-              <div class="mini-swatch" style="background:#c9983a;"></div>
-              <div class="mini-swatch" style="background:#8b2020;"></div>
-              <div class="mini-swatch" style="background:#1a1a1a;"></div>
-            </div>
-            <div class="product-price-row" style="margin-top:10px;">
-              <div class="price-current" style="font-family:var(--font-display);font-size:1.2rem;color:var(--gold2);">€35.00</div>
-              <div class="price-note">+ شحن</div>
-            </div>
-            <button class="btn-add-cart" onclick="addClothingToCart('حزام كوردي مطرز',35)">🛒 أضف للسلة</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     HOW IT WORKS
-════════════════════════════════════════ -->
-<section id="how-it-works">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-eyebrow">كيف يعمل</span>
-      <h2 class="section-title">طلبك في ٤ خطوات</h2>
-      <div class="section-line"><span class="section-line-icon">✦</span></div>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card reveal">
-        <div class="step-num">١</div>
-        <div class="step-icon">🔍</div>
-        <h3 class="step-title">اختر منتجاتك</h3>
-        <p class="step-desc">تصفح مئات المنتجات الكوردية الأصيلة واختر المقاس واللون والكمية المناسبة</p>
-      </div>
-      <div class="step-card reveal">
-        <div class="step-num">٢</div>
-        <div class="step-icon">🛒</div>
-        <h3 class="step-title">أضف للسلة</h3>
-        <p class="step-desc">أضف منتجاتك للسلة وادخل عنوانك ليُحسب سعر الشحن تلقائياً</p>
-      </div>
-      <div class="step-card reveal">
-        <div class="step-num">٣</div>
-        <div class="step-icon">💳</div>
-        <h3 class="step-title">ادفع بأمان</h3>
-        <p class="step-desc">تحويل بنكي أو دفع نقدي عند الاستلام في بعض المناطق</p>
-      </div>
-      <div class="step-card reveal">
-        <div class="step-num">٤</div>
-        <div class="step-icon">📦</div>
-        <h3 class="step-title">استلم طلبك</h3>
-        <p class="step-desc">تتبع طلبك لحظة بلحظة حتى يصل إلى بابك سليماً ومعبأً باحترافية</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     PAYMENT
-════════════════════════════════════════ -->
-<section id="payment">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-eyebrow">طرق الدفع</span>
-      <h2 class="section-title">ادفع بالطريقة التي تناسبك</h2>
-      <div class="section-line"><span class="section-line-icon">✦</span></div>
-    </div>
-    <div class="payment-grid reveal">
-      <div class="payment-card">
-        <div class="payment-icon">🏦</div>
-        <h3 class="payment-title">تحويل بنكي</h3>
-        <p class="payment-desc">Banküberweisung • Bank Transfer<br>IBAN ألماني متاح. تأكيد الطلب خلال ٢٤ ساعة بعد استلام التحويل.</p>
-      </div>
-      <div class="payment-card">
-        <div class="payment-icon">💵</div>
-        <h3 class="payment-title">كاش عند الاستلام</h3>
-        <p class="payment-desc">Nachnahme • Cash on Delivery<br>متاح في ألمانيا وبعض الدول الأوروبية. رسوم إضافية €2.50.</p>
-      </div>
-      <div class="payment-card">
-        <div class="payment-icon">📱</div>
-        <h3 class="payment-title">PayPal / Western Union</h3>
-        <p class="payment-desc">دفع إلكتروني آمن ومضمون. مناسب للعملاء في دول بعيدة.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     TESTIMONIALS
-════════════════════════════════════════ -->
-<section id="testimonials">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-eyebrow">آراء زبائننا</span>
-      <h2 class="section-title">ماذا يقولون عنّا؟</h2>
-      <div class="section-line"><span class="section-line-icon">✦</span></div>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testi-card reveal">
-        <div class="testi-quote">"</div>
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">سماق رائع وأصيل، يذكرني بكوردستان. الشحن وصل لألمانيا في ٥ أيام فقط والتغليف كان ممتازاً. سأطلب مرة أخرى بالتأكيد!</p>
-        <div class="testi-author">
-          <div class="testi-avatar">خ</div>
-          <div>
-            <div class="testi-name">خالد محمد</div>
-            <div class="testi-location">🇩🇪 برلين، ألمانيا</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card reveal">
-        <div class="testi-quote">"</div>
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">Wunderschöne kurdische Kleidung! Die Qualität ist ausgezeichnet und der Service war sehr freundlich. Sehr empfehlenswert!</p>
-        <div class="testi-author">
-          <div class="testi-avatar">S</div>
-          <div>
-            <div class="testi-name">Sarah K.</div>
-            <div class="testi-location">🇳🇱 أمستردام، هولندا</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card reveal">
-        <div class="testi-quote">"</div>
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">Bûhar çêjtirîn e! Sumaqê wan xweş bû û bi lez hat. Destxweşî ji xebatkarên wan re.</p>
-        <div class="testi-author">
-          <div class="testi-avatar">ئ</div>
-          <div>
-            <div class="testi-name">ئاوات ئەحمەد</div>
-            <div class="testi-location">🇸🇪 ستوكهولم، السويد</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     ORDER TRACKING
-════════════════════════════════════════ -->
-<section id="tracking">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-eyebrow">تتبع طلبك</span>
-      <h2 class="section-title">أين طلبي الآن؟</h2>
-      <div class="section-line"><span class="section-line-icon">✦</span></div>
-      <p style="font-size:0.85rem;color:var(--text2);margin-top:12px;">أدخل رقم طلبك أو رقم التتبع</p>
-    </div>
-    <div class="tracking-search reveal">
-      <input type="text" class="tracking-input" id="track-input" placeholder="BH-2025-XXXX أو رقم التتبع" />
-      <button id="btn-track-search" class="btn-track" onclick="trackOrder()">تتبع 🔍</button>
-    </div>
-    <div class="tracking-result" id="tracking-result">
-      <div class="tracking-header">
-        <div>
-          <div class="tracking-order-num" id="track-order-num">BH-2025-0847</div>
-          <div style="font-size:0.82rem;color:var(--text2);margin-top:4px;" id="track-date">٢٢ مارس ٢٠٢٥ • ألمانيا - برلين</div>
-        </div>
-        <div class="tracking-status" id="track-status">قيد التوصيل</div>
-      </div>
-      <div class="tracking-steps" id="track-steps">
-        <div class="tracking-step done">
-          <div class="t-step-dot">✓</div>
-          <div class="t-step-label">تم الطلب</div>
-        </div>
-        <div class="tracking-step done">
-          <div class="t-step-dot">✓</div>
-          <div class="t-step-label">تم الدفع</div>
-        </div>
-        <div class="tracking-step done">
-          <div class="t-step-dot">✓</div>
-          <div class="t-step-label">جاري التجهيز</div>
-        </div>
-        <div class="tracking-step current">
-          <div class="t-step-dot">🚚</div>
-          <div class="t-step-label">في الطريق</div>
-        </div>
-        <div class="tracking-step">
-          <div class="t-step-dot">5</div>
-          <div class="t-step-label">تم التسليم</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     FOOTER
-════════════════════════════════════════ -->
-<footer id="contact">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo">BUHAR</div>
-        <div class="footer-tagline">بوهار — عطر الأرض الكوردية</div>
-        <p class="footer-desc">
-          متجر كوردي أصيل متخصص في التوابل والبهارات والألبسة الكوردية التقليدية. نشحن إلى أوروبا والشرق الأوسط وتركيا.
-        </p>
-        <div class="social-links">
-          <a href="#" class="social-btn" title="WhatsApp">📱</a>
-          <a href="#" class="social-btn" title="Instagram">📸</a>
-          <a href="#" class="social-btn" title="Facebook">👤</a>
-          <a href="#" class="social-btn" title="Telegram">✈️</a>
-          <a href="#" class="social-btn" title="TikTok">🎵</a>
-        </div>
-      </div>
-      <div>
-        <h4 class="footer-col-title">روابط سريعة</h4>
-        <ul class="footer-links">
-          <li><a href="#categories">التصنيفات</a></li>
-          <li><a href="#products">المنتجات</a></li>
-          <li><a href="#spice-showcase">التوابل والبهارات</a></li>
-          <li><a href="#clothing">الألبسة الكوردية</a></li>
-          <li><a href="#tracking">تتبع الطلب</a></li>
-          <li><a href="#">لوحة المدير</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-col-title">معلومات</h4>
-        <ul class="footer-links">
-          <li><a href="#">سياسة الشحن</a></li>
-          <li><a href="#">سياسة الإرجاع</a></li>
-          <li><a href="#">الشروط والأحكام</a></li>
-          <li><a href="#">الخصوصية</a></li>
-          <li><a href="#shipping-info">جدول أسعار الشحن</a></li>
-          <li><a href="#payment">طرق الدفع</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-col-title">تواصل معنا</h4>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon">📱</span>
-          <span>+49 XXX XXX XXXX<br>WhatsApp & Telegram</span>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon">📧</span>
-          <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="99f0f7fff6d9fbecf1f8ebb4eaedf6ebfcb7faf6f4">[email&#160;protected]</a></span>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon">🕐</span>
-          <span>السبت - الخميس<br>٩:٠٠ - ٢٢:٠٠ بتوقيت أوروبا</span>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon">🌍</span>
-          <span>الشحن إلى ٣٠+ دولة</span>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2025 BUHAR — بوهار. جميع الحقوق محفوظة.</div>
-      <div class="footer-langs">
-        <span class="footer-lang" onclick="setLang('ar')">العربية</span>
-        <span class="footer-lang" onclick="setLang('ku-d')">کوردی (دیاربکر)</span>
-        <span class="footer-lang" onclick="setLang('ku-s')">کوردی (سۆرانی)</span>
-        <span class="footer-lang" onclick="setLang('en')">English</span>
-        <span class="footer-lang" onclick="setLang('de')">Deutsch</span>
-      </div>
+    <div class="fb">
+      <div class="fcp">© 2025 BUHAR — بوهار. جميع الحقوق محفوظة.</div>
+      <div class="fls"><span class="fla" onclick="L('ar')">العربية</span><span class="fla" onclick="L('kd')">کوردی</span><span class="fla" onclick="L('en')">English</span><span class="fla" onclick="L('de')">Deutsch</span></div>
     </div>
   </div>
 </footer>
-
-<!-- ═══════════════════════════════════════
-     CART SIDEBAR
-════════════════════════════════════════ -->
-<div id="cart-overlay" onclick="closeCart()"></div>
-<div id="cart-sidebar">
-  <div class="cart-header">
-    <h3 id="cart-header-title" class="cart-header-title">🛒 سلة التسوق</h3>
-    <button class="cart-close" onclick="closeCart()">✕</button>
-  </div>
-  <div class="cart-items" id="cart-items-list">
-    <div class="cart-empty">
-      <div class="cart-empty-icon">🧺</div>
-      <p style="font-size:0.85rem;">السلة فارغة<br><small style="color:var(--text2);">أضف منتجاتك المفضلة</small></p>
-    </div>
-  </div>
-  <div class="cart-footer">
-    <div class="cart-subtotal">
-      <span id="cart-subtotal-label" class="cart-subtotal-label">المجموع الفرعي:</span>
-      <span class="cart-subtotal-price" id="cart-total">€0.00</span>
-    </div>
-    <div class="cart-shipping-note" id="cart-shipping-note">
-      📦 أدخل عنوانك لحساب الشحن
-    </div>
-    <button class="btn-checkout" onclick="openCheckout()"><span id="btn-checkout-label">متابعة الطلب ←</span></button>
+<div id="co" onclick="closeCart()"></div>
+<div id="cs">
+  <div class="ch"><h3 id="cht2" class="cht">🛒 سلة التسوق</h3><button class="cclose" onclick="closeCart()">✕</button></div>
+  <div class="cil" id="cil"></div>
+  <div class="cf">
+    <div class="cst"><span id="cstl" class="cstl">المجموع الفرعي:</span><span id="ctot" class="cstp">€0.00</span></div>
+    <div id="csn" class="csn">📦 أدخل عنوانك لحساب الشحن</div>
+    <button class="bchk" onclick="openChk()"><span id="bchkl">متابعة الطلب ←</span></button>
   </div>
 </div>
-
-<!-- ═══════════════════════════════════════
-     CHECKOUT MODAL
-════════════════════════════════════════ -->
-<div id="checkout-modal" onclick="if(event.target===this)closeCheckout()">
-  <div class="checkout-box">
-    <h2 id="chk-title" class="checkout-title">إتمام الطلب</h2>
-    <p class="checkout-subtitle">Xitimandina Fermanê • Order Completion • Bestellung abschließen</p>
-    
-    <div style="font-family:var(--font-body);font-size:1rem;color:var(--gold);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);">
-      ١. معلومات الزبون
+<div id="chkm" onclick="if(event.target===this)closeChk()">
+  <div class="chkb">
+    <h2 id="chkt" style="font-family:var(--fa);font-size:1.45rem;color:var(--cr);margin-bottom:5px">إتمام الطلب</h2>
+    <p style="font-size:.76rem;color:var(--g);margin-bottom:20px;font-style:italic">Xitimandina Fermanê • Order Completion</p>
+    <div style="color:var(--g);font-family:var(--fa);font-size:.9rem;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--br)">١. معلومات الزبون</div>
+    <div class="fr2">
+      <div class="fg"><label id="lf">الاسم الأول *</label><input id="ff" placeholder="أحمد"></div>
+      <div class="fg"><label id="ll">اسم العائلة *</label><input id="fl2" placeholder="محمد"></div>
     </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label id="chk-fname" class="form-label">الاسم الأول *</label>
-        <input type="text" class="form-input" id="f-fname" placeholder="أحمد">
-      </div>
-      <div class="form-group">
-        <label id="chk-lname" class="form-label">اسم العائلة *</label>
-        <input type="text" class="form-input" id="f-lname" placeholder="محمد">
-      </div>
+    <div class="fr2">
+      <div class="fg"><label id="lph">رقم الهاتف *</label><input id="fph" type="tel" placeholder="+49..."></div>
+      <div class="fg"><label id="lem">البريد الإلكتروني</label><input id="fem" type="email" placeholder="email@..."></div>
     </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label id="chk-phone" class="form-label">رقم الهاتف / WhatsApp *</label>
-        <input type="tel" class="form-input" id="f-phone" placeholder="+49...">
-      </div>
-      <div class="form-group">
-        <label id="chk-email" class="form-label">البريد الإلكتروني</label>
-        <input type="email" class="form-input" id="f-email" placeholder="email@...">
-      </div>
-    </div>
-
-    <div style="font-family:var(--font-body);font-size:1rem;color:var(--gold);margin:20px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--border);">
-      ٢. عنوان الشحن
-    </div>
-    <div class="form-group">
-      <label id="chk-country" class="form-label">اختر الدولة *</label>
-      <select class="form-select" id="f-country" onchange="updateShipping()">
-        <option value="">-- اختر الدولة --</option>
-        <option value="DE" data-cost="5.90" data-free="60">🇩🇪 ألمانيا (Germany)</option>
-        <option value="NL" data-cost="6.50" data-free="70">🇳🇱 هولندا (Netherlands)</option>
-        <option value="BE" data-cost="6.50" data-free="70">🇧🇪 بلجيكا (Belgium)</option>
-        <option value="FR" data-cost="7.90" data-free="75">🇫🇷 فرنسا (France)</option>
-        <option value="AT" data-cost="7.50" data-free="70">🇦🇹 النمسا (Austria)</option>
-        <option value="CH" data-cost="7.50" data-free="70">🇨🇭 سويسرا (Switzerland)</option>
-        <option value="SE" data-cost="8.90" data-free="80">🇸🇪 السويد (Sweden)</option>
-        <option value="DK" data-cost="8.90" data-free="80">🇩🇰 الدنمارك (Denmark)</option>
-        <option value="GB" data-cost="9.90" data-free="90">🇬🇧 المملكة المتحدة (UK)</option>
-        <option value="TR" data-cost="8.50" data-free="80">🇹🇷 تركيا (Turkey)</option>
-        <option value="IQ" data-cost="12.00" data-free="100">🇮🇶 العراق / كوردستان</option>
-        <option value="SY" data-cost="14.00" data-free="120">🇸🇾 سوريا (Syria)</option>
-        <option value="LB" data-cost="14.00" data-free="120">🇱🇧 لبنان (Lebanon)</option>
-        <option value="JO" data-cost="13.00" data-free="110">🇯🇴 الأردن (Jordan)</option>
-        <option value="SA" data-cost="15.00" data-free="130">🇸🇦 السعودية (Saudi Arabia)</option>
-        <option value="OTHER" data-cost="16.00" data-free="150">🌐 دولة أخرى</option>
+    <div style="color:var(--g);font-family:var(--fa);font-size:.9rem;margin:16px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--br)">٢. عنوان الشحن</div>
+    <div class="fg">
+      <label id="lco">اختر الدولة *</label>
+      <select id="fco" onchange="calcShip()">
+        <option value="">-- اختر --</option>
+        <option value="DE" data-c="5.90" data-f="60">🇩🇪 ألمانيا</option>
+        <option value="NL" data-c="6.50" data-f="70">🇳🇱 هولندا</option>
+        <option value="BE" data-c="6.50" data-f="70">🇧🇪 بلجيكا</option>
+        <option value="FR" data-c="7.90" data-f="75">🇫🇷 فرنسا</option>
+        <option value="AT" data-c="7.50" data-f="70">🇦🇹 النمسا</option>
+        <option value="CH" data-c="7.50" data-f="70">🇨🇭 سويسرا</option>
+        <option value="SE" data-c="8.90" data-f="80">🇸🇪 السويد</option>
+        <option value="GB" data-c="9.90" data-f="90">🇬🇧 بريطانيا</option>
+        <option value="TR" data-c="8.50" data-f="80">🇹🇷 تركيا</option>
+        <option value="IQ" data-c="12.00" data-f="100">🇮🇶 العراق/كوردستان</option>
+        <option value="SY" data-c="14.00" data-f="120">🇸🇾 سوريا</option>
+        <option value="LB" data-c="14.00" data-f="120">🇱🇧 لبنان</option>
+        <option value="JO" data-c="13.00" data-f="110">🇯🇴 الأردن</option>
+        <option value="SA" data-c="15.00" data-f="130">🇸🇦 السعودية</option>
+        <option value="OT" data-c="16.00" data-f="150">🌐 دولة أخرى</option>
       </select>
     </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label id="chk-city" class="form-label">المدينة *</label>
-        <input type="text" class="form-input" id="f-city" placeholder="Berlin">
-      </div>
-      <div class="form-group">
-        <label id="chk-zip" class="form-label">الرمز البريدي</label>
-        <input type="text" class="form-input" id="f-zip" placeholder="10115">
-      </div>
+    <div class="fr2">
+      <div class="fg"><label id="lci">المدينة *</label><input id="fci2" placeholder="Berlin"></div>
+      <div class="fg"><label id="lz">الرمز البريدي</label><input id="fz" placeholder="10115"></div>
     </div>
-    <div class="form-group">
-      <label id="chk-address" class="form-label">العنوان الكامل *</label>
-      <input type="text" class="form-input" id="f-address" placeholder="Musterstraße 1, Berlin">
+    <div class="fg"><label id="lad">العنوان الكامل *</label><input id="fad" placeholder="Musterstraße 1"></div>
+    <div class="fg"><label id="lno">ملاحظات</label><textarea id="fno"></textarea></div>
+    <div class="se2" id="se2"><span class="sel">📦 تكلفة الشحن:</span><span id="sev" class="sep">€0.00</span></div>
+    <div style="color:var(--g);font-family:var(--fa);font-size:.9rem;margin:16px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--br)">٣. طريقة الدفع</div>
+    <div class="pms">
+      <button class="pm on" id="pmb" onclick="selPay(this,'bank')"><span class="pmi">🏦</span><span id="pb2">تحويل بنكي</span></button>
+      <button class="pm" id="pmc2" onclick="selPay(this,'cash')"><span class="pmi">💵</span><span id="pc2">كاش (+€2.50)</span></button>
+      <button class="pm" id="pmp" onclick="selPay(this,'pp')"><span class="pmi">📱</span><span id="pp2">PayPal</span></button>
+      <button class="pm" id="pmw" onclick="selPay(this,'wu')"><span class="pmi">🌐</span><span id="pw2">Western Union</span></button>
     </div>
-    <div class="form-group">
-      <label id="chk-notes" class="form-label">ملاحظات (اختياري)</label>
-      <textarea class="form-textarea" id="f-notes" placeholder="أي ملاحظات خاصة بطلبك..."></textarea>
+    <div class="bi" id="bi"><strong>معلومات التحويل:</strong><br>IBAN: <strong>DE XX XXXX XXXX XXXX XX</strong><br>BIC: BELADEBEXXX | الاسم: <strong>BUHAR Store</strong></div>
+    <div class="ot">
+      <div class="otr"><span style="color:var(--t2)">المنتجات:</span><span id="os">€0.00</span></div>
+      <div class="otr"><span style="color:var(--t2)">الشحن:</span><span id="osh">—</span></div>
+      <div class="otr fin"><span>الإجمالي:</span><span id="ot2" class="otv">€0.00</span></div>
     </div>
-
-    <div class="shipping-estimate" id="shipping-estimate" style="display:none;">
-      <span class="shipping-estimate-label">📦 تكلفة الشحن التقديرية:</span>
-      <span class="shipping-estimate-price" id="ship-cost-display">€0.00</span>
-    </div>
-
-    <div style="font-family:var(--font-body);font-size:1rem;color:var(--gold);margin:20px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--border);">
-      ٣. طريقة الدفع
-    </div>
-    <div class="payment-methods-select">
-      <button class="pay-method selected" id="pay-bank" onclick="selectPayment(this,'bank')">
-        <span class="pay-method-icon">🏦</span>
-        <span id="chk-pay-bank">تحويل بنكي</span>
-        <small style="font-size:0.65rem;color:inherit;opacity:0.7;">Banküberweisung</small>
-      </button>
-      <button class="pay-method" id="pay-cash" onclick="selectPayment(this,'cash')">
-        <span class="pay-method-icon">💵</span>
-        <span id="chk-pay-cash">كاش عند الاستلام</span>
-        <small style="font-size:0.65rem;color:inherit;opacity:0.7;">+€2.50</small>
-      </button>
-      <button class="pay-method" id="pay-paypal" onclick="selectPayment(this,'paypal')">
-        <span class="pay-method-icon">📱</span>
-        <span id="chk-pay-paypal">PayPal</span>
-        <small style="font-size:0.65rem;color:inherit;opacity:0.7;">آمن ومضمون</small>
-      </button>
-      <button class="pay-method" id="pay-wu" onclick="selectPayment(this,'wu')">
-        <span class="pay-method-icon">🌐</span>
-        <span id="chk-pay-wu">Western Union</span>
-        <small style="font-size:0.65rem;color:inherit;opacity:0.7;">دولي</small>
-      </button>
-    </div>
-    <div class="bank-info" id="bank-info">
-      <strong>معلومات التحويل البنكي:</strong><br>
-      البنك: Sparkasse Berlin<br>
-      IBAN: <strong>DE XX XXXX XXXX XXXX XXXX XX</strong><br>
-      BIC: BELADEBEXXX<br>
-      الاسم: <strong>BUHAR Store GmbH</strong><br>
-      <small style="color:var(--text2);">⚠️ يُرجى كتابة رقم طلبك في خانة الملاحظة</small>
-    </div>
-
-    <div class="order-total" id="checkout-total">
-      <div class="order-total-row">
-        <span style="color:var(--text2);">المنتجات:</span>
-        <span id="chk-subtotal" style="color:var(--text);">€0.00</span>
-      </div>
-      <div class="order-total-row">
-        <span style="color:var(--text2);">الشحن:</span>
-        <span id="chk-shipping" style="color:var(--text);">يُحدد بعد العنوان</span>
-      </div>
-      <div class="order-total-row final">
-        <span>الإجمالي:</span>
-        <span class="order-total-val" id="chk-total">€0.00</span>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:12px;">
-      <button id="chk-confirm" class="btn-primary" style="flex:1;" onclick="submitOrder()">
-        ✅ تأكيد الطلب
-      </button>
-      <button id="chk-cancel" class="btn-secondary" onclick="closeCheckout()" style="padding:14px 20px;">
-        إلغاء
-      </button>
+    <div style="display:flex;gap:9px">
+      <button id="bcon" class="bp" style="flex:1" onclick="submitOrder()">✅ تأكيد الطلب</button>
+      <button id="bcan" class="bs" onclick="closeChk()" style="padding:12px 16px">إلغاء</button>
     </div>
   </div>
 </div>
-
-<!-- ═══════════════════════════════════════
-     JAVASCRIPT
-════════════════════════════════════════ -->
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ── STATE ──
-let cart = [];
-let selectedPayment = 'bank';
-let currentLang = 'ar';
-let currentFilter = 'all';
-
-// ── TRANSLATIONS ──
-const t = {
-  ar: {
-    tagline: "المتجر الكوردي الأصيل للتوابل والألبسة",
-    heroBadge: "✦ المتجر الكوردي الأصيل ✦",
-    heroSubAr: "بوهار — عطر الأرض الكوردية",
-    heroSubKu: "Bûhar — Bêhna Erdê Kurdî",
-    heroDesc: "توابل وبهارات كوردية أصيلة، ألبسة تقليدية فاخرة، شحن إلى أوروبا والعالم العربي.",
-    navCart: "السلة", navHome:"الرئيسية", navProducts:"المنتجات", navSpices:"التوابل", navClothing:"الألبسة", navTrack:"تتبع الطلب", navContact:"تواصل معنا",
-    btnShop: "🛍️ تسوق الآن", btnTrack: "📦 تتبع طلبك",
-    filterAll:"الكل", filterSpices:"التوابل", filterSumac:"السماق", filterHerbs:"الأعشاب", filterClothes:"الألبسة", filterAcc:"الإكسسوارات",
-    addCart:"🛒 أضف للسلة", addedCart:"✓ أُضيف للسلة", moreProducts:"عرض المزيد من المنتجات ↓",
-    cartTitle:"🛒 سلة التسوق", cartEmpty:"السلة فارغة", cartEmptySub:"أضف منتجاتك المفضلة",
-    cartSubtotal:"المجموع الفرعي:", cartShipNote:"📦 أدخل عنوانك لحساب الشحن", btnCheckout:"متابعة الطلب ←",
-    chkTitle:"إتمام الطلب", chkFname:"الاسم الأول", chkLname:"اسم العائلة", chkPhone:"رقم الهاتف / WhatsApp", chkEmail:"البريد الإلكتروني",
-    chkCountry:"اختر الدولة", chkCity:"المدينة", chkZip:"الرمز البريدي", chkAddress:"العنوان الكامل", chkNotes:"ملاحظات (اختياري)",
-    chkPayBank:"تحويل بنكي", chkPayCash:"كاش عند الاستلام", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
-    chkConfirm:"✅ تأكيد الطلب", chkCancel:"إلغاء",
-    trackPlaceholder:"BH-2025-XXXX أو رقم التتبع", btnTrackSearch:"تتبع 🔍",
-    selectWeight:"اختر الكمية المناسبة:", btnAddToCart:"🛒 أضف إلى السلة",
-    colorLabel:"اللون:", sizeLabel:"المقاس:", sizeGuide:"📏 دليل المقاسات ←",
-  },
-  'ku-d': {
-    tagline: "Firotgeha Kurdî ya Rast a Biharât û Kincê",
-    heroBadge: "✦ Firotgeha Kurdî ya Rast ✦",
-    heroSubAr: "Bûhar — Bêhna Erdê Kurdî",
-    heroSubKu: "Bûhar — Diyarbekir Kurdmancî",
-    heroDesc: "Biharât û çêjdarên kurdî yên rast, kincên kevneşopî yên qîmetî, şandina Ewrûpa û Rojhilata Navîn.",
-    navCart:"Sebet", navHome:"Serî", navProducts:"Berhemên", navSpices:"Biharât", navClothing:"Kinc", navTrack:"Fermana Şopîne", navContact:"Têkilî",
-    btnShop:"🛍️ Nû Bikire", btnTrack:"📦 Fermana Xwe Şopîne",
-    filterAll:"Hemû", filterSpices:"Biharât", filterSumac:"Sumaq", filterHerbs:"Giya", filterClothes:"Kinc", filterAcc:"Xemilandin",
-    addCart:"🛒 Zêde Bike", addedCart:"✓ Zêde Bû", moreProducts:"Zêdetir Berheman ↓",
-    cartTitle:"🛒 Sebet", cartEmpty:"Sebet vala ye", cartEmptySub:"Berhemên xwe zêde bike",
-    cartSubtotal:"Komî:", cartShipNote:"📦 Navnîşana xwe binivîse", btnCheckout:"Fermana Xwe Temam Bike ←",
-    chkTitle:"Fermana Temam Bike", chkFname:"Nav", chkLname:"Famîle", chkPhone:"Telefon / WhatsApp", chkEmail:"E-posta",
-    chkCountry:"Welat hilbijêre", chkCity:"Bajar", chkZip:"Koda Postê", chkAddress:"Navnîşan", chkNotes:"Şîrove (vebijarkî)",
-    chkPayBank:"Bankê", chkPayCash:"Cash", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
-    chkConfirm:"✅ Fermana Temam Bike", chkCancel:"Betal Bike",
-    trackPlaceholder:"BH-2025-XXXX an jî hejmara şopandinê", btnTrackSearch:"Şopîne 🔍",
-    selectWeight:"Giranî hilbijêre:", btnAddToCart:"🛒 Zêde Bike",
-    colorLabel:"Reng:", sizeLabel:"Pîvan:", sizeGuide:"📏 Rêbera Pîvanan ←",
-  },
-  'ku-s': {
-    tagline: "فرۆشگای کوردی ئەصیل بۆ بهارات و جلوبەرگ",
-    heroBadge: "✦ فرۆشگای کوردی ئەصیل ✦",
-    heroSubAr: "بووهار — بۆنی زەوی کوردستان",
-    heroSubKu: "Bûhar — سۆرانی کوردی",
-    heroDesc: "بهاراتی کوردی ئەصیل، جلوبەرگی کلاسیکی نایاب، ناردن بۆ ئەوروپا و جیهانی عەرەبی.",
-    navCart:"سەبەت", navHome:"سەرەکی", navProducts:"بەرهەمەکان", navSpices:"بهارات", navClothing:"جلوبەرگ", navTrack:"شوێنکەوتنی داواکاری", navContact:"پەیوەندی",
-    btnShop:"🛍️ ئێستا بکڕە", btnTrack:"📦 داواکارییەکەت شوێن بکەوە",
-    filterAll:"هەموو", filterSpices:"بهارات", filterSumac:"سوماق", filterHerbs:"گیا", filterClothes:"جلوبەرگ", filterAcc:"ئەکسەسوار",
-    addCart:"🛒 زیاد بکە", addedCart:"✓ زیاد کرا", moreProducts:"بەرهەمی زیاتر ↓",
-    cartTitle:"🛒 سەبەت", cartEmpty:"سەبەت بەتاڵە", cartEmptySub:"بەرهەمەکانت زیاد بکە",
-    cartSubtotal:"کۆی گشتی:", cartShipNote:"📦 ناونیشانەکەت بنووسە", btnCheckout:"داواکاری تەواو بکە ←",
-    chkTitle:"تەواوکردنی داواکاری", chkFname:"ناو", chkLname:"ناوی خێزان", chkPhone:"تەلەفۆن / WhatsApp", chkEmail:"ئیمەیل",
-    chkCountry:"وڵات هەڵبژێرە", chkCity:"شار", chkZip:"کۆدی پۆستە", chkAddress:"ناونیشانی تەواو", chkNotes:"تێبینی (ئارەزووی)",
-    chkPayBank:"گواستنەوەی بانکی", chkPayCash:"کاش", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
-    chkConfirm:"✅ داواکاری دڵنیا بکەرەوە", chkCancel:"هەڵوەشاندنەوە",
-    trackPlaceholder:"BH-2025-XXXX یان ژمارەی شوێنکەوتن", btnTrackSearch:"شوێن بکەوە 🔍",
-    selectWeight:"کێش هەڵبژێرە:", btnAddToCart:"🛒 زیاد بکە",
-    colorLabel:"ڕەنگ:", sizeLabel:"قەبارە:", sizeGuide:"📏 ڕێنمایی قەبارە ←",
-  },
-  en: {
-    tagline: "Authentic Kurdish Store — Spices & Traditional Clothing",
-    heroBadge: "✦ Authentic Kurdish Store ✦",
-    heroSubAr: "BUHAR — Scent of the Kurdish Land",
-    heroSubKu: "Bûhar — The Authentic Kurdish Experience",
-    heroDesc: "Authentic Kurdish spices and herbs, traditional luxury clothing, shipping worldwide.",
-    navCart:"Cart", navHome:"Home", navProducts:"Products", navSpices:"Spices", navClothing:"Clothing", navTrack:"Track Order", navContact:"Contact",
-    btnShop:"🛍️ Shop Now", btnTrack:"📦 Track Your Order",
-    filterAll:"All", filterSpices:"Spices", filterSumac:"Sumac", filterHerbs:"Herbs", filterClothes:"Clothing", filterAcc:"Accessories",
-    addCart:"🛒 Add to Cart", addedCart:"✓ Added to Cart", moreProducts:"Load More Products ↓",
-    cartTitle:"🛒 Shopping Cart", cartEmpty:"Cart is empty", cartEmptySub:"Add your favourite products",
-    cartSubtotal:"Subtotal:", cartShipNote:"📦 Enter your address for shipping cost", btnCheckout:"Proceed to Checkout ←",
-    chkTitle:"Complete Order", chkFname:"First Name", chkLname:"Last Name", chkPhone:"Phone / WhatsApp", chkEmail:"Email",
-    chkCountry:"Select Country", chkCity:"City", chkZip:"Postal Code", chkAddress:"Full Address", chkNotes:"Notes (optional)",
-    chkPayBank:"Bank Transfer", chkPayCash:"Cash on Delivery", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
-    chkConfirm:"✅ Confirm Order", chkCancel:"Cancel",
-    trackPlaceholder:"BH-2025-XXXX or tracking number", btnTrackSearch:"Track 🔍",
-    selectWeight:"Choose quantity:", btnAddToCart:"🛒 Add to Cart",
-    colorLabel:"Color:", sizeLabel:"Size:", sizeGuide:"📏 Size Guide ←",
-  },
-  de: {
-    tagline: "Authentischer Kurdischer Shop — Gewürze & Trachten",
-    heroBadge: "✦ Authentischer Kurdischer Shop ✦",
-    heroSubAr: "BUHAR — Der Duft des Kurdenlandes",
-    heroSubKu: "Bûhar — Kurdische Tradition erleben",
-    heroDesc: "Authentische kurdische Gewürze und Kräuter, traditionelle Trachten, Versand nach Deutschland und Europa.",
-    navCart:"Warenkorb", navHome:"Startseite", navProducts:"Produkte", navSpices:"Gewürze", navClothing:"Kleidung", navTrack:"Bestellung verfolgen", navContact:"Kontakt",
-    btnShop:"🛍️ Jetzt Einkaufen", btnTrack:"📦 Bestellung verfolgen",
-    filterAll:"Alle", filterSpices:"Gewürze", filterSumac:"Sumach", filterHerbs:"Kräuter", filterClothes:"Kleidung", filterAcc:"Accessoires",
-    addCart:"🛒 In den Warenkorb", addedCart:"✓ Hinzugefügt", moreProducts:"Mehr Produkte laden ↓",
-    cartTitle:"🛒 Warenkorb", cartEmpty:"Warenkorb ist leer", cartEmptySub:"Füge deine Lieblingsprodukte hinzu",
-    cartSubtotal:"Zwischensumme:", cartShipNote:"📦 Adresse eingeben für Versandkosten", btnCheckout:"Zur Kasse ←",
-    chkTitle:"Bestellung abschließen", chkFname:"Vorname", chkLname:"Nachname", chkPhone:"Telefon / WhatsApp", chkEmail:"E-Mail",
-    chkCountry:"Land auswählen", chkCity:"Stadt", chkZip:"Postleitzahl", chkAddress:"Vollständige Adresse", chkNotes:"Anmerkungen (optional)",
-    chkPayBank:"Banküberweisung", chkPayCash:"Nachnahme", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
-    chkConfirm:"✅ Bestellung bestätigen", chkCancel:"Abbrechen",
-    trackPlaceholder:"BH-2025-XXXX oder Sendungsnummer", btnTrackSearch:"Verfolgen 🔍",
-    selectWeight:"Menge wählen:", btnAddToCart:"🛒 In den Warenkorb",
-    colorLabel:"Farbe:", sizeLabel:"Größe:", sizeGuide:"📏 Größentabelle ←",
-  },
-  tr: {
-    tagline: "Otantik Kürt Mağazası — Baharatlar ve Geleneksel Kıyafetler",
-    heroBadge: "✦ Otantik Kürt Mağazası ✦",
-    heroSubAr: "BUHAR — Kürdistan Toprağının Kokusu",
-    heroSubKu: "Bûhar — Otantik Kürt Deneyimi",
-    heroDesc: "Otantik Kürt baharatları ve otları, geleneksel lüks kıyafetler, Avrupa ve Orta Doğu'ya teslimat.",
-    navCart:"Sepet", navHome:"Ana Sayfa", navProducts:"Ürünler", navSpices:"Baharatlar", navClothing:"Kıyafetler", navTrack:"Sipariş Takip", navContact:"İletişim",
-    btnShop:"🛍️ Şimdi Alışveriş", btnTrack:"📦 Siparişini Takip Et",
-    filterAll:"Tümü", filterSpices:"Baharatlar", filterSumac:"Sumak", filterHerbs:"Otlar", filterClothes:"Kıyafetler", filterAcc:"Aksesuarlar",
-    addCart:"🛒 Sepete Ekle", addedCart:"✓ Eklendi", moreProducts:"Daha Fazla Ürün ↓",
-    cartTitle:"🛒 Sepet", cartEmpty:"Sepet boş", cartEmptySub:"Favori ürünlerini ekle",
-    cartSubtotal:"Ara Toplam:", cartShipNote:"📦 Kargo için adresinizi girin", btnCheckout:"Siparişi Tamamla ←",
-    chkTitle:"Siparişi Tamamla", chkFname:"Ad", chkLname:"Soyad", chkPhone:"Telefon / WhatsApp", chkEmail:"E-posta",
-    chkCountry:"Ülke Seç", chkCity:"Şehir", chkZip:"Posta Kodu", chkAddress:"Tam Adres", chkNotes:"Notlar (isteğe bağlı)",
-    chkPayBank:"Banka Havalesi", chkPayCash:"Kapıda Ödeme", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
-    chkConfirm:"✅ Siparişi Onayla", chkCancel:"İptal",
-    trackPlaceholder:"BH-2025-XXXX veya takip numarası", btnTrackSearch:"Takip Et 🔍",
-    selectWeight:"Miktar seç:", btnAddToCart:"🛒 Sepete Ekle",
-    colorLabel:"Renk:", sizeLabel:"Beden:", sizeGuide:"📏 Beden Kılavuzu ←",
-  },
-  fr: {
-    tagline: "Boutique Kurde Authentique — Épices & Vêtements Traditionnels",
-    heroBadge: "✦ Boutique Kurde Authentique ✦",
-    heroSubAr: "BUHAR — Le Parfum de la Terre Kurde",
-    heroSubKu: "Bûhar — L'Expérience Kurde Authentique",
-    heroDesc: "Épices et herbes kurdes authentiques, vêtements traditionnels de luxe, livraison en Europe.",
-    navCart:"Panier", navHome:"Accueil", navProducts:"Produits", navSpices:"Épices", navClothing:"Vêtements", navTrack:"Suivre commande", navContact:"Contact",
-    btnShop:"🛍️ Acheter Maintenant", btnTrack:"📦 Suivre ma commande",
-    filterAll:"Tout", filterSpices:"Épices", filterSumac:"Sumac", filterHerbs:"Herbes", filterClothes:"Vêtements", filterAcc:"Accessoires",
-    addCart:"🛒 Ajouter au panier", addedCart:"✓ Ajouté", moreProducts:"Voir plus de produits ↓",
-    cartTitle:"🛒 Panier", cartEmpty:"Le panier est vide", cartEmptySub:"Ajoutez vos produits favoris",
-    cartSubtotal:"Sous-total:", cartShipNote:"📦 Entrez votre adresse pour les frais de port", btnCheckout:"Passer la commande ←",
-    chkTitle:"Finaliser la commande", chkFname:"Prénom", chkLname:"Nom", chkPhone:"Téléphone / WhatsApp", chkEmail:"Email",
-    chkCountry:"Choisir le pays", chkCity:"Ville", chkZip:"Code postal", chkAddress:"Adresse complète", chkNotes:"Notes (optionnel)",
-    chkPayBank:"Virement bancaire", chkPayCash:"Paiement à la livraison", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
-    chkConfirm:"✅ Confirmer la commande", chkCancel:"Annuler",
-    trackPlaceholder:"BH-2025-XXXX ou numéro de suivi", btnTrackSearch:"Suivre 🔍",
-    selectWeight:"Choisir la quantité:", btnAddToCart:"🛒 Ajouter au panier",
-    colorLabel:"Couleur:", sizeLabel:"Taille:", sizeGuide:"📏 Guide des tailles ←",
-  },
-  nl: {
-    tagline: "Authentieke Koerdische Winkel — Kruiden & Traditionele Kleding",
-    heroBadge: "✦ Authentieke Koerdische Winkel ✦",
-    heroSubAr: "BUHAR — De Geur van het Koerdische Land",
-    heroSubKu: "Bûhar — Authentieke Koerdische Ervaring",
-    heroDesc: "Authentieke Koerdische kruiden en specerijen, traditionele luxekleding, verzending naar Europa.",
-    navCart:"Winkelwagen", navHome:"Home", navProducts:"Producten", navSpices:"Kruiden", navClothing:"Kleding", navTrack:"Bestelling volgen", navContact:"Contact",
-    btnShop:"🛍️ Nu Winkelen", btnTrack:"📦 Bestelling volgen",
-    filterAll:"Alles", filterSpices:"Kruiden", filterSumac:"Sumak", filterHerbs:"Planten", filterClothes:"Kleding", filterAcc:"Accessoires",
-    addCart:"🛒 In winkelwagen", addedCart:"✓ Toegevoegd", moreProducts:"Meer producten laden ↓",
-    cartTitle:"🛒 Winkelwagen", cartEmpty:"Winkelwagen is leeg", cartEmptySub:"Voeg je favoriete producten toe",
-    cartSubtotal:"Subtotaal:", cartShipNote:"📦 Voer uw adres in voor verzendkosten", btnCheckout:"Afrekenen ←",
-    chkTitle:"Bestelling afronden", chkFname:"Voornaam", chkLname:"Achternaam", chkPhone:"Telefoon / WhatsApp", chkEmail:"E-mail",
-    chkCountry:"Land kiezen", chkCity:"Stad", chkZip:"Postcode", chkAddress:"Volledig adres", chkNotes:"Opmerkingen (optioneel)",
-    chkPayBank:"Bankoverschrijving", chkPayCash:"Contant bij levering", chkPayPaypal:"PayPal", chkPayWu:"Western Union",
-    chkConfirm:"✅ Bestelling bevestigen", chkCancel:"Annuleren",
-    trackPlaceholder:"BH-2025-XXXX of trackingnummer", btnTrackSearch:"Volgen 🔍",
-    selectWeight:"Hoeveelheid kiezen:", btnAddToCart:"🛒 In winkelwagen",
-    colorLabel:"Kleur:", sizeLabel:"Maat:", sizeGuide:"📏 Maatgids ←",
-  },
-};
-
-// ── PRODUCTS DATA ──
-const products = [
-  { id:1, cat:'spices', name:'بهار كوردي مشكل', nameKu:'Biharê Kurdî Têkel', icon:'🌶️', price:4.50, priceOld:null, badge:'جديد', variants:['100غ','250غ','500غ'], variantPrices:[4.50,9.50,16.00], desc:'خلطة بهارات كوردية تقليدية' },
-  { id:2, cat:'sumac', name:'سماق كوردي طبيعي', nameKu:'Sumaqê Kurdî', icon:'🔴', price:8.50, priceOld:10.00, badge:'عرض', variants:['100غ','300غ','500غ','1كغ'], variantPrices:[3.50,8.50,12.00,20.00], desc:'سماق أحمر طبيعي 100%' },
-  { id:3, cat:'herbs', name:'نعناع جبلي مجفف', nameKu:'Neynûka Çiyayî', icon:'🌿', price:3.50, priceOld:null, badge:null, variants:['50غ','100غ','200غ'], variantPrices:[3.50,6.00,10.00], desc:'نعناع جبلي كوردي مجفف' },
-  { id:4, cat:'clothes', name:'شال وشابك كوردي', nameKu:'Şal û Şapik', icon:'👘', price:89.00, priceOld:null, badge:null, variants:['S','M','L','XL'], variantPrices:[89,89,89,92], desc:'لباس تقليدي كوردي فاخر' },
-  { id:5, cat:'spices', name:'زعتر كوردي أخضر', nameKu:'Zengefîl û Zatr', icon:'🌱', price:5.00, priceOld:null, badge:null, variants:['100غ','250غ'], variantPrices:[5.00,11.00], desc:'زعتر أخضر من الجبال الكوردية' },
-  { id:6, cat:'accessories', name:'إسورة كوردية مطرزة', nameKu:'Destbend Kurdî', icon:'💎', price:25.00, priceOld:30.00, badge:'عرض', variants:['قياس واحد'], variantPrices:[25.00], desc:'إسورة تقليدية مطرزة يدوياً' },
-  { id:7, cat:'herbs', name:'كمون أسود جبلي', nameKu:'Kimyon Reş', icon:'🫘', price:6.00, priceOld:null, badge:'جديد', variants:['100غ','200غ','500غ'], variantPrices:[6.00,10.00,22.00], desc:'كمون أسود طبيعي من كوردستان' },
-  { id:8, cat:'clothes', name:'كراس كوردي نسائي', nameKu:'Kiras Kurdî', icon:'🥻', price:65.00, priceOld:null, badge:null, variants:['XS','S','M','L','XL'], variantPrices:[65,65,65,68,70], desc:'فستان تقليدي كوردي نسائي' },
+<script>
+const prods=[
+  {id:1,cat:'spices',n:'بهار كوردي مشكل',nk:'Biharê Kurdî Têkel',ic:'🌶️',badge:'جديد',vs:['100غ','250غ','500غ'],vp:[4.50,9.50,16.00]},
+  {id:2,cat:'sumac',n:'سماق كوردي طبيعي',nk:'Sumaqê Kurdî',ic:'🔴',badge:'عرض',vs:['100غ','300غ','500غ','1كغ'],vp:[3.50,8.50,12.00,20.00]},
+  {id:3,cat:'herbs',n:'نعناع جبلي مجفف',nk:'Neynûka Çiyayî',ic:'🌿',badge:null,vs:['50غ','100غ','200غ'],vp:[3.50,6.00,10.00]},
+  {id:4,cat:'clothes',n:'شال وشابك كوردي',nk:'Şal û Şapik',ic:'👘',badge:null,vs:['S','M','L','XL'],vp:[89,89,89,92]},
+  {id:5,cat:'spices',n:'زعتر كوردي أخضر',nk:'Zatr Kurdî',ic:'🌱',badge:null,vs:['100غ','250غ'],vp:[5.00,11.00]},
+  {id:6,cat:'accessories',n:'إسورة كوردية مطرزة',nk:'Destbend Kurdî',ic:'💎',badge:'عرض',vs:['قياس واحد'],vp:[25.00]},
+  {id:7,cat:'herbs',n:'كمون أسود جبلي',nk:'Kimyon Reş',ic:'🫘',badge:'جديد',vs:['100غ','200غ','500غ'],vp:[6.00,10.00,22.00]},
+  {id:8,cat:'clothes',n:'كراس كوردي نسائي',nk:'Kiras Kurdî',ic:'🥻',badge:null,vs:['XS','S','M','L'],vp:[65,65,65,68]},
 ];
-
-let selectedVariants = {};
-products.forEach(p => { selectedVariants[p.id] = 0; });
-
-// ── RENDER PRODUCTS ──
-function renderProducts(filter='all') {
-  const grid = document.getElementById('products-grid');
-  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
-  grid.innerHTML = filtered.map(p => `
-    <div class="product-card reveal" data-id="${p.id}">
-      <div class="product-img">
-        <div class="product-img-bg" style="background:linear-gradient(135deg,var(--bg),var(--surface2));display:flex;align-items:center;justify-content:center;font-size:5rem;">${p.icon}</div>
-        ${p.badge ? `<div class="product-badge ${p.badge==='جديد'?'new':'sale'}">${p.badge}</div>` : ''}
-        <button class="product-wishlist" onclick="showToast('❤️ تمت الإضافة إلى المفضلة')">♡</button>
-      </div>
-      <div class="product-body">
-        <div class="product-cat">${getCatName(p.cat)}</div>
-        <div class="product-name">${p.name}</div>
-        <div class="product-name-ku">${p.nameKu}</div>
-        <div class="product-variants" id="variants-${p.id}">
-          ${p.variants.map((v,i) => `<button class="variant-btn ${i===0?'selected':''}" onclick="selectVariant(${p.id},${i},this)">${v}</button>`).join('')}
-        </div>
-        <div class="product-price-row">
-          <div class="product-price">
-            <span class="price-current" id="price-${p.id}">€${p.variantPrices[0].toFixed(2)}</span>
-            ${p.priceOld ? `<span class="price-old">€${p.priceOld.toFixed(2)}</span>` : ''}
-          </div>
-          <span class="price-note">/ ${p.variants[0]}</span>
-        </div>
-        <button class="btn-add-cart" onclick="addToCart(${p.id})">
-          ${(t[currentLang]||t.ar).addCart}
-        </button>
-      </div>
-    </div>
-  `).join('');
-  initReveal();
+const TR={
+  ar:{tag:'المتجر الكوردي الأصيل',hb:'✦ المتجر الكوردي الأصيل ✦',hs1:'بوهار — عطر الأرض الكوردية',hs2:'Bûhar — Bêhna Erdê Kurdî',hd:'توابل وبهارات كوردية أصيلة، ألبسة تقليدية فاخرة، شحن إلى أوروبا والعالم العربي.',b1:'🛍️ تسوق الآن',b2:'📦 تتبع طلبك',nc:'السلة',n1:'الرئيسية',n2:'المنتجات',n3:'التوابل',n4:'الألبسة',n5:'تتبع الطلب',n6:'تواصل معنا',fa:'الكل',fs:'التوابل',fsm:'السماق',fh:'الأعشاب',fc:'الألبسة',fac:'الإكسسوارات',bac:'🛒 أضف للسلة',bmore:'عرض المزيد ↓',cht2:'🛒 سلة التسوق',cstl:'المجموع الفرعي:',csn:'📦 أدخل عنوانك لحساب الشحن',bchkl:'متابعة الطلب ←',chkt:'إتمام الطلب',lf:'الاسم الأول *',ll:'اسم العائلة *',lph:'رقم الهاتف *',lem:'البريد الإلكتروني',lco:'اختر الدولة *',lci:'المدينة *',lz:'الرمز البريدي',lad:'العنوان الكامل *',lno:'ملاحظات',pb2:'تحويل بنكي',pc2:'كاش (+€2.50)',pp2:'PayPal',pw2:'Western Union',bcon:'✅ تأكيد الطلب',bcan:'إلغاء',swl:'اختر الكمية المناسبة:',bsumac:'🛒 أضف إلى السلة',clbl:'اللون:',szbl:'المقاس:',dir:'rtl'},
+  kd:{tag:'Firotgeha Kurdî ya Rast',hb:'✦ Firotgeha Kurdî ya Rast ✦',hs1:'Bûhar — Bêhna Erdê Kurdî',hs2:'Bûhar — Diyarbekir Kurdmancî',hd:'Biharât û çêjdarên kurdî yên rast, kincên kevneşopî, şandina Ewrûpa.',b1:'🛍️ Nû Bikire',b2:'📦 Fermana Xwe Şopîne',nc:'Sebet',n1:'Serî',n2:'Berhemên',n3:'Biharât',n4:'Kinc',n5:'Fermana Şopîne',n6:'Têkilî',fa:'Hemû',fs:'Biharât',fsm:'Sumaq',fh:'Giya',fc:'Kinc',fac:'Xemilandin',bac:'🛒 Zêde Bike',bmore:'Zêdetir ↓',cht2:'🛒 Sebet',cstl:'Komî:',csn:'📦 Navnîşana xwe binivîse',bchkl:'Fermana Temam Bike ←',chkt:'Fermana Temam Bike',lf:'Nav *',ll:'Famîle *',lph:'Telefon *',lem:'E-posta',lco:'Welat hilbijêre *',lci:'Bajar *',lz:'Koda Postê',lad:'Navnîşan *',lno:'Şîrove',pb2:'Bankê',pc2:'Cash (+€2.50)',pp2:'PayPal',pw2:'Western Union',bcon:'✅ Fermana Temam Bike',bcan:'Betal Bike',swl:'Giranî hilbijêre:',bsumac:'🛒 Zêde Bike',clbl:'Reng:',szbl:'Pîvan:',dir:'rtl'},
+  ks:{tag:'فرۆشگای کوردی ئەصیل',hb:'✦ فرۆشگای کوردی ئەصیل ✦',hs1:'بووهار — بۆنی زەوی کوردستان',hs2:'Bûhar — سۆرانی کوردی',hd:'بهاراتی کوردی ئەصیل، جلوبەرگی کلاسیکی نایاب، ناردن بۆ ئەوروپا.',b1:'🛍️ ئێستا بکڕە',b2:'📦 شوێن بکەوە',nc:'سەبەت',n1:'سەرەکی',n2:'بەرهەمەکان',n3:'بهارات',n4:'جلوبەرگ',n5:'شوێنکەوتن',n6:'پەیوەندی',fa:'هەموو',fs:'بهارات',fsm:'سوماق',fh:'گیا',fc:'جلوبەرگ',fac:'ئەکسەسوار',bac:'🛒 زیاد بکە',bmore:'زیاتر ↓',cht2:'🛒 سەبەت',cstl:'کۆی گشتی:',csn:'📦 ناونیشانەکەت بنووسە',bchkl:'داواکاری تەواو بکە ←',chkt:'تەواوکردنی داواکاری',lf:'ناو *',ll:'ناوی خێزان *',lph:'تەلەفۆن *',lem:'ئیمەیل',lco:'وڵات هەڵبژێرە *',lci:'شار *',lz:'کۆدی پۆستە',lad:'ناونیشانی تەواو *',lno:'تێبینی',pb2:'گواستنەوەی بانکی',pc2:'کاش (+€2.50)',pp2:'PayPal',pw2:'Western Union',bcon:'✅ دڵنیا بکەرەوە',bcan:'هەڵوەشاندنەوە',swl:'کێش هەڵبژێرە:',bsumac:'🛒 زیاد بکە',clbl:'ڕەنگ:',szbl:'قەبارە:',dir:'rtl'},
+  en:{tag:'Authentic Kurdish Store',hb:'✦ Authentic Kurdish Store ✦',hs1:'BUHAR — Scent of the Kurdish Land',hs2:'Bûhar — The Authentic Kurdish Experience',hd:'Authentic Kurdish spices and herbs, traditional luxury clothing, shipping worldwide.',b1:'🛍️ Shop Now',b2:'📦 Track Your Order',nc:'Cart',n1:'Home',n2:'Products',n3:'Spices',n4:'Clothing',n5:'Track Order',n6:'Contact',fa:'All',fs:'Spices',fsm:'Sumac',fh:'Herbs',fc:'Clothing',fac:'Accessories',bac:'🛒 Add to Cart',bmore:'Load More ↓',cht2:'🛒 Shopping Cart',cstl:'Subtotal:',csn:'📦 Enter address for shipping',bchkl:'Proceed to Checkout ←',chkt:'Complete Order',lf:'First Name *',ll:'Last Name *',lph:'Phone *',lem:'Email',lco:'Select Country *',lci:'City *',lz:'Postal Code',lad:'Full Address *',lno:'Notes',pb2:'Bank Transfer',pc2:'Cash on Delivery (+€2.50)',pp2:'PayPal',pw2:'Western Union',bcon:'✅ Confirm Order',bcan:'Cancel',swl:'Choose quantity:',bsumac:'🛒 Add to Cart',clbl:'Color:',szbl:'Size:',dir:'ltr'},
+  de:{tag:'Authentischer Kurdischer Shop',hb:'✦ Authentischer Kurdischer Shop ✦',hs1:'BUHAR — Der Duft des Kurdenlandes',hs2:'Bûhar — Kurdische Tradition erleben',hd:'Authentische kurdische Gewürze und Kräuter, traditionelle Trachten, Versand nach Europa.',b1:'🛍️ Jetzt Einkaufen',b2:'📦 Bestellung verfolgen',nc:'Warenkorb',n1:'Startseite',n2:'Produkte',n3:'Gewürze',n4:'Kleidung',n5:'Bestellung verfolgen',n6:'Kontakt',fa:'Alle',fs:'Gewürze',fsm:'Sumach',fh:'Kräuter',fc:'Kleidung',fac:'Accessoires',bac:'🛒 In den Warenkorb',bmore:'Mehr laden ↓',cht2:'🛒 Warenkorb',cstl:'Zwischensumme:',csn:'📦 Adresse für Versandkosten',bchkl:'Zur Kasse ←',chkt:'Bestellung abschließen',lf:'Vorname *',ll:'Nachname *',lph:'Telefon *',lem:'E-Mail',lco:'Land auswählen *',lci:'Stadt *',lz:'Postleitzahl',lad:'Adresse *',lno:'Anmerkungen',pb2:'Banküberweisung',pc2:'Nachnahme (+€2.50)',pp2:'PayPal',pw2:'Western Union',bcon:'✅ Bestätigen',bcan:'Abbrechen',swl:'Menge wählen:',bsumac:'🛒 In den Warenkorb',clbl:'Farbe:',szbl:'Größe:',dir:'ltr'},
+  tr:{tag:'Otantik Kürt Mağazası',hb:'✦ Otantik Kürt Mağazası ✦',hs1:'BUHAR — Kürdistan Toprağının Kokusu',hs2:'Bûhar — Otantik Kürt Deneyimi',hd:'Otantik Kürt baharatları, geleneksel kıyafetler, Avrupa ve Orta Doğu\'ya teslimat.',b1:'🛍️ Şimdi Alışveriş',b2:'📦 Siparişi Takip Et',nc:'Sepet',n1:'Ana Sayfa',n2:'Ürünler',n3:'Baharatlar',n4:'Kıyafetler',n5:'Sipariş Takip',n6:'İletişim',fa:'Tümü',fs:'Baharatlar',fsm:'Sumak',fh:'Otlar',fc:'Kıyafetler',fac:'Aksesuarlar',bac:'🛒 Sepete Ekle',bmore:'Daha Fazla ↓',cht2:'🛒 Sepet',cstl:'Ara Toplam:',csn:'📦 Kargo için adres girin',bchkl:'Siparişi Tamamla ←',chkt:'Siparişi Tamamla',lf:'Ad *',ll:'Soyad *',lph:'Telefon *',lem:'E-posta',lco:'Ülke Seç *',lci:'Şehir *',lz:'Posta Kodu',lad:'Tam Adres *',lno:'Notlar',pb2:'Banka Havalesi',pc2:'Kapıda Ödeme (+€2.50)',pp2:'PayPal',pw2:'Western Union',bcon:'✅ Onayla',bcan:'İptal',swl:'Miktar seç:',bsumac:'🛒 Sepete Ekle',clbl:'Renk:',szbl:'Beden:',dir:'ltr'},
+  fr:{tag:'Boutique Kurde Authentique',hb:'✦ Boutique Kurde Authentique ✦',hs1:'BUHAR — Le Parfum de la Terre Kurde',hs2:'Bûhar — L\'Expérience Kurde Authentique',hd:'Épices et herbes kurdes authentiques, vêtements traditionnels, livraison en Europe.',b1:'🛍️ Acheter Maintenant',b2:'📦 Suivre ma commande',nc:'Panier',n1:'Accueil',n2:'Produits',n3:'Épices',n4:'Vêtements',n5:'Suivre commande',n6:'Contact',fa:'Tout',fs:'Épices',fsm:'Sumac',fh:'Herbes',fc:'Vêtements',fac:'Accessoires',bac:'🛒 Ajouter au panier',bmore:'Voir plus ↓',cht2:'🛒 Panier',cstl:'Sous-total:',csn:'📦 Entrez votre adresse',bchkl:'Passer la commande ←',chkt:'Finaliser la commande',lf:'Prénom *',ll:'Nom *',lph:'Téléphone *',lem:'Email',lco:'Choisir le pays *',lci:'Ville *',lz:'Code postal',lad:'Adresse complète *',lno:'Notes',pb2:'Virement bancaire',pc2:'Paiement à livraison (+€2.50)',pp2:'PayPal',pw2:'Western Union',bcon:'✅ Confirmer',bcan:'Annuler',swl:'Choisir la quantité:',bsumac:'🛒 Ajouter au panier',clbl:'Couleur:',szbl:'Taille:',dir:'ltr'},
+  nl:{tag:'Authentieke Koerdische Winkel',hb:'✦ Authentieke Koerdische Winkel ✦',hs1:'BUHAR — De Geur van het Koerdische Land',hs2:'Bûhar — Authentieke Koerdische Ervaring',hd:'Authentieke Koerdische kruiden en specerijen, traditionele kleding, verzending naar Europa.',b1:'🛍️ Nu Winkelen',b2:'📦 Bestelling volgen',nc:'Winkelwagen',n1:'Home',n2:'Producten',n3:'Kruiden',n4:'Kleding',n5:'Bestelling volgen',n6:'Contact',fa:'Alles',fs:'Kruiden',fsm:'Sumak',fh:'Planten',fc:'Kleding',fac:'Accessoires',bac:'🛒 In winkelwagen',bmore:'Meer laden ↓',cht2:'🛒 Winkelwagen',cstl:'Subtotaal:',csn:'📦 Voer adres in',bchkl:'Afrekenen ←',chkt:'Bestelling afronden',lf:'Voornaam *',ll:'Achternaam *',lph:'Telefoon *',lem:'E-mail',lco:'Land kiezen *',lci:'Stad *',lz:'Postcode',lad:'Volledig adres *',lno:'Opmerkingen',pb2:'Bankoverschrijving',pc2:'Contant bij levering (+€2.50)',pp2:'PayPal',pw2:'Western Union',bcon:'✅ Bevestigen',bcan:'Annuleren',swl:'Hoeveelheid kiezen:',bsumac:'🛒 In winkelwagen',clbl:'Kleur:',szbl:'Maat:',dir:'ltr'},
+};
+let curLang='ar',cart=[],selV={},selPay2='bank',curFlt='all';
+prods.forEach(p=>selV[p.id]=0);
+const IDS=['lt','hb2','hs1','hs2','hd','b1','b2','ncl','n1','n2','n3','n4','n5','n6','fa','fs','fsm','fh','fc','fac','bmore','cht2','cstl','csn','bchkl','chkt','lf','ll','lph','lem','lco','lci','lz','lad','lno','pb2','pc2','pp2','pw2','bcon','bcan','swl','bsumac','clbl','szbl'];
+const KYS=['tag','hb','hs1','hs2','hd','b1','b2','nc','n1','n2','n3','n4','n5','n6','fa','fs','fsm','fh','fc','fac','bmore','cht2','cstl','csn','bchkl','chkt','lf','ll','lph','lem','lco','lci','lz','lad','lno','pb2','pc2','pp2','pw2','bcon','bcan','swl','bsumac','clbl','szbl'];
+function L(l){
+  curLang=l;const T=TR[l]||TR.ar;
+  document.querySelectorAll('.lb').forEach(b=>b.classList.remove('on'));
+  document.querySelector(`.lb[onclick="L('${l}')"]`)?.classList.add('on');
+  IDS.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=T[KYS[i]]});
+  const ti=document.getElementById('trkIn');if(ti)ti.placeholder=T.trkIn||'BH-2025-XXXX';
+  const tb=document.getElementById('trkBtn');if(tb)tb.textContent=T.trkBtn||'تتبع 🔍';
+  const rtl=['ar','kd','ks'].includes(l);
+  document.documentElement.dir=rtl?'rtl':'ltr';
+  document.documentElement.lang=l;
+  renderProds(curFlt);updateCart();
 }
-
-function getCatName(cat) {
-  const names = {spices:'توابل وبهارات',sumac:'سماق وأعشاب',herbs:'أعشاب طبية',clothes:'ألبسة كوردية',accessories:'إكسسوارات'};
-  return names[cat] || cat;
+function getCat(c){const T=TR[curLang]||TR.ar;return{spices:T.fs,sumac:T.fsm,herbs:T.fh,clothes:T.fc,accessories:T.fac}[c]||c}
+function renderProds(f='all'){
+  curFlt=f;const T=TR[curLang]||TR.ar;
+  const list=f==='all'?prods:prods.filter(p=>p.cat===f);
+  document.getElementById('pg').innerHTML=list.map(p=>`<div class="pc rv"><div class="pi"><span>${p.ic}</span>${p.badge?`<div class="pbadge ${p.badge==='جديد'||p.badge==='new'||p.badge==='جديد'?'pnew':'psale'}">${p.badge}</div>`:''}</div><div class="pb"><div class="pcat">${getCat(p.cat)}</div><div class="pn">${p.n}</div><div class="pnk">${p.nk}</div><div class="pvs" id="pv${p.id}">${p.vs.map((v,i)=>`<button class="pv ${i===0?'on':''}" onclick="selVar(${p.id},${i},this)">${v}</button>`).join('')}</div><div class="ppr"><span id="pp${p.id}" class="pp">€${p.vp[0].toFixed(2)}</span></div><button class="bac" onclick="addP(${p.id})">${T.bac}</button></div></div>`).join('');
+  initRV();
 }
-
-function filterProducts(filter, btn) {
-  currentFilter = filter;
-  if(btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-  renderProducts(filter);
-  if(btn) document.getElementById('products').scrollIntoView({behavior:'smooth'});
+function flt(f,btn){
+  curFlt=f;
+  document.querySelectorAll('.pfb').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  renderProds(f);
+  if(btn)document.getElementById('prods').scrollIntoView({behavior:'smooth'});
 }
-
-function selectVariant(pid, idx, btn) {
-  selectedVariants[pid] = idx;
-  const p = products.find(x => x.id === pid);
-  document.querySelectorAll(`#variants-${pid} .variant-btn`).forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
-  document.getElementById(`price-${pid}`).textContent = `€${p.variantPrices[idx].toFixed(2)}`;
+function selVar(pid,idx,btn){
+  selV[pid]=idx;const p=prods.find(x=>x.id===pid);
+  document.querySelectorAll(`#pv${pid} .pv`).forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(`pp${pid}`).textContent=`€${p.vp[idx].toFixed(2)}`;
 }
-
-function loadMoreProducts() { showToast('📦 جاري تحميل المزيد من المنتجات...'); }
-
-// ── CART ──
-function addToCart(pid) {
-  const p = products.find(x => x.id === pid);
-  const vi = selectedVariants[pid] || 0;
-  const existing = cart.find(i => i.pid === pid && i.vi === vi);
-  if(existing) { existing.qty++; }
-  else { cart.push({ pid, vi, qty:1, name:p.name, icon:p.icon, variant:p.variants[vi], price:p.variantPrices[vi] }); }
-  updateCartUI();
-  showToast(`✓ ${p.name} (${p.variants[vi]}) أُضيف للسلة`);
+function addP(pid){
+  const p=prods.find(x=>x.id===pid);const vi=selV[pid]||0;
+  const ex=cart.find(i=>i.pid===pid&&i.vi===vi);
+  if(ex)ex.qty++;else cart.push({pid,vi,qty:1,n:p.n,ic:p.ic,v:p.vs[vi],pr:p.vp[vi]});
+  updateCart();showToast(`✓ ${p.n} (${p.vs[vi]})`);
 }
-
-function addToCartQuick(type) {
-  const p = products.find(x => x.cat === 'sumac');
-  if(p) { addToCart(p.id); return; }
-  showToast('✓ أُضيف إلى السلة');
+function addSumac(){const p=prods.find(x=>x.cat==='sumac');if(p)addP(p.id);}
+function addCloth(n,pr){
+  const sw=document.querySelector('.sw2.on');const sz=document.querySelector('.szb.on');
+  const col=sw?sw.title:'';const s=sz?sz.textContent:'M';
+  const v=col?`${col} / ${s}`:s;
+  const ex=cart.find(i=>i.n===n&&i.v===v);
+  if(ex)ex.qty++;else cart.push({pid:Date.now(),vi:0,qty:1,n,ic:'👘',v,pr});
+  updateCart();showToast(`✓ ${n}`);
 }
-
-function addClothingToCart(name, price) {
-  const existing = cart.find(i => i.name === name);
-  if(existing) { existing.qty++; }
-  else {
-    const swatch = document.querySelector('.swatch.active');
-    const size = document.querySelector('.size-btn.active');
-    const color = swatch ? swatch.dataset.color : 'white';
-    const sz = size ? size.textContent : 'M';
-    cart.push({ pid: Date.now(), vi:0, qty:1, name, icon:'👘', variant:`${color} / ${sz}`, price });
-  }
-  updateCartUI();
-  showToast(`✓ ${name} أُضيف للسلة`);
+function chgQ(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart()}
+function rmItem(i){cart.splice(i,1);updateCart()}
+function updateCart(){
+  const T=TR[curLang]||TR.ar;
+  document.getElementById('cnt').textContent=cart.reduce((s,i)=>s+i.qty,0);
+  const tot=cart.reduce((s,i)=>s+i.pr*i.qty,0);
+  document.getElementById('ctot').textContent=`€${tot.toFixed(2)}`;
+  document.getElementById('os').textContent=`€${tot.toFixed(2)}`;
+  const cil=document.getElementById('cil');
+  if(!cart.length){cil.innerHTML=`<div class="cem"><div class="cemIcon">🧺</div><p style="font-size:.8rem">${T.cht2||'السلة فارغة'}</p></div>`;return;}
+  cil.innerHTML=cart.map((it,i)=>`<div class="ci2"><div class="ciimg">${it.ic}</div><div class="cin"><div class="ciname">${it.n}</div><div class="civ">${it.v}</div><div class="cictr"><button class="qb" onclick="chgQ(${i},-1)">−</button><span class="qn">${it.qty}</span><button class="qb" onclick="chgQ(${i},1)">+</button><span class="cip">€${(it.pr*it.qty).toFixed(2)}</span></div></div><button class="cirm" onclick="rmItem(${i})">✕</button></div>`).join('');
 }
-
-function updateCartUI() {
-  const count = cart.reduce((s,i) => s+i.qty, 0);
-  document.getElementById('cart-count').textContent = count;
-  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
-  document.getElementById('cart-total').textContent = `€${total.toFixed(2)}`;
-  document.getElementById('chk-subtotal').textContent = `€${total.toFixed(2)}`;
-  
-  const list = document.getElementById('cart-items-list');
-  if(!cart.length) {
-    list.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🧺</div><p style="font-size:0.85rem;">السلة فارغة<br><small style="color:var(--text2);">أضف منتجاتك المفضلة</small></p></div>`;
-    return;
-  }
-  list.innerHTML = cart.map((item,idx) => `
-    <div class="cart-item">
-      <div class="cart-item-img">${item.icon}</div>
-      <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-variant">${item.variant}</div>
-        <div class="cart-item-controls">
-          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
-          <span class="qty-num">${item.qty}</span>
-          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
-          <span class="cart-item-price">€${(item.price*item.qty).toFixed(2)}</span>
-        </div>
-      </div>
-      <button class="cart-item-remove" onclick="removeCartItem(${idx})">✕</button>
-    </div>
-  `).join('');
-}
-
-function changeQty(idx, delta) {
-  cart[idx].qty += delta;
-  if(cart[idx].qty <= 0) cart.splice(idx,1);
-  updateCartUI();
-}
-
-function removeCartItem(idx) {
-  cart.splice(idx,1);
-  updateCartUI();
-}
-
-function openCart() {
-  document.getElementById('cart-overlay').classList.add('open');
-  document.getElementById('cart-sidebar').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeCart() {
-  document.getElementById('cart-overlay').classList.remove('open');
-  document.getElementById('cart-sidebar').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-// ── CHECKOUT ──
-function openCheckout() {
-  if(!cart.length) { showToast('🧺 السلة فارغة!'); return; }
-  closeCart();
-  document.getElementById('checkout-modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeCheckout() {
-  document.getElementById('checkout-modal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function updateShipping() {
-  const sel = document.getElementById('f-country');
-  const opt = sel.options[sel.selectedIndex];
-  const cost = parseFloat(opt.dataset.cost || 0);
-  const freeFrom = parseFloat(opt.dataset.free || 999);
-  const subtotal = cart.reduce((s,i) => s+i.price*i.qty, 0);
-  let shipCost = subtotal >= freeFrom ? 0 : cost;
-  if(selectedPayment === 'cash') shipCost += 2.50;
-  
-  if(cost > 0) {
-    document.getElementById('shipping-estimate').style.display = 'flex';
-    document.getElementById('ship-cost-display').textContent = shipCost === 0 ? 'مجاني 🎉' : `€${shipCost.toFixed(2)}`;
-    document.getElementById('chk-shipping').textContent = shipCost === 0 ? 'مجاني 🎉' : `€${shipCost.toFixed(2)}`;
-    const total = subtotal + shipCost;
-    document.getElementById('chk-total').textContent = `€${total.toFixed(2)}`;
-    if(subtotal >= freeFrom) {
-      document.getElementById('cart-shipping-note').innerHTML = '🎉 <strong style="color:var(--gold)">الشحن مجاني!</strong> لهذا الطلب';
-    }
+function openCart(){document.getElementById('co').classList.add('op');document.getElementById('cs').classList.add('op');document.body.style.overflow='hidden'}
+function closeCart(){document.getElementById('co').classList.remove('op');document.getElementById('cs').classList.remove('op');document.body.style.overflow=''}
+function openChk(){if(!cart.length){showToast('🧺 السلة فارغة!');return}closeCart();document.getElementById('chkm').classList.add('op');document.body.style.overflow='hidden'}
+function closeChk(){document.getElementById('chkm').classList.remove('op');document.body.style.overflow=''}
+function calcShip(){
+  const sel=document.getElementById('fco');const opt=sel.options[sel.selectedIndex];
+  const cost=parseFloat(opt.dataset.c||0);const free=parseFloat(opt.dataset.f||999);
+  const sub=cart.reduce((s,i)=>s+i.pr*i.qty,0);
+  let sc=sub>=free?0:cost;if(selPay2==='cash')sc+=2.50;
+  if(cost>0){
+    document.getElementById('se2').style.display='flex';
+    document.getElementById('sev').textContent=sc===0?'مجاني 🎉':`€${sc.toFixed(2)}`;
+    document.getElementById('osh').textContent=sc===0?'مجاني 🎉':`€${sc.toFixed(2)}`;
+    document.getElementById('ot2').textContent=`€${(sub+sc).toFixed(2)}`;
   }
 }
-
-function selectPayment(btn, type) {
-  selectedPayment = type;
-  document.querySelectorAll('.pay-method').forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
-  document.getElementById('bank-info').style.display = type === 'bank' ? 'block' : 'none';
-  updateShipping();
+function selPay(btn,t){
+  selPay2=t;document.querySelectorAll('.pm').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.getElementById('bi').style.display=t==='bank'?'block':'none';calcShip();
 }
-
-function submitOrder() {
-  const fname = document.getElementById('f-fname').value;
-  const country = document.getElementById('f-country').value;
-  const city = document.getElementById('f-city').value;
-  const phone = document.getElementById('f-phone').value;
-  
-  if(!fname || !country || !city || !phone) {
-    showToast('⚠️ يرجى ملء جميع الحقول المطلوبة (*)');
-    return;
-  }
-  if(!cart.length) { showToast('🧺 السلة فارغة!'); return; }
-
-  const orderNum = 'BH-' + new Date().getFullYear() + '-' + Math.floor(Math.random()*9000+1000);
-  closeCheckout();
-  cart = [];
-  updateCartUI();
-  
-  // Success message
-  setTimeout(() => {
-    const msg = `
-🎉 تم تأكيد طلبك بنجاح!
-
-رقم الطلب: ${orderNum}
-الاسم: ${fname}
-المدينة: ${city}
-
-سيتم التواصل معك عبر الهاتف/WhatsApp لتأكيد التفاصيل.
-شكراً لثقتك في متجر بوهار! 🌿`;
-    alert(msg);
-    showToast(`✅ الطلب ${orderNum} تم بنجاح!`);
-  }, 300);
+function submitOrder(){
+  if(!document.getElementById('ff').value||!document.getElementById('fco').value||!document.getElementById('fci2').value||!document.getElementById('fph').value){showToast('⚠️ يرجى ملء الحقول المطلوبة (*)');return}
+  if(!cart.length){showToast('🧺 السلة فارغة!');return}
+  const num='BH-'+new Date().getFullYear()+'-'+Math.floor(Math.random()*9000+1000);
+  closeChk();cart=[];updateCart();
+  setTimeout(()=>{alert(`🎉 تم تأكيد طلبك!\n\nرقم الطلب: ${num}\nسيتم التواصل معك عبر WhatsApp.\n\nشكراً لثقتك في متجر بوهار! 🌿`);showToast(`✅ الطلب ${num} تم!`)},200);
 }
-
-// ── TRACKING ──
-function trackOrder() {
-  const val = document.getElementById('track-input').value.trim();
-  if(!val) { showToast('⚠️ أدخل رقم الطلب أو التتبع'); return; }
-  document.getElementById('tracking-result').classList.add('show');
-  document.getElementById('track-order-num').textContent = val.toUpperCase().startsWith('BH') ? val.toUpperCase() : 'BH-2025-' + val;
-  showToast('🔍 تم العثور على طلبك');
+function selW(btn,p){document.querySelectorAll('#wos .wb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.getElementById('sp').textContent=`€${p.toFixed(2)}`;}
+function selC(sw,name){document.querySelectorAll('.sw2').forEach(s=>s.classList.remove('on'));sw.classList.add('on');const T=TR[curLang]||TR.ar;document.getElementById('cln').textContent=T.clbl+' '+name;}
+function selS(btn){document.querySelectorAll('.szb:not(.na)').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function doTrack(){
+  const v=document.getElementById('trkIn').value.trim();
+  if(!v){showToast('⚠️ أدخل رقم الطلب');return}
+  document.getElementById('trkN').textContent=v.toUpperCase().startsWith('BH')?v.toUpperCase():'BH-2025-'+v;
+  document.getElementById('trkR').classList.add('sh2');showToast('🔍 تم العثور على طلبك');
 }
-
-// ── WEIGHT SELECTOR ──
-function selectWeight(btn, type, grams, price) {
-  document.querySelectorAll('#sumac-weights .weight-opt').forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
-  document.getElementById('sumac-price').textContent = `€${price.toFixed(2)}`;
+let tt;
+function showToast(msg){clearTimeout(tt);document.getElementById('tmsg').textContent=msg;document.getElementById('toast').classList.add('sh2');tt=setTimeout(()=>document.getElementById('toast').classList.remove('sh2'),3000);}
+function openMM(){document.getElementById('mm').classList.add('op');document.getElementById('mmo').style.display='block'}
+function closeMM(){document.getElementById('mm').classList.remove('op');document.getElementById('mmo').style.display='none'}
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('sc',window.scrollY>70)});
+function initRV(){
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vi')})},{threshold:.08});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 }
-
-// ── CLOTHING SELECTORS ──
-const colorNames = {white:'أبيض',black:'أسود',red:'أحمر كوردي',navy:'كحلي',olive:'زيتي',brown:'بني',gold:'ذهبي',emerald:'زمردي'};
-function selectColor(swatch, color) {
-  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-  swatch.classList.add('active');
-  document.getElementById('color-name').textContent = 'اللون: ' + (colorNames[color] || color);
-}
-function selectSize(btn, size) {
-  document.querySelectorAll('.size-btn:not(.unavailable)').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-// ── LANGUAGE ──
-function setLang(lang) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`)?.classList.add('active');
-  const tr_cur = t[lang] || t.ar;
-
-  // Basic
-  document.getElementById('lang-tagline').textContent = tr_cur.tagline;
-  document.getElementById('hero-badge').textContent = tr_cur.heroBadge;
-  document.getElementById('hero-subtitle-ar').textContent = tr_cur.heroSubAr;
-  document.getElementById('hero-subtitle-ku').textContent = tr_cur.heroSubKu;
-  document.getElementById('hero-desc').textContent = tr_cur.heroDesc;
-
-  // Nav
-  document.getElementById('nav-cart-label').textContent = tr_cur.navCart;
-  const navIds = ['nav-home','nav-products','nav-spices','nav-clothing','nav-track','nav-contact'];
-  const navKeys = ['navHome','navProducts','navSpices','navClothing','navTrack','navContact'];
-  navIds.forEach((id,i) => { const el=document.getElementById(id); if(el) el.textContent=tr_cur[navKeys[i]]; });
-
-  // Hero buttons
-  const btnShopEl = document.getElementById('btn-shop');
-  const btnTrackEl = document.getElementById('btn-track-hero');
-  if(btnShopEl) btnShopEl.textContent = tr_cur.btnShop;
-  if(btnTrackEl) btnTrackEl.textContent = tr_cur.btnTrack;
-
-  // Filter buttons
-  const filterIds = ['filter-all','filter-spices','filter-sumac','filter-herbs','filter-clothes','filter-acc'];
-  const filterKeys = ['filterAll','filterSpices','filterSumac','filterHerbs','filterClothes','filterAcc'];
-  filterIds.forEach((id,i) => { const el=document.getElementById(id); if(el) el.textContent=tr_cur[filterKeys[i]]; });
-
-  // Load more
-  const moreEl = document.getElementById('btn-more-products');
-  if(moreEl) moreEl.textContent = tr_cur.moreProducts;
-
-  // Cart sidebar
-  document.getElementById('cart-header-title').textContent = tr_cur.cartTitle;
-  document.getElementById('cart-subtotal-label').textContent = tr_cur.cartSubtotal;
-  document.getElementById('cart-shipping-note').textContent = tr_cur.cartShipNote;
-  document.getElementById('btn-checkout-label').textContent = tr_cur.btnCheckout;
-
-  // Checkout modal
-  document.getElementById('chk-title').textContent = tr_cur.chkTitle;
-  const chkIds = ['chk-fname','chk-lname','chk-phone','chk-email','chk-country','chk-city','chk-zip','chk-address','chk-notes'];
-  const chkKeys = ['chkFname','chkLname','chkPhone','chkEmail','chkCountry','chkCity','chkZip','chkAddress','chkNotes'];
-  chkIds.forEach((id,i) => { const el=document.getElementById(id); if(el) el.textContent=tr_cur[chkKeys[i]]; });
-  document.getElementById('chk-pay-bank').textContent = tr_cur.chkPayBank;
-  document.getElementById('chk-pay-cash').textContent = tr_cur.chkPayCash;
-  document.getElementById('chk-pay-paypal').textContent = tr_cur.chkPayPaypal;
-  document.getElementById('chk-pay-wu').textContent = tr_cur.chkPayWu;
-  document.getElementById('chk-confirm').textContent = tr_cur.chkConfirm;
-  document.getElementById('chk-cancel').textContent = tr_cur.chkCancel;
-
-  // Tracking
-  document.getElementById('track-input').placeholder = tr_cur.trackPlaceholder;
-  document.getElementById('btn-track-search').textContent = tr_cur.btnTrackSearch;
-
-  // Spice showcase
-  const swEl = document.getElementById('select-weight-label');
-  if(swEl) swEl.textContent = tr_cur.selectWeight;
-  const addEl = document.getElementById('btn-add-sumac');
-  if(addEl) addEl.textContent = tr_cur.btnAddToCart;
-
-  // Clothing
-  const colorEl = document.getElementById('color-label');
-  const sizeEl = document.getElementById('size-label');
-  if(colorEl) colorEl.textContent = tr_cur.colorLabel;
-  if(sizeEl) sizeEl.textContent = tr_cur.sizeLabel;
-
-  // Re-render products with new lang
-  renderProducts(currentFilter);
-
-  // Direction
-  const isRTL = ['ar','ku-d','ku-s'].includes(lang);
-  document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
-  document.documentElement.lang = lang;
-
-  // Update cart UI for new lang
-  updateCartUI();
-}
-
-// ── NAVBAR SCROLL ──
-window.addEventListener('scroll', () => {
-  const nav = document.getElementById('navbar');
-  if(window.scrollY > 80) nav.classList.add('scrolled');
-  else nav.classList.remove('scrolled');
-});
-
-// ── REVEAL ANIMATION ──
-function initReveal() {
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if(e.isIntersecting) { e.target.classList.add('visible'); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-}
-
-// ── TOAST ──
-let toastTimeout;
-function showToast(msg) {
-  clearTimeout(toastTimeout);
-  document.getElementById('toast-msg').textContent = msg;
-  document.getElementById('toast').classList.add('show');
-  toastTimeout = setTimeout(() => document.getElementById('toast').classList.remove('show'), 3000);
-}
-
-// ── MOBILE MENU ──
-function toggleMobileMenu() {
-  document.getElementById('mobile-menu').classList.toggle('open');
-  document.getElementById('mobile-overlay').style.display =
-    document.getElementById('mobile-menu').classList.contains('open') ? 'block' : 'none';
-}
-function closeMobileMenu() {
-  document.getElementById('mobile-menu').classList.remove('open');
-  document.getElementById('mobile-overlay').style.display = 'none';
-}
-
-// ── CUSTOM CURSOR ──
-const cur = document.getElementById('cursor');
-const curT = document.getElementById('cursor-trail');
-if(cur && curT) {
-  document.addEventListener('mousemove', e => {
-    cur.style.left = e.clientX - 6 + 'px';
-    cur.style.top = e.clientY - 6 + 'px';
-    setTimeout(() => {
-      curT.style.left = e.clientX - 16 + 'px';
-      curT.style.top = e.clientY - 16 + 'px';
-    }, 80);
+document.addEventListener('DOMContentLoaded',()=>{
+  renderProds('all');updateCart();initRV();
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});
   });
-  document.addEventListener('mousedown', () => cur.style.transform = 'scale(0.6)');
-  document.addEventListener('mouseup', () => cur.style.transform = 'scale(1)');
-}
-
-// ── LOADER ──
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.getElementById('loader').classList.add('hidden');
-  }, 2000);
 });
-
-// ── INIT ──
-document.addEventListener('DOMContentLoaded', () => {
-  renderProducts('all');
-  initReveal();
-  
-  // Smooth scroll for all anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.ad
+</script>
+</body>
+</html>
